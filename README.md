@@ -11,6 +11,18 @@ Fix 4 adds raw IMU readings in sensor counts, g and degrees per second. The `why
 
 ![Mini R1 component and connector map](docs/board.svg)
 
+## PCB2 manufacturing files
+
+The [Mini R1 hardware folder](hardware/PCB2/) contains the original JLCPCB exports for the four-layer ELRS Mini R1 board.
+
+| File | Contents |
+|---|---|
+| [Gerbers and drill files](hardware/PCB2/JLCPCB_Gerbers_R1.zip) | Copper, solder mask, top paste, silkscreen, board outline, plated and non-plated drills, and the KiCad job file |
+| [Bill of materials](hardware/PCB2/JLCPCB_BOM.csv) | 46 BOM entries covering 126 components, with LCSC part numbers |
+| [Pick and place](hardware/PCB2/JLCPCB_CPL.csv) | 126 top-side placements with positions in millimeters and rotations in degrees |
+
+**U2 requires separate assembly.** The Gerbers include the 14-pad U2 footprint on the underside. Both assembly CSVs omit U2. Fit the Ebyte E28-2G4M12S separately and connect its own 2.4 GHz antenna. See the [radio wiring](docs/engineering.md#recovered-wiring).
+
 ## Getting started on Ubuntu
 
 Save the downloadable firmware ZIP in `~/Downloads`. Use the file linked above for the offline installer. GitHub's source archive has a different directory layout. Check the images without connecting a board.
