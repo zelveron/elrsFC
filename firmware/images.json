@@ -1,0 +1,26 @@
+{
+  "3-ISM": {
+    "file": "MiniR1-3.6.3-ISM.bin",
+    "version": "3.6.3",
+    "length": 1149632,
+    "sha256": "fab6f130411cd54f615ea920f9f3d11e5a599c9ff473e825d46346092828d043"
+  },
+  "3-CE": {
+    "file": "MiniR1-3.6.3-CE.bin",
+    "version": "3.6.3",
+    "length": 1150448,
+    "sha256": "879d3c8036ad256bf22cd3b14b31c527d5140a0e280431ec1ba01a8e8b91832c"
+  },
+  "4-ISM": {
+    "file": "MiniR1-4.1.0-ISM.bin",
+    "version": "4.1.0",
+    "length": 1175232,
+    "sha256": "6489bbaedc9a65d758d4a56d174a24df1ef7450a3f0b18682dcaaa8966ec34a2"
+  },
+  "4-CE": {
+    "file": "MiniR1-4.1.0-CE.bin",
+    "version": "4.1.0",
+    "length": 1176048,
+    "sha256": "5bbf8858143af900b689c7befd805cb9b8a2e456ef35e7cebc1d4f2a8a8fb0c5"
+  }
+}

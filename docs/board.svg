@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 900" width="1260" height="900" font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1260" height="900" rx="0" fill="#f1f6f8" />
+<text x="54" y="44" font-size="17" font-weight="700" text-anchor="start" fill="#177665">elrsFC    /    ELRS MINI R1     •     PCB2</text>
+<text x="54" y="95" font-size="39" font-weight="700" text-anchor="start" fill="#102f3c">USB setup and fixed-wing outputs</text>
+<text x="1206" y="91" font-size="17" font-weight="700" text-anchor="end" fill="#102f3c">TOP VIEW    /    54 × 30 mm</text>
+<rect x="54" y="162" width="972" height="540" rx="13" fill="#102f3c" />
+<rect x="66" y="174" width="948" height="516" rx="8" fill="none" stroke="#426371" stroke-width="1.4"/>
+<rect x="384.3" y="312.3" width="131.4" height="131.4" rx="4" fill="#061a22" stroke="#51717d"/>
+<text x="450" y="374" font-size="14" font-weight="700" text-anchor="middle" fill="#68edd3">U1</text>
+<text x="450" y="394" font-size="14" font-weight="500" text-anchor="middle" fill="#fff">ESP32-S3</text>
+<rect x="481.5" y="475.20000000000005" width="99.0" height="57.6" rx="4" fill="#061a22" stroke="#51717d"/>
+<text x="531.0" y="500" font-size="14" font-weight="700" text-anchor="middle" fill="#68edd3">U3</text>
+<text x="531.0" y="520" font-size="14" font-weight="500" text-anchor="middle" fill="#fff">ICM-42688</text>
+<rect x="635.4" y="544.5" width="108" height="73.8" rx="4" fill="#061a22" stroke="#51717d"/>
+<text x="689.4" y="577.4" font-size="14" font-weight="700" text-anchor="middle" fill="#68edd3">U6</text>
+<text x="689.4" y="597.4" font-size="14" font-weight="500" text-anchor="middle" fill="#fff">AHCT541</text>
+<rect x="619.1999999999999" y="344.7" width="93.60000000000001" height="66.60000000000001" rx="4" fill="#061a22" stroke="#51717d"/>
+<text x="666" y="374" font-size="14" font-weight="700" text-anchor="middle" fill="#68edd3">U7</text>
+<text x="666" y="394" font-size="14" font-weight="500" text-anchor="middle" fill="#fff">3V3</text>
+<rect x="168.3" y="180.89999999999998" width="77.39999999999999" height="59.4" rx="4" fill="#061a22" stroke="#51717d"/>
+<text x="207.0" y="206.59999999999997" font-size="14" font-weight="700" text-anchor="middle" fill="#68edd3">U4</text>
+<text x="207.0" y="226.59999999999997" font-size="14" font-weight="500" text-anchor="middle" fill="#fff">LIS2MDL</text>
+<rect x="166.5" y="541.8" width="81.0" height="54.0" rx="4" fill="#061a22" stroke="#51717d"/>
+<text x="207.0" y="564.8" font-size="14" font-weight="700" text-anchor="middle" fill="#68edd3">U5</text>
+<text x="207.0" y="584.8" font-size="14" font-weight="500" text-anchor="middle" fill="#fff">BMP388</text>
+<rect x="228.6" y="317" width="65" height="50" rx="6" fill="#cedce2" />
+<circle cx="261.0" cy="342" r="19" fill="#ffcd69"/>
+<text x="261.0" y="348" font-size="18" font-weight="700" text-anchor="middle" fill="#102f3c">1</text>
+<text x="214.20000000000002" y="348" font-size="18" font-weight="700" text-anchor="end" fill="#ffcd69">SW1   BOOT</text>
+<rect x="228.6" y="407" width="65" height="50" rx="6" fill="#cedce2" />
+<circle cx="261.0" cy="432" r="19" fill="#68edd3"/>
+<text x="261.0" y="438" font-size="18" font-weight="700" text-anchor="middle" fill="#102f3c">2</text>
+<text x="214.20000000000002" y="438" font-size="18" font-weight="700" text-anchor="end" fill="#68edd3">SW2   RESET</text>
+<circle cx="270" cy="248.40000000000003" r="8" fill="#ff917c"/>
+<text x="270" y="228.59999999999997" font-size="12" font-weight="500" text-anchor="middle" fill="#fff">PWR</text>
+<circle cx="306" cy="248.40000000000003" r="8" fill="#71b1ff"/>
+<text x="306" y="228.59999999999997" font-size="12" font-weight="500" text-anchor="middle" fill="#fff">RX</text>
+<circle cx="342" cy="248.40000000000003" r="8" fill="#68edd3"/>
+<text x="342" y="228.59999999999997" font-size="12" font-weight="500" text-anchor="middle" fill="#fff">FC</text>
+<rect x="262.79999999999995" y="591.3" width="158.4" height="124" rx="9" fill="#d1dfe4" />
+<rect x="277.20000000000005" y="692.1" width="129.6" height="21" rx="7" fill="#49636f" />
+<text x="342" y="643.5" font-size="21" font-weight="700" text-anchor="middle" fill="#102f3c">USB-C</text>
+<text x="342" y="665.1" font-size="14" font-weight="500" text-anchor="middle" fill="#102f3c">J15</text>
+<text x="450" y="203.40000000000003" font-size="18" font-weight="700" text-anchor="middle" fill="#68edd3">U2  /  E28</text>
+<text x="450" y="227.7" font-size="14" font-weight="500" text-anchor="middle" fill="#bbd2df">on underside</text>
+<rect x="948.6" y="187.19999999999993" width="63.9" height="22" rx="3" fill="#cbdbe0" />
+<text x="979.1999999999999" y="231.3" font-size="15" font-weight="500" text-anchor="middle" fill="#bbd2df">AE1</text>
+<text x="979.1999999999999" y="252.0" font-size="13" font-weight="500" text-anchor="middle" fill="#bbd2df">Wi-Fi</text>
+<rect x="883.4" y="325.40000000000003" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="338.40000000000003" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="338.40000000000003" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="338.40000000000003" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="338.40000000000003" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="338.40000000000003" r="7" fill="#102f3c"/>
+<rect x="883.4" y="371.12" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="384.12" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="384.12" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="384.12" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="384.12" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="384.12" r="7" fill="#102f3c"/>
+<rect x="883.4" y="416.84000000000003" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="429.84000000000003" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="429.84000000000003" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="429.84000000000003" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="429.84000000000003" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="429.84000000000003" r="7" fill="#102f3c"/>
+<rect x="883.4" y="462.56" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="475.56" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="475.56" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="475.56" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="475.56" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="475.56" r="7" fill="#102f3c"/>
+<rect x="883.4" y="508.28" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="521.28" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="521.28" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="521.28" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="521.28" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="521.28" r="7" fill="#102f3c"/>
+<rect x="883.4" y="554.0" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="567.0" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="567.0" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="567.0" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="567.0" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="567.0" r="7" fill="#102f3c"/>
+<rect x="883.4" y="599.72" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="612.72" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="612.72" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="612.72" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="612.72" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="612.72" r="7" fill="#102f3c"/>
+<rect x="883.4" y="645.44" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="896.4" cy="658.44" r="7" fill="#102f3c"/>
+<circle cx="942.1200000000001" cy="658.44" r="13" fill="#ff917c"/>
+<circle cx="942.1200000000001" cy="658.44" r="7" fill="#102f3c"/>
+<circle cx="987.84" cy="658.44" r="13" fill="#bbd2df"/>
+<circle cx="987.84" cy="658.44" r="7" fill="#102f3c"/>
+<rect x="447.8" y="656.6" width="26" height="26" rx="3" fill="#bbd2df" />
+<circle cx="460.8" cy="669.6" r="7" fill="#102f3c"/>
+<circle cx="506.52" cy="669.6" r="13" fill="#ff917c"/>
+<circle cx="506.52" cy="669.6" r="7" fill="#102f3c"/>
+<circle cx="552.24" cy="669.6" r="13" fill="#68edd3"/>
+<circle cx="552.24" cy="669.6" r="7" fill="#102f3c"/>
+<circle cx="597.96" cy="669.6" r="13" fill="#68edd3"/>
+<circle cx="597.96" cy="669.6" r="7" fill="#102f3c"/>
+<rect x="635.0" y="656.6" width="26" height="26" rx="3" fill="#bbd2df" />
+<circle cx="648.0" cy="669.6" r="7" fill="#102f3c"/>
+<circle cx="693.72" cy="669.6" r="13" fill="#68edd3"/>
+<circle cx="693.72" cy="669.6" r="7" fill="#102f3c"/>
+<circle cx="739.4399999999999" cy="669.6" r="13" fill="#68edd3"/>
+<circle cx="739.4399999999999" cy="669.6" r="7" fill="#102f3c"/>
+<rect x="537.8" y="224.59999999999997" width="26" height="26" rx="3" fill="#68edd3" />
+<circle cx="550.8" cy="237.59999999999997" r="7" fill="#102f3c"/>
+<circle cx="596.52" cy="237.59999999999997" r="13" fill="#68edd3"/>
+<circle cx="596.52" cy="237.59999999999997" r="7" fill="#102f3c"/>
+<circle cx="642.24" cy="237.59999999999997" r="13" fill="#68edd3"/>
+<circle cx="642.24" cy="237.59999999999997" r="7" fill="#102f3c"/>
+<circle cx="687.96" cy="237.59999999999997" r="13" fill="#68edd3"/>
+<circle cx="687.96" cy="237.59999999999997" r="7" fill="#102f3c"/>
+<rect x="537.8" y="270.32" width="26" height="26" rx="3" fill="#bbd2df" />
+<circle cx="550.8" cy="283.32" r="7" fill="#102f3c"/>
+<circle cx="596.52" cy="283.32" r="13" fill="#68edd3"/>
+<circle cx="596.52" cy="283.32" r="7" fill="#102f3c"/>
+<circle cx="642.24" cy="283.32" r="13" fill="#68edd3"/>
+<circle cx="642.24" cy="283.32" r="7" fill="#102f3c"/>
+<circle cx="687.96" cy="283.32" r="13" fill="#68edd3"/>
+<circle cx="687.96" cy="283.32" r="7" fill="#102f3c"/>
+<rect x="73.4" y="626.0" width="26" height="26" rx="3" fill="#ffcd69" />
+<circle cx="86.4" cy="639.0" r="7" fill="#102f3c"/>
+<circle cx="132.12" cy="639.0" r="13" fill="#bbd2df"/>
+<circle cx="132.12" cy="639.0" r="7" fill="#102f3c"/>
+<circle cx="177.84" cy="639.0" r="13" fill="#bbd2df"/>
+<circle cx="177.84" cy="639.0" r="7" fill="#102f3c"/>
+<rect x="780.8000000000001" y="311.0" width="26" height="26" rx="3" fill="#ff917c" />
+<circle cx="793.8000000000001" cy="324.0" r="7" fill="#102f3c"/>
+<circle cx="839.52" cy="324.0" r="13" fill="#bbd2df"/>
+<circle cx="839.52" cy="324.0" r="7" fill="#102f3c"/>
+<circle cx="793.8000000000001" cy="369.71999999999997" r="13" fill="#ff917c"/>
+<circle cx="793.8000000000001" cy="369.71999999999997" r="7" fill="#102f3c"/>
+<circle cx="839.52" cy="369.71999999999997" r="13" fill="#bbd2df"/>
+<circle cx="839.52" cy="369.71999999999997" r="7" fill="#102f3c"/>
+<circle cx="793.8000000000001" cy="415.44" r="13" fill="#ff917c"/>
+<circle cx="793.8000000000001" cy="415.44" r="7" fill="#102f3c"/>
+<circle cx="839.52" cy="415.44" r="13" fill="#bbd2df"/>
+<circle cx="839.52" cy="415.44" r="7" fill="#102f3c"/>
+<circle cx="793.8000000000001" cy="461.15999999999997" r="13" fill="#ff917c"/>
+<circle cx="793.8000000000001" cy="461.15999999999997" r="7" fill="#102f3c"/>
+<circle cx="839.52" cy="461.15999999999997" r="13" fill="#bbd2df"/>
+<circle cx="839.52" cy="461.15999999999997" r="7" fill="#102f3c"/>
+<circle cx="793.8000000000001" cy="506.88" r="13" fill="#ff917c"/>
+<circle cx="793.8000000000001" cy="506.88" r="7" fill="#102f3c"/>
+<circle cx="839.52" cy="506.88" r="13" fill="#bbd2df"/>
+<circle cx="839.52" cy="506.88" r="7" fill="#102f3c"/>
+<text x="129.24" y="611.64" font-size="14" font-weight="700" text-anchor="middle" fill="#bbd2df">J13   SENSE</text>
+<text x="529.38" y="641.7" font-size="14" font-weight="700" text-anchor="middle" fill="#bbd2df">J9   GPS</text>
+<text x="693.72" y="641.7" font-size="14" font-weight="700" text-anchor="middle" fill="#bbd2df">J10   UART</text>
+<text x="619.38" y="207.0" font-size="14" font-weight="700" text-anchor="middle" fill="#bbd2df">J11   SENSOR SPI</text>
+<text x="619.38" y="317.7" font-size="14" font-weight="700" text-anchor="middle" fill="#bbd2df">J12   DISPLAY</text>
+<text x="816.66" y="271.8" font-size="14" font-weight="700" text-anchor="middle" fill="#bbd2df">J14</text>
+<text x="816.66" y="544.5" font-size="14" font-weight="700" text-anchor="middle" fill="#bbd2df">5 V INPUT</text>
+<text x="793.8000000000001" y="298.8" font-size="22" font-weight="700" text-anchor="middle" fill="#ff917c">+</text>
+<text x="839.52" y="298.8" font-size="22" font-weight="700" text-anchor="middle" fill="#bbd2df">−</text>
+<text x="896.4" y="298.8" font-size="22" font-weight="700" text-anchor="middle" fill="#68edd3">S</text>
+<text x="942.1200000000001" y="298.8" font-size="22" font-weight="700" text-anchor="middle" fill="#ff917c">+</text>
+<text x="987.84" y="298.8" font-size="22" font-weight="700" text-anchor="middle" fill="#bbd2df">−</text>
+<text x="1047" y="344.40000000000003" font-size="16" font-weight="700" text-anchor="start" fill="#117663">J1</text>
+<text x="1085" y="344.40000000000003" font-size="18" font-weight="600" text-anchor="start" fill="#102f3c">Aileron</text>
+<text x="1047" y="390.12" font-size="16" font-weight="700" text-anchor="start" fill="#117663">J2</text>
+<text x="1085" y="390.12" font-size="18" font-weight="600" text-anchor="start" fill="#102f3c">Elevator</text>
+<text x="1047" y="435.84000000000003" font-size="16" font-weight="700" text-anchor="start" fill="#117663">J3</text>
+<text x="1085" y="435.84000000000003" font-size="18" font-weight="600" text-anchor="start" fill="#102f3c">Throttle</text>
+<text x="1047" y="481.56000000000006" font-size="16" font-weight="700" text-anchor="start" fill="#117663">J4</text>
+<text x="1085" y="481.56000000000006" font-size="18" font-weight="600" text-anchor="start" fill="#102f3c">Rudder</text>
+<text x="1047" y="527.28" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J5</text>
+<text x="1085" y="527.28" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1047" y="573.0" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J6</text>
+<text x="1085" y="573.0" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1047" y="618.72" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J7</text>
+<text x="1085" y="618.72" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1047" y="664.44" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J8</text>
+<text x="1085" y="664.44" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1039" y="235" font-size="17" font-weight="700" text-anchor="start" fill="#102f3c">J1–J8</text>
+<text x="1039" y="264" font-size="16" font-weight="500" text-anchor="start" fill="#117663">S   Signal</text>
+<text x="1039" y="289" font-size="16" font-weight="500" text-anchor="start" fill="#a63828">+   Servo 5 V</text>
+<text x="1039" y="314" font-size="16" font-weight="500" text-anchor="start" fill="#102f3c">−   Ground</text>
+<circle cx="72" cy="766" r="18" fill="#102f3c"/>
+<text x="72" y="772" font-size="17" font-weight="700" text-anchor="middle" fill="white">1</text>
+<text x="104" y="773" font-size="23" font-weight="700" text-anchor="start" fill="#102f3c">Hold SW1</text>
+<circle cx="435" cy="766" r="18" fill="#102f3c"/>
+<text x="435" y="772" font-size="17" font-weight="700" text-anchor="middle" fill="white">2</text>
+<text x="467" y="773" font-size="23" font-weight="700" text-anchor="start" fill="#102f3c">Tap and release SW2</text>
+<circle cx="863" cy="766" r="18" fill="#102f3c"/>
+<text x="863" y="772" font-size="17" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="895" y="773" font-size="23" font-weight="700" text-anchor="start" fill="#102f3c">Release SW1</text>
+<text x="54" y="821" font-size="18" font-weight="500" text-anchor="start" fill="#102f3c">Use this sequence only at the BOOT prompt. Keep the antenna connected and use USB power alone.</text>
+<text x="54" y="858" font-size="15" font-weight="500" text-anchor="start" fill="#435e69">Header and button positions follow the Gerbers. Component outlines are simplified. Verify polarity before applying power.</text>
+</svg>

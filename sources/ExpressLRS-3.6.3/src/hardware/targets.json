@@ -1,0 +1,13 @@
+{
+  "elrsfc": {
+    "rx_2400": {
+      "mini": {
+        "product_name": "elrsFC Mini R1 bench 3.6.3",
+        "lua_name": "MiniR1 FC",
+        "layout_file": "MiniR1.json",
+        "firmware": "Unified_ESP32S3_2400_RX",
+        "platform": "esp32-s3"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+PASS 6 gates, simultaneous flags, exact streak loss, repeated rejection, invalid samples, timing gaps, 500-sample recovery, scale, IMU failure, width and barometer states
+Testing sources/ExpressLRS-3.6.3/src/src/R1Flight.h
+PASS startup, dwell, high throttle, manual, reverse and disarm
+PASS self-level correction, damping, alignment and bank guards
+PASS RC expiry at 150 ms, invalid channels, link and IMU loss, rearm inhibition and time wrap
+PASS 64 profile combinations and erased storage rejection
+PASS 8 axis mappings, direction, filter settling and ambiguous pose rejection
+PASS startup, disconnected host, recent status, reply priority, short FIFO writes, input, stall and reset history
+PASS receiver null context, null port, valid services, invalid and inconsistent header, I2C low / timeout / NACK
+PASS 6 gates, simultaneous flags, exact streak loss, repeated rejection, invalid samples, timing gaps, 500-sample recovery, scale, IMU failure, width and barometer states
+Testing sources/ExpressLRS-4.1.0/src/src/R1Flight.h
+PASS startup, dwell, high throttle, manual, reverse and disarm
+PASS self-level correction, damping, alignment and bank guards
+PASS RC expiry at 150 ms, invalid channels, link and IMU loss, rearm inhibition and time wrap
+PASS 64 profile combinations and erased storage rejection
+PASS 8 axis mappings, direction, filter settling and ambiguous pose rejection
+PASS startup, disconnected host, recent status, reply priority, short FIFO writes, input, stall and reset history
+PASS receiver null context, null port, valid services, invalid and inconsistent header, I2C low / timeout / NACK
+test_all_images (__main__.Tests.test_all_images) ... ok
+test_compatibility (__main__.Tests.test_compatibility) ... ok
+test_corrupt_readback (__main__.Tests.test_corrupt_readback) ... ok
+test_install (__main__.Tests.test_install) ... ok
+test_partial_write (__main__.Tests.test_partial_write) ... ok
+test_recognition (__main__.Tests.test_recognition) ... ok
+test_restore_existing (__main__.Tests.test_restore_existing) ... ok
+test_serial_filter (__main__.Tests.test_serial_filter) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.202s
+
+OK
+test_accept_4 (__main__.TestMonitor.test_accept_4) ... ok
+test_cli_default_monitor (__main__.TestMonitor.test_cli_default_monitor) ... ok
+test_crash_log (__main__.TestMonitor.test_crash_log) ... ok
+test_log_limit_and_stop (__main__.TestMonitor.test_log_limit_and_stop) ... ok
+test_no_data (__main__.TestMonitor.test_no_data) ... ok
+test_no_stale_burst (__main__.TestMonitor.test_no_stale_burst) ... ok
+test_panics_and_boot (__main__.TestMonitor.test_panics_and_boot) ... ok
+test_queued_boot_no_flush_and_live (__main__.TestMonitor.test_queued_boot_no_flush_and_live) ... ok
+test_raw_why_and_i2c (__main__.TestMonitor.test_raw_why_and_i2c) ... ok
+test_renumber (__main__.TestMonitor.test_renumber) ... ok
+test_revision (__main__.TestMonitor.test_revision) ... ok
+test_safe_wake (__main__.TestMonitor.test_safe_wake) ... ok
+test_wrong_board (__main__.TestMonitor.test_wrong_board) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 9.548s
+
+OK

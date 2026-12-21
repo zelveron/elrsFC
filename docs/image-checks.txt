@@ -1,0 +1,4 @@
+3-ISM S3 loader + application image checksums and hashes valid. Profile commands and ELRS layout present.
+3-CE S3 loader + application image checksums and hashes valid. Profile commands and ELRS layout present.
+4-ISM S3 loader + application image checksums and hashes valid. Profile commands and ELRS layout present.
+4-CE S3 loader + application image checksums and hashes valid. Profile commands and ELRS layout present.

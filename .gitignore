@@ -1,0 +1,28 @@
+# Local builds and development environments
+.pio/
+.pioenvs/
+.piolibdeps/
+.venv/
+.env
+.env.local
+.venv*/
+.vscode/
+__pycache__/
+*.py[cod]
+*.elf
+*.map
+*.log
+*.core
+.DS_Store
+# Device dumps, radio settings, local calibration and production exports
+elrsFC-backups/
+backups/
+*.bin
+!firmware/MiniR1-*.bin
+*.hex
+super_defines.txt
+user_defines.local.txt
+/board/
+/PCB*/
+*.pem
+*.key
