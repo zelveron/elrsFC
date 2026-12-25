@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Allow python3 MiniR1-Fix4.zip to run directly on Ubuntu, including ARM64."""
+"""Allow python3 MiniR1-Fix10.zip to run directly on Ubuntu, including ARM64."""
 import os, sys, zipfile, tempfile, runpy
 from pathlib import Path
 sys.dont_write_bytecode=True

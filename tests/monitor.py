@@ -122,7 +122,7 @@ class TestMonitor(unittest.TestCase):
         self.assertFalse(dev.is_open)
     def test_revision(self):
         with contextlib.redirect_stdout(self.log):
-            for version in [3,4]:
+            for version in [3,4,5,6,9,10]:
                 def send():
                     time.sleep(.08)
                     for _ in range(4):
@@ -132,7 +132,7 @@ class TestMonitor(unittest.TestCase):
                     worker=threading.Thread(target=send)
                     worker.start()
                     try:
-                        if version==3:
+                        if version!=10:
                             with self.assertRaisesRegex(RuntimeError,'Unexpected firmware revision'):
                                 m.wait_app(self.a.info.device,'3',limit=1.8)
                         else:

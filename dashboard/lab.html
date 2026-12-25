@@ -1,0 +1,48 @@
+<section class="lab" id="board" hidden>
+ <div class="grid"><article><div class="title"><h2>Mini R1 • PCB2</h2><select id="mapMode"><option>Running map</option><option>Draft map</option></select></div>
+ <p>Top side · Select a header to inspect its role. Highlighted headers carry calculated signals. The gate indicator shows physical permission.</p>
+ <div id="pcb"></div><div class="tools" id="ports"></div><div id="connector"></div></article>
+ <article><div class="title"><h2>Preflight checks</h2><span class="pill warn">Bench only</span></div><div id="checkList"></div><p>Verify actual travel, direction, range, linkage and failsafe separately. Calculated pulses cannot confirm physical motion.</p></article></div>
+ <div class="grid"><article><h2>Control task</h2><div id="timing"></div></article><article><h2>Receiver trend</h2><canvas class="scope" id="lqPlot"></canvas><small id="linkHint">No receiver data</small></article></div>
+</section>
+<section class="lab" id="calib" hidden>
+ <div class="grid"><article><h2>Accelerometer • six faces</h2><p>Use the bare sensor coordinate system. Rest the board on each face until stable. Capture the dominant signed axis shown below. Each capture averages 12 fresh USB samples.</p>
+ <div class="hint" id="gravity"></div><div class="two" id="faces"></div>
+ <div class="tools"><button id="solve">Calculate calibration</button><button id="wipeFaces">Start over</button></div><p class="hint" id="resultAcc"></p>
+ <h3>Automatic level trim</h3><p>With the nose axis set, support the aircraft at its true level attitude. Apply the six-face calibration and restart before trimming.</p>
+ <div class="tools"><button id="trimIt">Measure level</button><button id="trimZero">Clear trim</button></div><p id="trimResult"></p></article>
+ <article><h2>Stabilization</h2><p>Per-axis multipliers follow the global assist gain. The transition ramp applies to assisted surface changes only. Manual and lock remain immediate.</p>
+ <div id="extra" class="two"></div><div id="filterInfo" class="hint"></div>
+ <h3>Persistent settings</h3><p>Accelerometer, trim, axis gains, twin mix and external compass share this save. A verified write locks outputs until restart. Use USB with the transmitter off.</p>
+ <div class="tools"><button id="saveLab" class="primary">Save &amp; verify</button><button id="reread">Read active</button><button id="defaultsLab">Reset draft</button></div><p id="labResult" class="hint"></p></article></div>
+</section>
+<section class="lab" id="analysis" hidden>
+ <div class="grid"><article><div class="title"><h2>Vibration spectrum</h2><select id="fftAxis"></select></div><p>256 consecutive IMU samples · Hann window · 0 to 125 Hz nominal. Capture over USB while locked.</p>
+ <canvas id="fftPlot" class="scope"></canvas><div class="tools"><button class="primary" id="getFFT">Capture burst</button><button id="testFFT">Reference • 31.25 Hz</button></div><p class="hint" id="fftNote"></p></article>
+ <article><div class="title"><h2>Rate tracking</h2><select id="pidAxis"><option>Roll</option><option>Pitch</option><option>Yaw</option></select></div>
+ <p><span class="blue">Requested</span> / <span class="good">measured</span> · Acro only · °/s · dashboard samples or simulated controller</p>
+ <canvas id="pidPlot" class="scope"></canvas><div class="tools"><select id="pidSource"><option>Live Acro</option><option>Simulator</option><option>Loaded blackbox</option></select></div><p class="hint" id="pidNote"></p></article></div>
+ <div class="grid"><article><h2>Compare blackboxes</h2><p>Load two USB JSON recordings. Both traces start at elapsed time zero.</p>
+ <div class="two"><label>Run A<input type="file" id="runA" accept=".json"></label><label>Run B<input type="file" id="runB" accept=".json"></label></div>
+ <select id="metric"><option>Roll °</option><option>Pitch °</option><option>Roll °/s</option><option>Pitch °/s</option><option>Yaw °/s</option></select><canvas class="scope" id="comparePlot"></canvas><div class="hint" id="compareResult"></div></article>
+ <article><h2>Profile differences</h2><p>Compare the 72 aircraft settings. Select saved profiles from Aircraft or the current draft.</p><div class="two"><select id="profA"></select><select id="profB"></select></div><button id="compareProfiles">Compare profiles</button><div id="profileDiff"></div></article></div>
+</section>
+<section class="lab" id="simulator" hidden>
+ <article><div class="title"><h2>Flight dynamics lab</h2><span class="pill" id="backend">Isolated • no PWM</span></div>
+ <div class="tools"><select id="engine"><option>Software • WebAssembly</option><option>Hardware • USB</option></select><select id="simMode"></select><button class="primary" id="startSim">Start simulation</button><button id="stopSim">Stop</button><button id="simLog">Export log</button></div>
+ <p id="simMsg" class="hint">The browser models the aircraft. Both modes run the same C++ controller with synthetic inputs. HIL locks the physical gate until reset.</p></article>
+ <div class="grid"><article><div class="title"><h2 id="simTitle">Virtual aircraft</h2><span id="simState" class="pill">Idle</span></div>
+ <canvas id="simPlane" class="big scene"></canvas><div id="simStats"></div><canvas id="simPlot" class="scope"></canvas><small>Roll • pitch • yaw rates in °/s</small></article>
+ <article><h2>Airframe &amp; environment</h2><p>SITL uses the Aircraft draft. HIL uses the active board settings. Changes to aircraft settings require restarting the run.</p>
+ <div class="two" id="dynamics"></div><h3>Virtual pilot</h3><div class="tools"><label><input type="checkbox" id="gamepad"> TX16S USB joystick</label><button id="centerSim">Center sticks</button></div>
+ <div class="hint" id="padInfo"></div><div class="two" id="sticksSim"></div>
+ <h3>Fault injection</h3><div class="two"><label><input type="checkbox" id="rcFail"> Link interruption</label><label><input type="checkbox" id="imuFail"> IMU failure</label><label><input type="checkbox" id="backward"> Reversed roll sensor</label></div>
+ <p>Restart to rearm after link loss. A sensor fault latches Manual until cleared in Manual. This simplified aerodynamic model is for regression tests.</p></article></div>
+</section>
+<!--NAV_PANEL-->
+<section class="lab" id="updater" hidden><article><h2>Verified USB update</h2>
+<p>Start the console with <b>Open-MiniR1.cmd</b> from the extracted kit for the local USB updater. The standalone viewer and the board Wi-Fi page cannot write firmware.</p>
+<div class="tools"><select id="buildList"></select><button id="install" class="primary" disabled>Update &amp; verify</button></div>
+<p>Keep the antenna attached. Remove the propeller and disconnect flight battery, ESC, motor and all servo power. USB only. Use the same radio major version and region. Never disconnect during a write.</p>
+<label><input type="checkbox" id="usbSafe"> I verified USB-only power and disconnected actuators.</label>
+<p id="updateStatus" class="data"></p></article></section>

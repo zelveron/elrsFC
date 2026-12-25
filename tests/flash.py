@@ -46,6 +46,16 @@ class Device:
     def erase_region(self,a,n):self.mem[a:a+n]=b'\xff'*n
     def hard_reset(self):pass
 class Tests(unittest.TestCase):
+    def test_boot_modes(self):
+        for action,flags,mode in [('boot',[],'usb_reset'),('probe',[],'usb_reset'),('update',[],'usb_reset'),('repair',['--manual-boot'],'no_reset')]:
+            dev=Device()
+            image=(app.ROOT/'firmware'/app.images()['3-ISM']['file']).read_bytes()
+            dev.mem[:len(image)]=image
+            with self.subTest(action=action),patch.object(app,'getrom',return_value=(dev,'id')) as rom,patch.object(app,'select_port',return_value='mock'),patch.object(dev,'hard_reset') as reset,patch('builtins.input',side_effect=['']),patch.object(sys,'argv',['tool',action,*flags]),patch.object(app,'port_info',return_value=[]),contextlib.redirect_stdout(io.StringIO()):
+                app.main()
+                rom.assert_called_once_with('mock',mode,rom_only=action=='boot')
+                self.assertEqual(reset.call_count,0 if action=='boot' else 1)
+                self.assertFalse(dev.writes)
     def test_all_images(self):
         for key,j in app.images().items():
             with self.subTest(key=key),contextlib.redirect_stdout(io.StringIO()):

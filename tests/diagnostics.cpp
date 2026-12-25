@@ -12,6 +12,7 @@ static uint32_t lastChk,prevUS,lastSample,good,calN,now=610000;
 static V acc,gyro,sumG,bias;
 static Mount mount;
 static Attitude att;
+static Controller fc;
 static R1Diag::Track trace;
 static uint32_t millis(){return now/1000;}
 static bool ready=true,correct=true;

@@ -23,8 +23,10 @@ def images():
         require(0x10000<len(data)<=0x340000 and len(data)%4==0,'Image length error')
         for i in (0,0x10000):
             require(data[i]==0xe9 and data[i+12:i+14]==b'\x09\0','Expected ESP32-S3 images')
-        require(b'R1-FIX4' in data and b'fix=4 hdr=OK cfg=BUILTIN' in data and b'STOP-flash-early' in data,'Missing Fix 4 application')
-        require(all(mark in data for mark in (b'Araw=',b'Graw=',b'# WHY',b'X_TILT',b'Z_LOW',b'A_g=',b'G_dps=',b'elrsfc-fix4')),'Missing Fix 4 diagnostics')
+        require(b'R1-FIX10' in data and b'fix=10 hdr=OK cfg=BUILTIN' in data and b'STOP-flash-early' in data,'Missing Fix 10 application')
+        require(all(mark in data for mark in (b'Araw=',b'Graw=',b'# WHY',b'X_TILT',b'Z_LOW',b'A_g=',b'G_dps=',b'elrsfc-fix9')),'Missing Fix 10 diagnostics')
+        require(all(k in data for k in (b'/api/config',b'/api/live',b'MiniR1-%06lX',b'X-MiniR1',b'ACRO',b'stbegin ',b'stset ',b'ststop')), 'Missing Fix 10 console')
+        require((b'ISM2G4' if key.endswith('ISM') else b'CE_LBT') in data,'Wrong radio domain')
         layout=json.loads(data[-2048:].rstrip(b'\x00'))
         require([layout.get('radio_'+s) for s in 'sck mosi miso nss busy dio1 rst'.split()]==[12,13,14,15,16,17,18],'Wrong U2 map')
         require(b'elrsFC Mini R1 bench '+entry['version'].encode() in data[-2704:],'Missing board name')
@@ -40,11 +42,11 @@ def select_port(asked=None):
         raise RuntimeError('No Espressif 303a:1001 serial device. Use a data cable and the SW1/SW2 sequence. Check lsusb and /dev/ttyACM*')
     require(len(ports)==1,'Multiple ESP devices. Unplug other boards or specify --port /dev/ttyACM0')
     port=ports[0].device
-    require(os.access(port,os.R_OK|os.W_OK),'No permission for '+port+'. On Ubuntu check membership with id -nG and the serial port group with ls -l '+port+'. See README.md.')
+    require(os.name=='nt' or os.access(port,os.R_OK|os.W_OK),'No permission for '+port+'. On Ubuntu check membership with id -nG and the serial port group with ls -l '+port+'. See README.md.')
     return port
-def getrom(port):
+def getrom(port,connect_mode='no_reset',rom_only=False):
     print('Connecting to',port)
-    chip=esptool.detect_chip(port=port,baud=115200,connect_mode='no_reset',connect_attempts=3)
+    chip=esptool.detect_chip(port=port,baud=115200,connect_mode=connect_mode,connect_attempts=3)
     try:
         require(chip.CHIP_NAME=='ESP32-S3','Expected ESP32-S3. No write attempted.')
         require(not chip.secure_download_mode,'Secure download mode. No write attempted.')
@@ -52,6 +54,7 @@ def getrom(port):
         require(chip.get_pkg_version()==0 and chip.get_flash_cap()==1,'Expected QFN56 with 8 MB embedded flash. Stop and check U1.')
         mac=bytes(chip.read_mac()).hex()
         print(chip.get_chip_description(),', '.join(chip.get_chip_features()),'ID ending',mac[-4:])
+        if rom_only:return chip,mac
         dev=chip if chip.IS_STUB else chip.run_stub()
         size=esptool.detect_flash_size(dev)
         require(size=='8MB','SPI flash reports '+str(size)+'. Expected 8 MB.')
@@ -86,14 +89,23 @@ def identify_old(dev,previous):
     return entry
 def repair(dev,meta):
     previous=json.loads((ROOT/'firmware/previous.json').read_text())
+    # Permit an update check on a board already running this release.
+    for key,image in meta.items():
+        data=(ROOT/'firmware'/image['file']).read_bytes()
+        def region(start,end=None):return hashlib.md5(data[start:end]).hexdigest()
+        previous[data[0x100b0:0x100d0].hex()]=dict(build='current',key=key,end=len(data),
+            boot=region(0,0x8000),table=region(0x8000,0x9000),ota=region(0xe000,0x10000),app=region(0x10000))
     entry=identify_old(dev,previous)
+    if entry['build']=='current':
+        print('This exact build is already installed. No flash write.')
+        return None
     key=entry['key']
     data=(ROOT/'firmware'/meta[key]['file']).read_bytes()
     require(hashlib.md5(data[:0x8000]).hexdigest()==entry['boot'],'Different loader. No write.')
     require(hashlib.md5(data[0x8000:0x9000]).hexdigest()==entry['table'],'Partition change refused. No write.')
     print('Updating the application only. No backup will be created.')
     print('Keep USB connected. Partition table, NVS, OTA selection and filesystem are outside the write ranges.')
-    if input('Type R1 to install Fix 4 on this board, or press Enter to cancel: ').strip()!='R1':
+    if input('Type R1 to install Fix 10 on this board, or press Enter to cancel: ').strip()!='R1':
         print('Cancelled. No flash write.');return None
     write(dev,data,preserve=True)
     return key
@@ -135,7 +147,7 @@ def clean(raw):
     return ''.join(chr(b) if 32<=b<=126 else '.' for b in raw.rstrip(b'\r\n'))[:470]
 def status_line(line):
     # A reset or reconnect can put a ROM fragment before the first R1 report.
-    m=re.search(r'R1 v[34] RF=[0-9a-fA-F]{4} (?:WAIT|BIND|RF_FAIL|MISMATCH|RC) ',line)
+    m=re.search(r'R1 v[34] RF=[0-9a-fA-F]{4} (?:WAIT|BIND|RF_FAIL|MISMATCH|RC|WIFI|AP_START) ',line)
     if m and ' IMU=' in line[m.start():] and ' OUT=' in line[m.start():] and ' trip=' in line[m.start():]:
         return line[m.start():]
     return ''
@@ -217,7 +229,7 @@ def wait_app(port,expected=None,identity=None,limit=32):
                     valid=status_line(line)
                     if valid:
                         # The OS may still have the old app's final frames queued.
-                        release=(valid[:5], ' fix=4 ' in valid)
+                        release=(valid[:5], ' fix=10 ' in valid)
                         if current_release!=release:
                             current_release=release
                             reports=0
@@ -228,10 +240,10 @@ def wait_app(port,expected=None,identity=None,limit=32):
                         if reports>=2 and time.monotonic()-first_report>.42:
                             if expected:
                                 require(valid.startswith('R1 v'+expected+' '),'Unexpected application major version')
-                                require(' fix=4 ' in valid,'Unexpected firmware revision. Check the boot selection and send the first status line.')
+                                require(' fix=10 ' in valid,'Unexpected firmware revision. Check the boot selection and send the first status line.')
                             print('LIVE on',previous,flush=True)
-                            if 'fix=4 ' in valid:print('Fix 4 running. Keep LOCK. Type why before cal to preserve the current evidence. MAG and BAR show IDs after i2c.')
-                            else:print('A previous app is running. Fix 4 has not been confirmed.')
+                            if 'fix=10 ' in valid:print('Fix 10 running. Keep LOCK. Type why before cal to preserve the current evidence. Open the dashboard for live sensors. Use wifi after the 60 s setup delay.')
+                            else:print('A previous app is running. Fix 10 has not been confirmed.')
                             print(valid,flush=True)
                             good=True
                             return handle
@@ -290,9 +302,14 @@ def explain(line):
         print('An invalid reading was excluded. A long interruption can lead to GAP on the next usable sample.')
     elif line.startswith('# I2C '):
         print('Hex device IDs only. SKIP = untested, LOW = idle line held low, NA = no complete ID read. Expect MAG=40 BAR=50.')
+def input_ready():
+    if os.name=='nt':
+        import msvcrt
+        return msvcrt.kbhit()
+    return bool(select.select([sys.stdin],[],[],0)[0])
 def monitor(port,expected=None,identity=None):
     dev=wait_app(port,expected,identity)
-    print('Commands: raw | why | quiet | normal | bind | cal | i2c | nose | rev1 | rev2 | rev4 | servo | pwm | off | savebench | forget | quit')
+    print('Commands: raw | why | wifi | webcheck | quiet | normal | bind | cal | i2c | nose | rev1 | rev2 | rev4 | servo | pwm | off | savebench | forget | quit')
     print('Start with LOCK. R should increase right-wing-down, P should increase nose-up. Type help for details.')
     print('RAW defaults to 1 Hz. Araw/Graw are signed counts, A_g is in g, G_dps in degrees/s. Axis order is X,Y,Z.')
     print('Type why to see which checks failed, then press Enter. Use i2c with the transmitter off and LOCK.')
@@ -302,8 +319,9 @@ def monitor(port,expected=None,identity=None):
         while True:
             if time.monotonic()-latest>4:
                 raise RuntimeError('R1 stream stalled. Disconnect servo power. Reopen monitor for boot messages.')
-            if select.select([sys.stdin],[],[],0)[0]:
+            if input_ready():
                 cmd=sys.stdin.readline()
+                latest=time.monotonic()
                 if not cmd or cmd.strip() in ('q','quit','exit'):break
                 cmd=cmd.strip()
                 if cmd=='help':
@@ -312,13 +330,13 @@ def monitor(port,expected=None,identity=None):
                     print('Before cal save the report. cal clears history and restarts calibration. 500 consecutive good readings are required.')
                     print_limits()
                     print('i2c checks chip IDs with outputs locked and transmitter off. Expect MAG=40 BAR=50. SKIP means untested.')
-                    print('Hold level through cal=500. Use bind when WAIT, then Bind in the ExpressLRS Lua tool. Use standard 150 Hz, AETR, CH5 arm and CH6 mode.')
+                    print('Hold level through cal=500. Use bind when WAIT, then Bind in the ExpressLRS Lua tool. Use standard 150 Hz. Defaults are AETR, CH5 arm and CH6 mode.')
                     print('With outputs locked, hold the aircraft nose 30-50 degrees up with no bank, send nose, then return to level. Check signs before testing.')
-                    print('servo enables J1/J2/J4 and holds J3 at 1000 us. pwm can drive J3. Both require READY, MAN, learned axes and level. off locks the pins.')
+                    print('servo enables mapped surfaces and holds throttle at 1000 us. pwm enables mapped throttle. Both require READY, MAN, learned axes and level. off locks the pins.')
                     print('SERVO and LOCK show the calculated OUT values. The physical pins follow the stated gate restrictions. off locks this session. forget clears the persistent setting. savebench opts into independent bench PWM on subsequent boots.')
-                elif cmd in ('why','raw','normal','quiet','bind','cal','i2c','nose','rev1','rev2','rev4','servo','pwm','off','savebench','forget'):
+                elif cmd in ('why','wifi','webcheck','raw','normal','quiet','bind','cal','i2c','nose','rev1','rev2','rev4','servo','pwm','off','savebench','forget'):
                     if cmd in ('servo','pwm'):
-                        prompt='Propeller removed and motor and ESC disconnected? '+('J3 will output throttle PWM. ' if cmd=='pwm' else 'J3 will stay at 1000 us. ')
+                        prompt='Propeller removed and motor and ESC disconnected? '+('The mapped throttle output will output throttle PWM. ' if cmd=='pwm' else 'The mapped throttle output will stay at 1000 us. ')
                         if input(prompt+'Type BENCH to continue: ').strip()!='BENCH':
                             latest=time.monotonic();continue
                         dev.reset_input_buffer();latest=time.monotonic()
@@ -357,13 +375,14 @@ def choose(meta):
 def main():
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',nargs='?',default='monitor',choices=['repair','flash','probe','monitor','restore','check','guide','commands'])
+    parser.add_argument('action',nargs='?',default='monitor',choices=['update','repair','boot','flash','probe','monitor','restore','check','guide','commands'])
+    parser.add_argument('--manual-boot',action='store_true',help='connect to an existing bootloader without a USB reset')
     parser.add_argument('--port',help='select one native Espressif port')
     parser.add_argument('--backup',help='path to the .bin for restore')
     args=parser.parse_args()
-    if args.action=='commands':print((ROOT/'COMMANDS.md').read_text());return
-    if args.action=='guide':print((ROOT/'README.md').read_text());return
-    print('elrsFC   /   MINI R1    •    Fix 4    •    fixed-wing bench build')
+    if args.action=='commands':print((ROOT/'COMMANDS.md').read_text(encoding='utf-8'));return
+    if args.action=='guide':print((ROOT/'README.md').read_text(encoding='utf-8'));return
+    print('elrsFC   /   MINI R1    •    Fix 10    •    fixed-wing bench build')
     meta=images()
     if args.action=='check':
         print('All four image checks passed. No device opened.');return
@@ -376,34 +395,44 @@ def main():
     if args.action=='flash':
         key=choose(meta)
         if not key:return
-    print('\nENTER BOOT MODE NOW. Component side up, USB-C at bottom.')
-    print('If unplugged, hold upper SW1 (BOOT), plug in USB, then release SW1.')
-    print('If already connected, hold upper SW1 (BOOT), tap and release lower SW2 (RESET), then release SW1.')
-    input('Press Enter after releasing both buttons. ')
-    time.sleep(.7)
+    if args.manual_boot:
+        print('Use an existing bootloader, or hold SW1, tap SW2 and release SW1.')
+    else:
+        print('Close all serial monitors and disconnect the dashboard. USB will reset the receiver.')
+    if input('Confirm propeller removed, USB and antenna only. Enter to continue or q to cancel: ').strip():return
     port=select_port(args.port)
     before=next((identify(p) for p in port_info() if p.device==port),None)
-    dev,mac=getrom(port)
+    mode='no_reset' if args.manual_boot else 'usb_reset'
     try:
-        if args.action=='probe':
-            print('Device check passed. No flash written. Tap SW2 to restart.');return
-        if args.action=='repair':
+        dev,mac=getrom(port,mode,rom_only=args.action=='boot')
+    except Exception:
+        if not args.manual_boot:print('If USB boot failed, hold SW1, tap SW2, release SW1 and retry with --manual-boot.')
+        raise
+    try:
+        if args.action=='boot':
+            print('Download mode ready. No flash written. Run update --manual-boot or probe to restart.')
+            return
+        elif args.action=='probe':
+            print('Device check passed. No flash written.')
+        elif args.action in ('repair','update'):
             key=repair(dev,meta)
-            if not key:return
         else:
             data=restore_data(args.backup,mac) if args.action=='restore' else (ROOT/'firmware'/meta[key]['file']).read_bytes()
             print('Selected',key or 'full restore','on',port)
             print('This replaces firmware and settings without creating a backup. Confirm the Mini R1 is selected.')
-            if input('Type R1 to proceed, otherwise Enter cancels: ').strip()!='R1':
-                print('Cancelled. Tap SW2 to restart.');return
-            write(dev,data)
-        print('Write verified. Release SW1. Resetting the chip...')
+            if input('Type R1 to proceed, otherwise Enter cancels: ').strip()=='R1':
+                write(dev,data)
+            else:
+                print('Cancelled. No flash write.')
+                key=None
+        print('Restarting via USB...')
         try:dev.hard_reset()
         except Exception:print('Tap SW2 once to boot the board.')
     finally:dev._port.close()
     if key:
         time.sleep(.25);monitor(port,key[0],before)
 if __name__=='__main__':
+    if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(errors='replace')
     try: main()
     except (KeyboardInterrupt,EOFError):print('\nStopped. Keep propulsion disconnected. If interrupted during a write, leave propulsion disconnected and repeat in BOOT mode using flash.');sys.exit(1)
     except Exception as e:print('\nStopped:',str(e));sys.exit(1)

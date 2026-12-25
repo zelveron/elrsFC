@@ -11,7 +11,7 @@
 #include <freertos/queue.h>
 
 namespace R1USB {
-struct Line { char text[384]; };
+struct Line { char text[2112]; };
 static bool (*more)(Line &)=nullptr;
 static QueueHandle_t latest=nullptr, replies=nullptr;
 static std::atomic<uint32_t> stage{0};
@@ -56,7 +56,7 @@ static void sendTask(void*){
             }else if(s==15 && more && more(msg)){
                 length=strlen(msg.text);
             }else if((s!=15 || now-lastLive>=1200) && (s!=lastChange || now-lastBoot>=800)){
-                snprintf(msg.text,sizeof(msg.text),"\n# R1-FIX4 v%d stage=%s reset=%s prev=%s ms=%lu%s\n",
+                snprintf(msg.text,sizeof(msg.text),"\n# R1-FIX10 v%d stage=%s reset=%s prev=%s ms=%lu%s\n",
                          R1_MAJOR,name(s),reason(),name(prior),(unsigned long)now,s==15?" FC_STATUS_STALLED":"");
                 length=strlen(msg.text);lastBoot=now;lastChange=s;
             }
@@ -67,7 +67,7 @@ static void sendTask(void*){
             unsigned n=usb_serial_jtag_ll_write_txfifo((const uint8_t*)msg.text+pos,amount);
             if(n){usb_serial_jtag_ll_txfifo_flush();pos+=n;lastByte=now;}
         }
-        vTaskDelay(pdMS_TO_TICKS(4));
+        vTaskDelay(pdMS_TO_TICKS(2));
     }
 }
 static bool start(bool (*callback)(Line &)=nullptr){
@@ -79,7 +79,7 @@ static bool start(bool (*callback)(Line &)=nullptr){
     usb_serial_jtag_ll_enable_pad(true);
     latest=xQueueCreate(1,sizeof(Line));
     replies=xQueueCreate(3,sizeof(Line));
-    return latest && replies && xTaskCreatePinnedToCore(sendTask,"R1USB",6144,nullptr,1,nullptr,0)==pdPASS;
+    return latest && replies && xTaskCreatePinnedToCore(sendTask,"R1USB",10240,nullptr,1,nullptr,0)==pdPASS;
 }
 static void reply(const char *s){
     Line ack={};

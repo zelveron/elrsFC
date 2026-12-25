@@ -9,10 +9,10 @@ static Attitude att;
 static Frame f;
 static Controller c;
 static Output tick(uint32_t now,bool link=true,bool healthy=true,bool aligned=true){
-    f.time=now;return c.step(now,f,link,att,healthy,aligned);
+    f.time=now;f.auxTime[0]=now;f.auxSeen=1;return c.step(now,f,link,att,healthy,aligned);
 }
 static void init(){
-    att=Attitude{};att.valid=true;c=Controller{};f=Frame{};f.count=1;
+    att=Attitude{};att.valid=true;c=Controller{};c.tune.v[11]=0;c.cfg.modes[2]=Level;f=Frame{};f.count=1;
     f.ch[0]=f.ch[1]=f.ch[3]=992;
     f.ch[2]=f.ch[4]=f.ch[5]=172;
 }
@@ -36,30 +36,37 @@ int main(){
     assert(o.assist && o.us[0]<1500 && o.us[1]>1500);
     att.roll=0;att.pitch=0;att.p=7;att.q=-8;o=tick(1020);
     assert(o.us[0]<1500 && o.us[1]>1500);
-    assert(!tick(1025,true,true,false).armed);
-    arm();att.roll=85;f.ch[5]=1811;assert(!tick(1020).armed);
+    o=tick(1025,true,true,false);assert(o.armed && !o.assist && o.reason==MountUnknown);
+    assert(tick(1029).reason==ManualLatch);
+    f.ch[5]=172;assert(tick(1033).reason==Clear);
+    f.ch[5]=1811;assert(tick(1037).assist);
+    arm();att.roll=85;f.ch[5]=1811;o=tick(1020);assert(o.armed && !o.assist && o.reason==Envelope);
     puts("PASS self-level correction, damping, alignment and bank guards");
     arm();assert(c.step(1153,f,true,att,true,true).armed);
     assert(!c.step(1154,f,true,att,true,true).armed);
     assert(!tick(1160).armed);
     arm();assert(!tick(1010,false).armed);assert(!tick(3500).armed);
-    arm();assert(!tick(1015,true,false).armed);
+    arm();f.ch[0]=1811;o=tick(1015,true,false);
+    assert(o.armed && o.reason==BadIMU && o.us[0]>1840 && o.correction[0]==0);
+    f.ch[4]=172;assert(!tick(1020,true,false).armed);
+    assert(!tick(4020,true,false).ready);
+    f.ch[4]=1811;assert(!tick(4030).armed);
     for(int i=0;i<6;i++){
         arm();f.ch[i]=0;assert(!tick(1020).armed);
         arm();f.ch[i]=0xffff;assert(!tick(1020).armed);
     }
     init();tick(UINT32_MAX-999);assert(tick(0).ready);
-    f.time=UINT32_MAX-99;assert(f.usable(49));assert(!f.usable(50));
+    f.time=f.auxTime[0]=UINT32_MAX-99;assert(f.usable(49));assert(!f.usable(50));
     puts("PASS RC expiry at 150 ms, invalid channels, link and IMU loss, rearm inhibition and time wrap");
     for(int up:{1,-1})for(int fw:{1,-1,2,-2}){
         Mount m;V a={0,0,up*0.8f};
         if(abs(fw)==1)a.x=fw*0.6f;else a.y=fw*0.3f;
         assert(m.learn(a));assert(m.up==up && m.forward==fw);
         Attitude pose;pose.update(m.frd(a),V{},.004f);
-        assert(pose.valid && fabsf(pose.roll)<.05 && fabsf(pose.pitch-36.87)<0.1);
+        assert(pose.valid && fabsf(pose.roll)<.05 && fabsf(pose.pitch-36.87f)<0.1);
         pose.valid=false;
         pose.update({0,-.6f,-.8f},{},.004f);
-        assert(fabsf(pose.roll-36.87)<0.1);
+        assert(fabsf(pose.roll-36.87f)<0.1);
         for(int i=0;i<1000;i++)pose.update({0,0,-1},{},.004f);
         assert(fabsf(pose.roll)<.03);
     }

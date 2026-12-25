@@ -1051,6 +1051,14 @@ static void startWiFi(unsigned long now)
     Radio.End();
   }
 
+#if defined(R1_MAJOR)
+  // Only the Mini R1 configurator may run on this target. No generic OTA,
+  // filesystem, TCP MSP bridge, or factory password.
+  extern void r1BeginPortal(AsyncWebServer &);
+  wifiStarted = true;
+  r1BeginPortal(server);
+  return;
+#endif
   DBGLN("Begin Webupdater");
 
   WiFi.persistent(false);
@@ -1391,6 +1399,9 @@ static int timeout()
 {
   if (wifiStarted)
   {
+#if defined(R1_MAJOR)
+    return DURATION_NEVER;
+#endif
     HandleWebUpdate();
 #if defined(PLATFORM_ESP8266)
     // When in STA mode, a small delay reduces power use from 90mA to 30mA when idle

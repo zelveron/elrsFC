@@ -20,7 +20,8 @@ const char *wifi_ap_ssid = "ExpressLRS TX";
 const char *wifi_hostname = "elrs_rx";
 const char *wifi_ap_ssid = "ExpressLRS RX";
 #endif
-const char *wifi_ap_password = "expresslrs";
+// Shared by the Mini R1 setup portal and the receiver AP fallback.
+const char *wifi_ap_password = "zelveronELRS";
 const char *wifi_ap_address = "10.0.0.1";
 
 #if defined(UNIT_TEST)

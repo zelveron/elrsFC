@@ -45,10 +45,11 @@ int main(){
     assert(!R1Checks::imageHeader(reader,saved,false));
     header[3]=5;assert(!R1Checks::imageHeader(reader,saved,true));
     assert(!R1Checks::imageHeader([](uint32_t,uint32_t*,size_t){return false;},saved,true));
+    uint8_t id=0;
     stuck=true;
-    assert(R1Probe::id(0x1e,0x4f)==0 && changes==0);
+    assert(!R1Probe::readID(0x1e,0x4f,id) && changes==0);
     assert(!R1Probe::high() && ticks<150);
     stuck=false;
-    assert(R1Probe::id(0x1e,0x4f)==0 && changes>1 && ticks<1000);
+    assert(!R1Probe::readID(0x1e,0x4f,id) && changes>1 && ticks<1000);
     puts("PASS receiver null context, null port, valid services, invalid and inconsistent header, I2C low / timeout / NACK");
 }

@@ -1,0 +1,14 @@
+<section class="lab" id="navLab" hidden>
+ <div class="grid"><article><div class="title"><h2>Flight track</h2><select id="plotMode"><option>GPS • live</option><option>Simulation • local</option></select></div>
+ <canvas class="big scope" id="navPlot"></canvas><div class="tools"><button id="markHome">Mark home</button><button id="trackOut">Export track</button><button id="clearTrack">Clear track</button></div>
+ <p class="hint" id="navHint"></p><div id="homeData"></div></article>
+ <article><div class="title"><h2>AxisFlying M80Q</h2><span id="navStatus" class="pill">Waiting</span></div><div id="gpsData"></div>
+ <p>J9.4 receives module TX at 38,400 baud. J9.1 is ground. Verify power and logic levels before connection. The GPS page never arms or sends steering commands.</p></article></div>
+ <div class="grid"><article><h2>Mission planner</h2><p>Click the map to add points or enter offsets from home. North is up. Route following, return, orbit and landing are available in Simulator only.</p>
+ <div class="two"><label>East m<input type="number" id="east" value="120"></label><label>North m<input type="number" id="north" value="160"></label><label>Target m above home<input id="wpAlt" type="number" value="40" min="10" max="300"></label><label>Fence radius m<input type="number" id="fence" min="50" max="5000" value="600"></label></div>
+ <div class="tools"><button id="addWp">Add point</button><button id="undoWp">Undo</button><button id="planOut">Export</button><label>Import<input id="planIn" type="file" accept=".json"></label></div><div id="waypointList"></div><p class="hint" id="routeNote"></p></article>
+ <article><h2>External compass</h2><p>QMC5883L or IST8310 • J12.3 SDA, J12.4 SCL. Rotate the disconnected airframe through all orientations, away from motors and steel. Use a level module with known axis alignment.</p>
+ <div id="compassData"></div><div class="two"><label>Alignment offset °<input type="number" id="magAngle" min="-180" max="180" value="0"></label></div>
+ <div class="tools"><button id="magStart">Start rotation</button><button id="magFinish">Compute offsets</button></div><p id="magMsg" class="hint"></p>
+ <p>Use Calibration to save the result over USB. Heading is magnetic, separate from GPS ground track. Check cardinal directions and tilt before relying on it.</p></article></div>
+</section>

@@ -171,13 +171,13 @@
 <text x="1047" y="481.56000000000006" font-size="16" font-weight="700" text-anchor="start" fill="#117663">J4</text>
 <text x="1085" y="481.56000000000006" font-size="18" font-weight="600" text-anchor="start" fill="#102f3c">Rudder</text>
 <text x="1047" y="527.28" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J5</text>
-<text x="1085" y="527.28" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1085" y="527.28" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Spare</text>
 <text x="1047" y="573.0" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J6</text>
-<text x="1085" y="573.0" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1085" y="573.0" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Spare</text>
 <text x="1047" y="618.72" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J7</text>
-<text x="1085" y="618.72" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1085" y="618.72" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Spare</text>
 <text x="1047" y="664.44" font-size="16" font-weight="700" text-anchor="start" fill="#67828d">J8</text>
-<text x="1085" y="664.44" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Unused</text>
+<text x="1085" y="664.44" font-size="18" font-weight="600" text-anchor="start" fill="#67828d">Spare</text>
 <text x="1039" y="235" font-size="17" font-weight="700" text-anchor="start" fill="#102f3c">J1–J8</text>
 <text x="1039" y="264" font-size="16" font-weight="500" text-anchor="start" fill="#117663">S   Signal</text>
 <text x="1039" y="289" font-size="16" font-weight="500" text-anchor="start" fill="#a63828">+   Servo 5 V</text>
@@ -191,6 +191,6 @@
 <circle cx="863" cy="766" r="18" fill="#102f3c"/>
 <text x="863" y="772" font-size="17" font-weight="700" text-anchor="middle" fill="white">3</text>
 <text x="895" y="773" font-size="23" font-weight="700" text-anchor="start" fill="#102f3c">Release SW1</text>
-<text x="54" y="821" font-size="18" font-weight="500" text-anchor="start" fill="#102f3c">Use this sequence only at the BOOT prompt. Keep the antenna connected and use USB power alone.</text>
+<text x="54" y="821" font-size="18" font-weight="500" text-anchor="start" fill="#102f3c">Manual recovery only. Updates use USB reset. J1 through J8 show default assignments.</text>
 <text x="54" y="858" font-size="15" font-weight="500" text-anchor="start" fill="#435e69">Header and button positions follow the Gerbers. Component outlines are simplified. Verify polarity before applying power.</text>
 </svg>

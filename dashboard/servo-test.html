@@ -1,0 +1,51 @@
+<section id="servoTest" class="lab" hidden>
+<style>
+#servoTest .stTop{position:sticky;top:6px;z-index:3;background:#12212e;border:1px solid #365062;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;flex-wrap:wrap;box-shadow:0 5px 15px #050a1088}
+#stHalt{border:1px solid #ff9791;background:#552b32;color:#ffd5ce;min-width:135px}
+#stHalt:not(:disabled){color:#270a10;background:#ff938b}
+#servoTest .stSetup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr);gap:16px;margin:16px 0}
+#servoTest .stChip{border:1px solid #365367;background:#0e1c29;border-radius:7px;font:600 13px var(--mono);color:var(--blue);padding:6px 9px}
+#stSetupText{margin:10px 0}
+#stReason{min-height:2.8em;color:var(--gold);margin:10px 0 0}
+#stCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px;margin:12px 0}
+#stCards article{margin:0;min-width:0}
+#stCards .stRail{position:relative;margin:12px 0 4px}
+#stCards input[type=range]{display:block;width:100%;margin:0;accent-color:var(--sea);padding:0;cursor:ew-resize}
+#stCards input:disabled{cursor:default}
+#stCards .stRange{display:flex;justify-content:space-between;color:var(--sub);font:12px var(--mono)}
+#stCards .stRead{font:600 17px var(--mono);color:var(--sea)}
+#stCards .stKeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+#stCards .stKeys button{flex:1 1 auto;font-size:13px;padding:6px 8px}
+#stCards .stTrack{height:4px;background:#283e50;position:relative;margin:12px 8px}
+#stCards .stTrack b{position:absolute;top:-4px;left:50%;height:12px;width:3px;border-radius:2px;background:var(--blue)}
+#servoTest .stActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#servoTest .stActions label[hidden]{display:none}#servoTest .stActions label{display:flex;gap:8px;align-items:center}
+#servoTest .stCheck{display:flex;align-items:flex-start;gap:10px;margin:13px 0;color:var(--fg);font-size:14px}
+.stCheck input{min-height:0;width:18px;height:18px;flex-shrink:0;accent-color:var(--sea)}
+#stSafety{color:var(--sea);font:13px var(--mono)}
+#stHalt:focus-visible,#stStart:focus-visible{outline:2px solid white}
+@media(max-width:1030px){#servoTest .stSetup{grid-template-columns:1fr}}
+@media(max-width:860px){#servoTest .stTop{top:57px;padding:9px;gap:6px}#stHalt{min-width:98px}#stSafety{font-size:12px}}
+</style>
+<div class="stTop">
+ <div><span class="kicker">Physical outputs</span><b id="stGate">Disconnected</b></div>
+ <div><span class="kicker">Throttle lock</span><b id="stSafety">Waiting for map</b></div>
+ <div class="stActions"><button id="stAll">Center all</button><button id="stHalt">■ Stop · Esc</button></div>
+</div>
+<div class="stSetup">
+ <article><h2>Servo test</h2>
+ <div class="stActions"><label>Control <select id="stInput"><option value="0">USB sliders</option><option value="1">Live ELRS</option></select></label><label id="stLimitLabel">Travel <select id="stLimit"><option value="250">25%</option><option value="500">50%</option><option value="1000">100%</option></select></label><label id="stRateLabel">Sweep <select id="stRate"><option value="8">8 seconds</option><option value="12">12 seconds</option><option value="4">4 seconds</option></select></label></div>
+ <p id="stSetupText"></p>
+ <div class="stActions"><button id="stStart" class="primary" disabled>Enable servo test</button><small id="stTime">2 min maximum</small></div>
+ <div id="stReason" role="status"></div>
+ </article>
+ <article><h2>Power &amp; safety</h2>
+ <p>Use a regulated 5 V BEC on + and −. Isolate the ESC signal wire. Never connect battery voltage to a servo header. Connect USB for control.</p>
+ <label class="stCheck"><input type="checkbox" id="stConfirm"><span>Propeller removed, motor leads disconnected and insulated, ESC signal isolated, and pin assignments checked.</span></label>
+ <small>The motor pins stay low during testing. Stop disables the output buffer. Servo power stays on. Restart before normal use.</small>
+ </article>
+</div>
+<div class="title"><h2>Mapped surfaces</h2><small id="stMap"></small></div>
+<div id="stCards"></div>
+<p id="stExplain">Only assigned surfaces appear. The blue marker shows the board's commanded pulse. Physical position requires visual inspection. A sweep cycles one surface at a time until you cancel it. Leaving this tab stops testing.</p>
+</section>

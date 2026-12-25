@@ -1,4 +1,5 @@
 #include "R1Board.h"
+#include "R1Settings.h"
 #include "CRSFRouter.h"
 #include "LowPassFilter.h"
 #include "rxtx_common.h"
@@ -893,7 +894,14 @@ static void ICACHE_RAM_ATTR ProcessRfPacket_RC(OTA_Packet_s const * const otaPkt
     // No channels packets to the FC or PWM pins if no model match
     if (connectionHasModelMatch && channelDataComplete)
     {
-        if (teamraceHasModelMatch && !OtaIsFullRes) r1Frame(ChannelData);
+        if (teamraceHasModelMatch && !OtaIsFullRes)
+        {
+            // Only the auxiliary slot actually transmitted in this packet is fresh.
+            const uint8_t slot = (((const OTA_Packet4_s *)otaPktPtr)->rc.switches >> 3) & 7;
+            const uint8_t aux = OtaSwitchModeCurrent == smHybridOr16ch ? (slot >= 6 ? 6 : slot)
+                : ((OtaNonce & 7) + ((OtaNonce >> 3) & 1)) & 7;
+            r1Frame(ChannelData, aux);
+        }
         if (ExpressLRS_currAirRate_Modparams->numOfSends == 1)
         {
             crsfRCFrameAvailable();
@@ -2059,9 +2067,15 @@ void main_loop()
 void loop()
 #endif
 {
+    // Latch ANY established RF link, even an incompatible packet mode.
+    // A subsequent failsafe must never start a Wi-Fi service.
+    static mini::BootWindow window;
+    if (window.due(millis(), r1TestBoot() || connectionState == connected || connectionState == wifiUpdate))
+        setWifiUpdateMode();
     if (r1Poll(connectionState == connected && connectionHasModelMatch && teamraceHasModelMatch && !SwitchModePending,
                InBindingMode, connectionState == radioFailed || connectionState == hardwareUndefined,
-               connectionState == connected && (!connectionHasModelMatch || !teamraceHasModelMatch)))
+               connectionState == connected && (!connectionHasModelMatch || !teamraceHasModelMatch),
+               linkStats.uplink_Link_quality, linkStats.uplink_RSSI_1, linkStats.uplink_SNR))
         EnterBindingModeSafely();
     unsigned long now = millis();
 
@@ -2132,6 +2146,14 @@ void loop()
     if (config.GetSerialProtocol() == PROTOCOL_MAVLINK && !DataDlSender.IsActive() && ((SerialMavlink *)serialIO)->GetNextPayload(&nextPlayloadSize, DataDlBuffer))
     {
         DataDlSender.SetDataToTransmit(DataDlBuffer, nextPlayloadSize);
+    }
+
+    // Only use an unoccupied downlink. Existing telemetry and MSP have priority.
+    if (connectionState == connected && connectionHasModelMatch && teamraceHasModelMatch &&
+        config.GetSerialProtocol() == PROTOCOL_CRSF && !DataDlSender.IsActive())
+    {
+        const uint8_t n = r1Downlink(DataDlBuffer, now);
+        if (n) DataDlSender.SetDataToTransmit(DataDlBuffer, n);
     }
 
     updateTelemetryBurst();

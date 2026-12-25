@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Mini R1 USB | Flight console</title>
+<style>
+:root{--bg:#0a1017;--base:#101924;--line:#253244;--fg:#edf5fe;--sub:#9aadc4;--sea:#61e3bd;--blue:#70bdff;--gold:#ffc277;--red:#ff8d83;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "Segoe UI",system-ui,sans-serif}button,select,input{font:inherit;color:inherit;background:#162434;border:1px solid #324559;border-radius:7px;min-height:36px;padding:7px 11px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover:not(:disabled){border-color:var(--sea);background:#1a3440}button:disabled{opacity:.46;cursor:default}button.primary{background:var(--sea);border-color:transparent;color:#06271f}button.primary:hover:not(:disabled){background:#a5ffe4}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue)}[hidden]{display:none!important}
+aside{width:195px;position:fixed;inset:0 auto 0 0;background:#0f1721;border-right:1px solid var(--line);padding:22px 12px 16px;display:flex;flex-direction:column;overflow-y:auto;z-index:4}.brand,.row,.tools,.title,.legend,.pair{display:flex;align-items:center;gap:10px}.brand{padding:0 8px 26px;font-weight:700;font-size:20px;letter-spacing:-.5px}.brand svg{color:var(--sea);width:38px}.brand small,.kicker,.eyebrow{display:block;text-transform:uppercase;color:var(--sub);font:600 10.5px/1.6 var(--mono);letter-spacing:1.3px}
+nav button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:none;color:#adbed2;font-size:14px;font-weight:500;padding:10px 11px;margin:3px 0;white-space:nowrap}nav button.active,.selected{background:#14322f;color:var(--sea);border-color:#204941}nav button svg{width:18px;height:18px}nav .kicker{margin:18px 11px 5px}.sidebottom{margin-top:auto;padding:28px 10px 0;font-size:12px;color:var(--sub)}
+main{margin-left:195px;padding:0 clamp(14px,2.15vw,38px) 52px;max-width:1820px}header{min-height:89px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 0}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.8px;line-height:1.3}h2{font-size:16px;letter-spacing:-.25px}h3{font-size:14px}p{margin:8px 0 14px;color:var(--sub);max-width:82ch}small{font-size:12px;color:var(--sub)}.tools{flex-wrap:wrap;gap:8px}.pair,.title{justify-content:space-between;flex-wrap:wrap}.title{margin-bottom:14px}.pill{font:600 12px var(--mono);border:1px solid var(--line);border-radius:20px;padding:7px 12px;white-space:nowrap;color:var(--sub)}.pill:before{display:inline-block;content:"";background:currentColor;width:7px;height:7px;border-radius:50%;margin-right:7px}#msg,.notice{padding:10px 13px;color:#bbd0e6;border:1px solid #25384c;background:#101f2e;border-radius:8px;font-size:13px;overflow-wrap:anywhere}#msg{margin:0 0 16px}.good{color:var(--sea)!important}.warn{color:var(--gold)!important}.bad{color:var(--red)!important}.blue{color:var(--blue)}
+section{display:grid;gap:16px}article,.box{min-width:0;background:var(--base);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:hidden}.grid,.three,.hero,.chartgrid,.form,.stats{display:grid;gap:16px;min-width:0}.grid,.chartgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1.72fr) minmax(310px,1fr)}.stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.stats .box{padding:12px 14px}.stats b{font:600 clamp(17px,1.6vw,23px)/1.6 var(--mono);letter-spacing:-.6px;display:block}.stats small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+canvas{display:block;width:100%}.scene{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 52%,#1b3248,#101c2a 58%,#0f1925)}.scene:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#a4caff08 1px,transparent 1px),linear-gradient(90deg,#a4caff08 1px,transparent 1px);background-size:26px 26px}.scene canvas{height:252px;touch-action:none;cursor:grab}.scene canvas:active{cursor:grabbing}.scene .title{margin-bottom:0}.scene button,.tiny{font-size:12px;min-height:28px;padding:4px 9px}.scene .legend{justify-content:space-between;font:12px var(--mono);flex-wrap:wrap}.scene .legend b{color:var(--sea)}.instrument canvas{height:226px}.instrument{text-align:center}.instrument .three b{font:600 18px var(--mono);display:block}.instrument .title{margin-bottom:2px}.chartgrid canvas,#rates,#trace{height:112px;margin:8px 0}.legend{font:13px var(--mono);justify-content:space-between;flex-wrap:wrap}#rates,#trace{height:200px}.plot .legend span:before{content:'● ';font-size:11px}
+.detail{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #213043;padding:9px 0;gap:8px;color:var(--sub);font-size:13px}.detail:last-child{border:0}.detail b{font:13px/1.4 var(--mono);text-align:right;color:var(--fg);overflow-wrap:anywhere}.form{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.form label,.field{display:grid;align-content:start;gap:6px;font-size:12px;color:#bfd0df}.form select,.form input,td input,td select{width:100%;color:var(--fg);background:#0c151f;border-color:#304256}.form select,.form input{font-size:14px}select.flip{color:var(--gold);border-color:#755937}input[type=range],input[type=checkbox]{accent-color:var(--sea);min-height:20px;vertical-align:middle}input[type=range]{width:100%}input[type=checkbox]{width:18px;margin-right:8px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:10px 8px;border-bottom:1px solid #243142;font-size:13px}th{font-weight:500;color:var(--sub)}td{font-family:var(--mono)}td:first-child{font:600 13px 'Segoe UI',sans-serif}td input{min-width:76px}td select{min-width:78px}td input,td select{padding:6px 7px;min-height:32px}td small{font-family:var(--mono);margin-right:8px}td .track{min-width:65px}tr:last-child td{border:0}td:last-child,th:last-child{text-align:right}
+.stick{display:grid;grid-template-columns:45px 1fr 45px;align-items:center;gap:10px;font:13px var(--mono);margin:15px 0}.track{border-radius:4px;position:relative;background:#263548;height:7px}.track i{display:block;border-radius:4px;height:100%;background:var(--blue)}.track:after{content:'';position:absolute;top:-2px;bottom:-2px;width:1px;left:50%;background:#e6f6ff99}.stick b{text-align:right}.stick span{color:var(--sub)}.stick small{display:block}.wizard{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.wizard button{font-size:12px}#wizBody{min-height:126px}#wizBody p{font-size:15px}#wizBody label{display:block;margin:12px 0}.bar{position:relative;bottom:8px;margin-top:16px;background:#142231f7;border:1px solid #344859;border-radius:10px;padding:12px;box-shadow:0 7px 30px #02070966;z-index:3}main:has(.bar[data-dirty]) .bar{position:sticky} .bar>div:first-child{flex:1;min-width:210px}.bar small{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:270px;overflow:auto;font:12px/1.6 var(--mono);color:#a5c6dc}code{font-family:var(--mono);color:var(--sea)}.gap{margin-top:16px}.stack{display:grid;gap:12px;align-content:start}.stack>div{min-width:0}#key{user-select:all;font:13px var(--mono);white-space:pre-line;overflow-wrap:anywhere}a{color:var(--blue)}.axis{color:var(--blue)}.steps{padding-left:21px;color:#b4c6d7}.steps li{margin:9px 0}
+@media(max-width:1160px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1.35fr 1fr}.three.panels{grid-template-columns:1fr 1fr}}
+@media(max-width:970px){aside{position:sticky;top:0;width:100%;padding:5px 10px;display:block;border:0;border-bottom:1px solid var(--line)}nav{display:flex;overflow:auto;gap:6px}.brand,.sidebottom,nav .kicker{display:none}nav button{width:auto;margin:0;font-size:13px;padding:8px 10px;gap:6px}main{margin:0}.hero{grid-template-columns:1.2fr 1fr}.stats b{font-size:19px}}
+@media(max-width:710px){.grid,.three.panels,.hero,.chartgrid{grid-template-columns:minmax(0,1fr)}.stats{gap:6px}.stats .box{padding:9px}.stats small{font-size:10px}.stats .kicker{letter-spacing:.5px;font-size:10px}.stats b{font-size:16px}header{min-height:68px}article{padding:14px}h1{font-size:22px}.scene canvas{height:208px}.tools{gap:6px}.pill{font-size:11px;padding:7px}button{font-size:13px}.bar{bottom:0}.form{grid-template-columns:1fr 1fr}.bar .tools{width:100%;justify-content:flex-end}.scroll td:first-child{background:var(--base);position:sticky;left:0;z-index:1}.title{margin-bottom:10px}.kicker{font-size:10px}.instrument canvas{height:202px}}
+section.lab{grid-template-columns:minmax(0,1fr)}.lab canvas{height:210px}.lab .big{height:305px}.lab input,.lab select,.lab label{min-width:0;max-width:100%}.lab .grid{align-items:start}.lab svg{display:block;width:100%}.lab .tools{flex-wrap:wrap}.lab .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:10px 0}.lab h3{margin:15px 0 8px}.lab .hint{min-height:22px;color:#82cef1;font:13px/1.6 var(--mono);overflow-wrap:anywhere}.lab .scope{background:#0b151f;border-radius:8px;margin:14px 0}.lab .data{font:13px/1.6 var(--mono);color:#afd2eb;white-space:pre-wrap}.lab button.sel{border-color:var(--sea);color:var(--sea)}.lab .pill{white-space:normal}.lab input[type=checkbox]{width:auto}.lab .detail b{text-align:right}.lab canvas{touch-action:manipulation}.lab input[type=range]{padding:0;width:100%}nav button{padding:7px 10px}nav{overflow:auto}.lab .accent{color:var(--sea)}
+</style>
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 16l16 5 5 10 5-10 16-5-5 10-10 3-6 9-6-9-10-3Z"/><path d="M24 10v9M10 11l8 3m12 0 8-3"/></svg><div>Mini R1<small style="white-space:nowrap;letter-spacing:1px">elrsFC · FIX 10</small></div></div>
+<nav id="nav"></nav><div class="sidebottom"><span class="kicker">Bench firmware</span><div id="foot">ESP32-S3 · 250 Hz</div></div>
+</aside>
+<main>
+<header><div><span class="eyebrow" id="eyebrow">MINI R1 / FIX 10</span><h1 id="heading">Dashboard</h1></div><div class="tools"><span class="pill" id="status">Offline</span><button id="demo">Try demo</button><button class="primary" id="connect">Connect USB</button></div></header>
+<div id="msg" role="status">Click Connect USB and select the Espressif device. Close other serial monitors first. Keep propulsion disconnected during setup.</div>
+<section id="live">
+<div id="stats" class="stats"></div>
+<div class="hero">
+<article class="scene"><div class="title"><h2 id="airTitle">Conventional</h2><div class="tools"><button id="rear">Rear</button><button id="top">Top</button><button id="orbit">Orbit</button></div></div><canvas id="plane" aria-label="Aircraft attitude and calculated control surfaces"></canvas><div class="legend"><span id="orientation">Awaiting IMU</span><b id="surfaceTag">Command preview</b><span>Drag to orbit</span></div></article>
+<article class="instrument"><div class="title"><h2>Attitude</h2><small id="attFlag">Degrees</small></div><canvas id="horizon"></canvas><div class="three"><div><small>Roll</small><b id="roll">–</b></div><div><small>Pitch</small><b id="pitch">–</b></div><div><small>Yaw rate</small><b id="yaw">–</b></div></div></article>
+</div>
+<article><div class="title"><h2>Control surfaces</h2><small>Calculated commands · µs · no position feedback</small></div><div id="outputs" class="scroll"></div></article>
+<div id="charts" class="chartgrid"></div>
+</section>
+<section id="wizard" hidden>
+<article><div id="steps" class="wizard"></div><div id="wizBody"></div><div class="pair"><button id="back">Back</button><button id="next" class="primary">Next</button></div></article>
+<div class="grid"><article class="scene"><div class="title"><h2>Mix preview</h2><small>Draft · no output writes</small></div><canvas id="preview"></canvas><div id="how" class="legend"></div></article><article><h2>Pilot and stabilization</h2><p>Move a stick or tilt the board. Preview uses draft settings, fresh sticks and proportional correction. Verify the hardware separately.</p><div class="scroll" id="testMix"></div></article></div>
+</section>
+<section id="rx" hidden><div class="grid"><article><div class="title"><h2>ExpressLRS</h2><small>Pulse width · µs</small></div><div id="sticks"></div></article><article><h2>Link health</h2><div id="radio"></div><h2 class="gap">Primary inputs</h2><p>Use CH1–4 once each. CH5 is reserved for arming.</p><div id="inputs" class="form"></div><div class="tools gap"><button id="detect">Detect sticks</button><button id="binding" data-cmd="bind">Bind receiver</button></div></article></div></section>
+<section id="air" hidden><article><h2>Airframe and mounting</h2><p>Select the nose axis in IMU coordinates. Upright or inverted mounting is detected during level calibration.</p><div id="frameForm" class="form"></div><p id="frameHint"></p><div id="mixForm" class="form"></div></article>
+<article><div class="title"><h2>Aircraft profiles</h2><small>Local to this browser · export to move between computers</small></div>
+<div class="tools"><input id="pname" maxlength="40" placeholder="Profile name" aria-label="Profile name"><button id="keep">Save locally</button><select id="profiles" aria-label="Saved profiles"></select><button id="load">Load draft</button><button id="remove">Delete</button></div>
+<div class="tools gap"><button id="export">Export profile</button><button id="import">Import profile</button><input id="profileFile" type="file" accept=".json" hidden></div><p id="pinfo">Profiles include mixing, channels, servo limits, mounting, modes, PID and failsafe settings. They never enable outputs.</p></article></section>
+<section id="servos" hidden><article><div class="title"><h2>Output routing</h2><small>J1–J8 · one output per connector</small></div><div id="routes" class="scroll"></div><p>Reverse the pilot input and the flight controller correction independently. Both columns apply to each mixed surface. Legacy USB reversals, if used, act on both.</p></article>
+<article><h2>Mechanical limits</h2><p>Subtrim shifts the center. Negative and positive travel are measured from that center in 5 µs steps. The throttle range stays fixed at 1000–2000 µs.</p><div id="limits" class="scroll"></div><div class="gap form" id="diff"></div></article></section>
+<section id="modes" hidden><article><h2>Three-position switch</h2><p>Assign three different modes, including Manual. Move the transmitter switch to check each active position.</p><div class="form" id="switches"></div><div id="modeNow" class="notice gap"></div></article><div class="grid" id="modeCards"></div></section>
+<section id="tune" hidden><article><h2>Acro rate controller</h2><p>P multiplies normalized rate error. I accumulates error up to ±30%. D acts on filtered measured rate. I and D default to zero. These settings require bench testing.</p><div id="pid" class="scroll"></div></article><article><h2>Assist and Level</h2><div id="assist" class="form gap"></div></article><article class="plot"><div class="title"><h2>Rate response</h2><select id="axis"><option>Roll</option><option>Pitch</option><option>Yaw</option></select></div><canvas id="rates"></canvas><div class="legend"><span class="blue">Acro target · °/s</span><span class="good">Measured · °/s</span><span class="warn">FC correction · µs</span></div></article></section>
+<section id="safe" hidden><div class="grid"><article><h2>Control interlocks</h2><div id="locks"></div><div class="form gap" id="timeout"></div><p>Missing primary packets, an invalid arm switch or a mode switch older than 350 ms inhibits the servo buffer. A stale flap input returns the flap to neutral.</p></article><article><h2>Fault simulator</h2><p>Choose a fault to preview the controller policy while armed. This simulation never sends commands.</p><select id="fault"><option>ELRS link lost</option><option>IMU stops responding</option><option>Level exceeds attitude envelope</option><option>Stale mode channel</option><option>Watchdog trips</option><option>Flaps stop updating</option></select><div class="notice gap" id="policy"></div>
+<h3 class="gap">Bench verification</h3><ol class="steps"><li>Remove the propeller. Disconnect the battery, ESC, motor and servos. Keep the antenna attached.</li><li>With outputs locked, connect the receiver and confirm live channels.</li><li>Switch the transmitter off. Observe link loss and the lock indication. Reconnect with throttle idle, CH5 low and Manual selected.</li></ol><div id="loss" class="notice">Waiting for a live link</div></article></div></section>
+<section id="black" hidden><article><div class="title"><h2>Blackbox</h2><small id="count">0 frames</small></div><div class="tools"><button class="primary" id="record">Start recording</button><button id="download">Export log</button><button id="openLog">Open log</button><input type="file" accept=".json" id="logFile" hidden><button id="readLog">Read board RAM</button><button id="clearLog">Restart board logger</button></div>
+<p>Browser recordings hold up to 18,000 live frames. The board also keeps 160 samples in RAM at about 10 Hz, freezes them on link loss and clears them at power-off. Read RAM over USB while locked.</p><canvas id="trace"></canvas><div class="legend"><span class="blue">Roll · °</span><span class="good">Pitch · °</span><span class="warn">Throttle · %</span></div>
+<div class="tools gap"><button id="play">Play</button><button id="rewind">First frame</button><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><code id="clock">00:00.0</code></div><input type="range" id="seek" min="0" max="0" value="0" aria-label="Seek"></article><div class="grid"><article class="scene"><h2>Playback</h2><canvas id="replay"></canvas></article><article><div id="details"></div><div id="replayMix" class="scroll"></div></article></div></section>
+<section id="system" hidden><div class="grid"><article><h2>Sensor diagnostics</h2><div id="health"></div><p id="busHint"></p></article><article><h2>USB commissioning</h2><p>Keep propulsion disconnected. Learn the nose by raising it 30–50° with wings level. Capture the learned direction in Aircraft before saving.</p><div id="commands" class="tools"><button data-cmd="off">Lock outputs</button><button data-cmd="why">Calibration report</button><button data-cmd="cal">Calibrate</button><button data-cmd="nose">Learn nose</button><button data-cmd="i2c">Probe I²C</button><button data-cmd="wifi">Show Wi-Fi key</button><button data-cmd="webcheck">Check Wi-Fi</button></div><div id="key" class="notice gap" hidden></div></article></div>
+<article><div class="title"><h2>USB log</h2><button class="tiny" id="clear">Clear</button></div><pre id="log"></pre></article><article><h2>Firmware and setup network</h2><p>Boot with the transmitter off. After 60 seconds without an established link, join MiniR1-XXXXXX and open http://192.168.4.1/. The radio stops in setup mode. Restart to return to receiver mode.</p><p>To update, close the console, then run Update-MiniR1.cmd from the matching installer. The installer requests USB boot automatically.</p></article></section>
+<section id="servoTest" class="lab" hidden>
+<style>
+#servoTest .stTop{position:sticky;top:6px;z-index:3;background:#12212e;border:1px solid #365062;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;flex-wrap:wrap;box-shadow:0 5px 15px #050a1088}
+#stHalt{border:1px solid #ff9791;background:#552b32;color:#ffd5ce;min-width:135px}
+#stHalt:not(:disabled){color:#270a10;background:#ff938b}
+#servoTest .stSetup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr);gap:16px;margin:16px 0}
+#servoTest .stChip{border:1px solid #365367;background:#0e1c29;border-radius:7px;font:600 13px var(--mono);color:var(--blue);padding:6px 9px}
+#stSetupText{margin:10px 0}
+#stReason{min-height:2.8em;color:var(--gold);margin:10px 0 0}
+#stCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px;margin:12px 0}
+#stCards article{margin:0;min-width:0}
+#stCards .stRail{position:relative;margin:12px 0 4px}
+#stCards input[type=range]{display:block;width:100%;margin:0;accent-color:var(--sea);padding:0;cursor:ew-resize}
+#stCards input:disabled{cursor:default}
+#stCards .stRange{display:flex;justify-content:space-between;color:var(--sub);font:12px var(--mono)}
+#stCards .stRead{font:600 17px var(--mono);color:var(--sea)}
+#stCards .stKeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+#stCards .stKeys button{flex:1 1 auto;font-size:13px;padding:6px 8px}
+#stCards .stTrack{height:4px;background:#283e50;position:relative;margin:12px 8px}
+#stCards .stTrack b{position:absolute;top:-4px;left:50%;height:12px;width:3px;border-radius:2px;background:var(--blue)}
+#servoTest .stActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#servoTest .stActions label[hidden]{display:none}#servoTest .stActions label{display:flex;gap:8px;align-items:center}
+#servoTest .stCheck{display:flex;align-items:flex-start;gap:10px;margin:13px 0;color:var(--fg);font-size:14px}
+.stCheck input{min-height:0;width:18px;height:18px;flex-shrink:0;accent-color:var(--sea)}
+#stSafety{color:var(--sea);font:13px var(--mono)}
+#stHalt:focus-visible,#stStart:focus-visible{outline:2px solid white}
+@media(max-width:1030px){#servoTest .stSetup{grid-template-columns:1fr}}
+@media(max-width:860px){#servoTest .stTop{top:57px;padding:9px;gap:6px}#stHalt{min-width:98px}#stSafety{font-size:12px}}
+</style>
+<div class="stTop">
+ <div><span class="kicker">Physical outputs</span><b id="stGate">Disconnected</b></div>
+ <div><span class="kicker">Throttle lock</span><b id="stSafety">Waiting for map</b></div>
+ <div class="stActions"><button id="stAll">Center all</button><button id="stHalt">■ Stop · Esc</button></div>
+</div>
+<div class="stSetup">
+ <article><h2>Servo test</h2>
+ <div class="stActions"><label>Control <select id="stInput"><option value="0">USB sliders</option><option value="1">Live ELRS</option></select></label><label id="stLimitLabel">Travel <select id="stLimit"><option value="250">25%</option><option value="500">50%</option><option value="1000">100%</option></select></label><label id="stRateLabel">Sweep <select id="stRate"><option value="8">8 seconds</option><option value="12">12 seconds</option><option value="4">4 seconds</option></select></label></div>
+ <p id="stSetupText"></p>
+ <div class="stActions"><button id="stStart" class="primary" disabled>Enable servo test</button><small id="stTime">2 min maximum</small></div>
+ <div id="stReason" role="status"></div>
+ </article>
+ <article><h2>Power &amp; safety</h2>
+ <p>Use a regulated 5 V BEC on + and −. Isolate the ESC signal wire. Never connect battery voltage to a servo header. Connect USB for control.</p>
+ <label class="stCheck"><input type="checkbox" id="stConfirm"><span>Propeller removed, motor leads disconnected and insulated, ESC signal isolated, and pin assignments checked.</span></label>
+ <small>The motor pins stay low during testing. Stop disables the output buffer. Servo power stays on. Restart before normal use.</small>
+ </article>
+</div>
+<div class="title"><h2>Mapped surfaces</h2><small id="stMap"></small></div>
+<div id="stCards"></div>
+<p id="stExplain">Only assigned surfaces appear. The blue marker shows the board's commanded pulse. Physical position requires visual inspection. A sweep cycles one surface at a time until you cancel it. Leaving this tab stops testing.</p>
+</section>
+<section class="lab" id="board" hidden>
+ <div class="grid"><article><div class="title"><h2>Mini R1 • PCB2</h2><select id="mapMode"><option>Running map</option><option>Draft map</option></select></div>
+ <p>Top side · Select a header to inspect its role. Highlighted headers carry calculated signals. The gate indicator shows physical permission.</p>
+ <div id="pcb"></div><div class="tools" id="ports"></div><div id="connector"></div></article>
+ <article><div class="title"><h2>Preflight checks</h2><span class="pill warn">Bench only</span></div><div id="checkList"></div><p>Verify actual travel, direction, range, linkage and failsafe separately. Calculated pulses cannot confirm physical motion.</p></article></div>
+ <div class="grid"><article><h2>Control task</h2><div id="timing"></div></article><article><h2>Receiver trend</h2><canvas class="scope" id="lqPlot"></canvas><small id="linkHint">No receiver data</small></article></div>
+</section>
+<section class="lab" id="calib" hidden>
+ <div class="grid"><article><h2>Accelerometer • six faces</h2><p>Use the bare sensor coordinate system. Rest the board on each face until stable. Capture the dominant signed axis shown below. Each capture averages 12 fresh USB samples.</p>
+ <div class="hint" id="gravity"></div><div class="two" id="faces"></div>
+ <div class="tools"><button id="solve">Calculate calibration</button><button id="wipeFaces">Start over</button></div><p class="hint" id="resultAcc"></p>
+ <h3>Automatic level trim</h3><p>With the nose axis set, support the aircraft at its true level attitude. Apply the six-face calibration and restart before trimming.</p>
+ <div class="tools"><button id="trimIt">Measure level</button><button id="trimZero">Clear trim</button></div><p id="trimResult"></p></article>
+ <article><h2>Stabilization</h2><p>Per-axis multipliers follow the global assist gain. The transition ramp applies to assisted surface changes only. Manual and lock remain immediate.</p>
+ <p class="hint" id="accValues"></p><div id="extra" class="two"></div><div id="filterInfo" class="hint"></div>
+ <h3>Persistent settings</h3><p>Accelerometer, trim, axis gains, twin mix and external compass share this save. A verified write locks outputs until restart. Use USB with the transmitter off.</p>
+ <div class="tools"><button id="saveLab" class="primary">Save &amp; verify</button><button id="reread">Read active</button><button id="defaultsLab">Reset draft</button></div><p id="labResult" class="hint"></p></article></div>
+</section>
+<section class="lab" id="analysis" hidden>
+ <div class="grid"><article><div class="title"><h2>Vibration spectrum</h2><select id="fftAxis"></select></div><p>256 consecutive IMU samples · Hann window · 0 to 125 Hz nominal. Capture over USB while locked.</p>
+ <canvas id="fftPlot" class="scope"></canvas><div class="tools"><button class="primary" id="getFFT">Capture burst</button><button id="testFFT">Reference • 31.25 Hz</button></div><p class="hint" id="fftNote"></p></article>
+ <article><div class="title"><h2>Rate tracking</h2><select id="pidAxis"><option>Roll</option><option>Pitch</option><option>Yaw</option></select></div>
+ <p><span class="blue">Requested</span> / <span class="good">measured</span> · Acro only · °/s · dashboard samples or simulated controller</p>
+ <canvas id="pidPlot" class="scope"></canvas><div class="tools"><select id="pidSource"><option>Live Acro</option><option>Simulator</option><option>Loaded blackbox</option></select></div><p class="hint" id="pidNote"></p></article></div>
+ <div class="grid"><article><h2>Compare blackboxes</h2><p>Load two USB JSON recordings. Both traces start at elapsed time zero.</p>
+ <div class="two"><label>Run A<input type="file" id="runA" accept=".json"></label><label>Run B<input type="file" id="runB" accept=".json"></label></div>
+ <select id="metric"><option>Roll °</option><option>Pitch °</option><option>Roll °/s</option><option>Pitch °/s</option><option>Yaw °/s</option></select><canvas class="scope" id="comparePlot"></canvas><div class="hint" id="compareResult"></div></article>
+ <article><h2>Profile differences</h2><p>Compare the 72 aircraft settings. Select saved profiles from Aircraft or the current draft.</p><div class="two"><select id="profA"></select><select id="profB"></select></div><button id="compareProfiles">Compare profiles</button><div id="profileDiff"></div></article></div>
+</section>
+<section class="lab" id="simulator" hidden>
+ <article><div class="title"><h2>Flight dynamics lab</h2><span class="pill" id="backend">Isolated • no PWM</span></div>
+ <div class="tools"><select id="engine"><option>Software • WebAssembly</option><option>Hardware • USB</option></select><select id="simMode"></select><button class="primary" id="startSim">Start simulation</button><button id="stopSim">Stop</button><button id="simLog">Export log</button></div>
+ <p id="simMsg" class="hint">The browser models the aircraft. Both modes run the same C++ controller with synthetic inputs. HIL locks the physical gate until reset.</p></article>
+ <div class="grid"><article><div class="title"><h2 id="simTitle">Virtual aircraft</h2><span id="simState" class="pill">Idle</span></div>
+ <canvas id="simPlane" class="big scene"></canvas><div id="simStats"></div><canvas id="simPlot" class="scope"></canvas><small>Roll • pitch • yaw rates in °/s</small></article>
+ <article><h2>Airframe &amp; environment</h2><p>SITL uses the Aircraft draft. HIL uses the active board settings. Changes to aircraft settings require restarting the run.</p>
+ <div class="two" id="dynamics"></div><h3>Virtual pilot</h3><div class="tools"><label><input type="checkbox" id="gamepad"> TX16S USB joystick</label><button id="centerSim">Center sticks</button></div>
+ <div class="hint" id="padInfo"></div><div class="two" id="sticksSim"></div>
+ <h3>Fault injection</h3><div class="two"><label><input type="checkbox" id="rcFail"> Link interruption</label><label><input type="checkbox" id="imuFail"> IMU failure</label><label><input type="checkbox" id="backward"> Reversed roll sensor</label></div>
+ <p>Restart to rearm after link loss. A sensor fault latches Manual until cleared in Manual. This simplified aerodynamic model is for regression tests.</p></article></div>
+</section>
+<section class="lab" id="navLab" hidden>
+ <div class="grid"><article><div class="title"><h2>Flight track</h2><select id="plotMode"><option>GPS • live</option><option>Simulation • local</option></select></div>
+ <canvas class="big scope" id="navPlot"></canvas><div class="tools"><button id="markHome">Mark home</button><button id="trackOut">Export track</button><button id="clearTrack">Clear track</button></div>
+ <p class="hint" id="navHint"></p><div id="homeData"></div></article>
+ <article><div class="title"><h2>AxisFlying M80Q</h2><span id="navStatus" class="pill">Waiting</span></div><div id="gpsData"></div>
+ <p>J9.4 receives module TX at 38,400 baud. J9.1 is ground. Verify power and logic levels before connection. The GPS page never arms or sends steering commands.</p></article></div>
+ <div class="grid"><article><h2>Mission planner</h2><p>Click the map to add points or enter offsets from home. North is up. Route following, return, orbit and landing are available in Simulator only.</p>
+ <div class="two"><label>East m<input type="number" id="east" value="120"></label><label>North m<input type="number" id="north" value="160"></label><label>Target m above home<input id="wpAlt" type="number" value="40" min="10" max="300"></label><label>Fence radius m<input type="number" id="fence" min="50" max="5000" value="600"></label></div>
+ <div class="tools"><button id="addWp">Add point</button><button id="undoWp">Undo</button><button id="planOut">Export</button><label>Import<input id="planIn" type="file" accept=".json"></label></div><div id="waypointList"></div><p class="hint" id="routeNote"></p></article>
+ <article><h2>External compass</h2><p>QMC5883L or IST8310 • J12.3 SDA, J12.4 SCL. Rotate the disconnected airframe through all orientations, away from motors and steel. Use a level module with known axis alignment.</p>
+ <div id="compassData"></div><div class="two"><label>Alignment offset °<input type="number" id="magAngle" min="-180" max="180" value="0"></label></div>
+ <div class="tools"><button id="magStart">Start rotation</button><button id="magFinish">Compute offsets</button></div><p id="magMsg" class="hint"></p>
+ <p>Use Calibration to save the result over USB. Heading is magnetic, separate from GPS ground track. Check cardinal directions and tilt before relying on it.</p></article></div>
+</section>
+
+<section class="lab" id="updater" hidden><article><h2>Verified USB update</h2>
+<p>Start the console with <b>Open-MiniR1.cmd</b> from the extracted kit for the local USB updater. The standalone viewer and the board Wi-Fi page cannot write firmware.</p>
+<div class="tools"><select id="buildList"></select><button id="install" class="primary" disabled>Update &amp; verify</button></div>
+<p>Keep the antenna attached. Remove the propeller and disconnect flight battery, ESC, motor and all servo power. USB only. Use the same radio major version and region. Never disconnect during a write.</p>
+<label><input type="checkbox" id="usbSafe"> I verified USB-only power and disconnected actuators.</label>
+<p id="updateStatus" class="data"></p></article></section>
+
+<div class="pair bar" id="editbar"><div><h3 id="draft">Settings</h3><small id="validation"></small></div><div class="tools"><button id="reset">Defaults</button><button id="discard">Revert</button><button class="primary" id="save">Save to board</button></div></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),text=(id,v)=>$(id).textContent=v;
+const onBoard=false;
+const DEFAULTS=[1,2,3,4,6,0,1,2,1,2,3,4,0,0,0,0,0,1,0,0,0,0,1,25,15,150,100,90,100,
+ 0,0,7,0,0,0,150,1,100,0,0,100,0,0,100,0,0,100,100,100,100,100,100,
+ 70,70,100,70,70,70,70,70,100,70,70,70,100,100,100,100,100,100,0,0];
+const modes=['Manual','Gyro','Acro','Level','Angle hold'],modeCode=['MAN','GYRO','ACRO','LEVEL','HOLD'],airnames=['Conventional','Flying wing','V-tail','Twin motor'],
+ axes=['Roll','Pitch','Yaw'],colors=['#70bdff','#61e3bd','#ffc277'],dash='–',rad=Math.PI/180;
+const tabs={live:'Dashboard',wizard:'Setup wizard',rx:'Receiver',air:'Aircraft',servos:'Servos',modes:'Flight modes',tune:'Tuning',safe:'Failsafe',black:'Blackbox',system:'System',servoTest:'Servo Test',board:'PCB & preflight',calib:'Calibration',analysis:'Analysis',simulator:'Simulator',navLab:'Navigation',updater:'Firmware'};
+const icons=['M3 14a9 9 0 1 1 18 0v4H3ZM12 14l4-5M7 13h1M12 7v1','M4 20l13-13 2 2L6 22zM5 3v6M2 6h6M17 14v6M14 17h6','M12 12v10M9 22h6M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14','M11 3l2 0 1 6 8 5-1 2-7-2-1 5 2 2H9l2-2-1-5-7 2-1-2 8-5z','M3 8h18v12H3zM7 8V4h10v4M7 14h10M12 11v6','M3 6h18M3 12h18M3 18h18M7 4v4M17 10v4M9 16v4','M2 12h4l3-8 5 16 3-8h5','M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6','M3 4h18v16H3zM7 10h3v5H7zM14 8v8M17 10v4','M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3'];
+let active='live',last=null,stamp=0,source='offline',ready=false,saving=false,dirty=false;
+let historyData=[],serialLog=[],legacyRaw={},port,reader,heartbeat,demoTimer,firmware=0;
+let cfg=DEFAULTS.slice(),saved=cfg.slice(),waitAck=null,rcSeen=false,lossSeen=false,returnSeen=false;
+const range=(start,n)=>Array.from({length:n},(_,i)=>i+start),clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),num=(v,n=1,u='')=>Number.isFinite(v)?v.toFixed(n)+u:dash;
+const esc=x=>String(x??dash).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
+function message(t,cls='') {text('msg',t);$('msg').className=cls}
+function badge(t,cls=''){text('status',t);$('status').className='pill '+cls}
+function note(t){serialLog.push(t);serialLog=serialLog.slice(-80);text('log',serialLog.join('\n'));$('log').scrollTop=$('log').scrollHeight}
+function table(cols,rows){return '<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function details(id,items){$(id).innerHTML=items.map(([k,v])=>'<div class="detail">'+esc(k)+'<b>'+esc(v)+'</b></div>').join('')}
+function tab(name){
+ if(active==='servoTest'&&name!=='servoTest'){if(stSession||stRemote(last))stEnd('Stopped on exit.');$('stConfirm').checked=false;}
+ if(name!=='wizard')baseline=null;
+ active=name;
+ for(let b of all('[data-tab]')){let yes=b.dataset.tab===name;b.classList.toggle('active',yes);$(b.dataset.tab).hidden=!yes;if(yes)b.scrollIntoView({block:'nearest',inline:'nearest'})}
+ text('heading',tabs[name]);window.scrollTo(0,0);if(active==='wizard')wizard();if(active==='black')playback();if(active==='air')profiles();render(last);validate()
+}
+function header(c,i){return c[i===5?30:i+8]}
+function names(c){if(c[29]===3)return ['Aileron','Elevator','Motor L','Rudder','Motor R','Flap'];return c[29]===1?['Elevon L','Unused','Throttle','Rudder','Elevon R','Flap']:['Aileron L',c[29]===2?'V-tail L':'Elevator','Throttle',c[29]===2?'V-tail R':'Rudder','Aileron R','Flap']}
+function problem(c){
+ if(!Array.isArray(c)||c.length!==72 || !c.every(x=>Number.isInteger(x)&&x>=0&&x<=255))return 'Use whole numbers in every field.';
+ const within=(i,a,b)=>c[i]>=a&&c[i]<=b;
+ if(new Set(c.slice(0,4)).size!==4||c.slice(0,4).some(x=>x<1||x>4))return 'Assign CH1–4 once each.';
+ if(!within(4,6,12)||!within(31,6,12)||(c[30]&&c[4]===c[31]))return 'Use distinct mode and flap channels from CH6–12.';
+ const m=c.slice(5,8);
+ if(new Set(m).size!==3||!m.includes(0)||m.some(x=>x>4))return 'Choose three different modes including Manual.';
+ const ports=range(0,6).map(i=>header(c,i)).filter(Boolean);
+ if(new Set(ports).size!==ports.length||ports.some(x=>x>8))return 'Each active servo needs a different J connector.';
+ if(!c[8]||!c[10]||(c[29]===1?(c[9]||!c[12]):(!c[9]||!c[11])))return 'Missing or incompatible output for the airframe.';
+ if(c[29]===3&&!c[12])return 'Assign the second motor.';
+ if(c[29]>3||c[34]>4||c[33]>80||!within(35,60,150))return 'Check the airframe, nose, differential and timeout.';
+ if([...c.slice(13,23),c[32],c[36],c[70],c[71]].some(x=>x>1)||c[20])return 'Invalid direction or switch.';
+ if(!within(23,5,45)||!within(24,5,30)||!within(28,25,150)||c.slice(25,28).some(x=>x<30||x>240))return 'Check the angle, gain and rate limits.';
+ for(let i=37;i<=45;i++)if(c[i]>[200,100,30][(i-37)%3])return 'PID limits are P 0–200, I 0–100, D 0–30.';
+ for(let i=0;i<6;i++){
+  let center=1400+c[46+i];
+  if(c[46+i]>200||!within(52+i,20,100)||!within(58+i,20,100)||!within(64+i,10,100)||center-c[i+52]*5<1000||center+c[i+58]*5>2000)return 'Check '+names(c)[i]+' limits. Stay within 1000–2000 µs.';
+  if(i===2&&[48,54,60,66].some(k=>c[k]!==100))return 'Throttle endpoints are fixed.';
+ }
+ return '';
+}
+function fresh(){return last&&performance.now()-stamp<1500}
+function canSave(){
+ return fresh()&&!last.st?.[1]&&last.r1===6&&ready&&!last.trip&&last.gate==='LOCK'&&!last.link&&last.arm==='SAFE'&&!last.auto&&(!cfg.slice(5,8).includes(4)&&cfg[29]!==3||[9,10].includes(last.build))&&['WAIT','BIND','RF_FAIL','WIFI'].includes(last.state)&&['usb','wifi'].includes(source)
+}
+function validate(){
+ let err=problem(cfg),ok=canSave();
+ dirty=cfg.join()!==saved.join();
+ $('editbar').toggleAttribute('data-dirty',dirty);$('editbar').hidden=!dirty&&['live','system','black','board','analysis','simulator','calib','navLab','updater','servoTest'].includes(active);
+ $('save').disabled=!!err||!ok||!dirty||saving;
+ $('discard').disabled=!dirty||saving;$('reset').disabled=saving;
+ text('draft',saving?'Verifying…':dirty?'Unsaved draft':last?.pending?'Restart required':'Settings');
+ text('validation',err||(saving?'Keep the board connected.':!ok?'To save, connect Fix 10 with TX off, SAFE and LOCK.':last.pending?'Restart the board to load saved settings.':dirty?'Saving clears stored output permission. Restart to apply.':'Saved configuration loaded.'));
+ $('validation').className=err?'bad':dirty?'warn':'';
+ for(let b of all('[data-cmd]'))b.disabled=source!=='usb'||!fresh()||(b.dataset.cmd!=='off'&&(last.gate!=='LOCK'||last.st?.[1]))||saving;
+ for(let id of ['readLog','clearLog'])$(id).disabled=source!=='usb'||!fresh()||last.r1!==6||!!last.st?.[1]||last.gate!=='LOCK'||last.arm==='ARM';
+ return !err
+}
+function field(i,title,html){return title?'<label>'+title+html+'</label>':html}
+function select(i,title,arr,fmt=x=>x){
+ return field(i,title,'<select aria-label="'+(title||'Routing '+i)+'" data-i="'+i+'" class="'+(cfg[i]&&((i>=13&&i<=22)||i===32)?'flip':'')+'">'+arr.map(x=>'<option value="'+x+'" '+(x===cfg[i]?'selected':'')+'>'+fmt(x)+'</option>').join('')+'</select>')
+}
+function number(i,title,min,max,scale=1,offset=0){
+ return field(i,title,'<input type="number" aria-label="'+(title||'Setting '+i)+'" data-i="'+i+'" data-scale="'+scale+'" data-add="'+offset+'" min="'+min+'" max="'+max+'" step="'+scale+'" value="'+(cfg[i]*scale+offset)+'">')
+}
+const ch=x=>'CH'+x,reverse=(i,title)=>select(i,title,[0,1],x=>x?'Reverse':'Normal'),portSelect=(i,optional)=>select(i,'',range(optional?0:1,optional?9:8),x=>x?'J'+x:'Off');
+const primary=['Aileron','Elevator','Throttle','Rudder'];
+function inputs(){return primary.map((name,i)=>select(i,name,range(1,4),ch)).join('')}
+function aircraft(){return select(29,'Wing and tail',[0,1,2,3],x=>airnames[x])+select(34,'Nose axis',[0,1,2,3,4],x=>['Learn over USB','+X','−X','+Y','−Y'][x])}
+function routeTable(){
+ return table(['Function','Input','Header','Pilot','FC correction'],names(cfg).map((name,i)=>{
+  if(i===1&&cfg[29]===1)return null;
+  if(i===4&&cfg[29]===3)return [name,'Throttle mix',portSelect(12,false),'Paired','Locked'];
+  return [name,i===5?select(31,'',range(6,7),ch):cfg[29]===1&&(i===0||i===4)?'Roll + pitch':cfg[29]===2&&(i===1||i===3)?'Pitch + yaw':ch(cfg[i===4?0:i]),portSelect(i===5?30:8+i,i===5||i===4&&cfg[29]!==1||i===3&&cfg[29]===1),reverse(i===5?32:13+i,''),i===2||i===5?dash:reverse(18+i,'')]
+ }).filter(Boolean))
+}
+function switches(){return select(4,'Mode switch',range(6,7),ch)+['Low','Middle','High'].map((x,i)=>select(5+i,x,[0,1,2,3,4],x=>modes[x])).join('')}
+function controls(){
+ $('inputs').innerHTML=inputs();$('frameForm').innerHTML=aircraft()+'<button id="useAxis">Use learned axis</button>';
+ $('useAxis').onclick=()=>{let i=[0,1,-1,2,-2].indexOf(last?.axis?.[0]);if(i<=0||!fresh()||source==='demo')return message('Learn nose first from System over USB.','warn');cfg[34]=i;controls()};
+ text('frameHint',['Choose a second aileron and a flap output in Servos.','Elevons combine roll and pitch at half travel each. A separate rudder is optional.','The two tail servos combine pitch and yaw at half travel each.','Motor R follows Motor L with optional yaw differential. Set it in Calibration. Both share the throttle interlock.'][cfg[29]]);
+ let m=cfg[29]===1?'Elevon pitch':'Tail yaw';
+ $('mixForm').innerHTML=([1,2].includes(cfg[29])?reverse(70,m+' · pilot')+reverse(71,m+' · FC'):'')+select(36,'ELRS downlink',[0,1],x=>x?'Enabled':'Off');
+ $('routes').innerHTML=routeTable();
+ $('limits').innerHTML=table(['Surface','Trim µs','− travel µs','+ travel µs','Scale %','Range µs'],names(cfg).map((x,i)=>i===2||i===4&&cfg[29]===3||!header(cfg,i)?null:[x,number(46+i,'',-100,100,1,-100),number(52+i,'',100,500,5),number(58+i,'',100,500,5),number(64+i,'',10,100),'<span id="bounds'+i+'"></span>']).filter(Boolean));
+ $('diff').innerHTML=cfg[29]===1?'':number(33,'Aileron differential · reduce negative travel (%)',0,80);
+ $('switches').innerHTML=switches();
+ $('pid').innerHTML=table(['Axis','Rate °/s','P %','I %/s','D ms'],axes.map((x,i)=>[x,number(25+i,'',30,240),number(37+i*3,'',0,200),number(38+i*3,'',0,100),number(39+i*3,'',0,30)]));
+ $('assist').innerHTML=number(28,'Assist gain %',25,150)+number(23,'Level bank °',5,45)+number(24,'Level pitch °',5,30);
+ $('timeout').innerHTML=number(35,'Primary link timeout · 60–150 ms',60,150);
+ bounds();if(active==='wizard')wizard();validate();
+}
+function bounds(){for(let i=0;i<6;i++)if($('bounds'+i)){
+ const k=cfg[i+64]*.05,x=1400+cfg[i+46],diff=cfg[29]!==1&&(i===0||i===4)?1-cfg[33]/100:1;
+ text('bounds'+i,Math.round(x-cfg[i+52]*k*diff)+' – '+Math.round(x+cfg[i+58]*k))
+}}
+function change(i,x){
+ cfg[i]=x;
+ if(i===29){
+  if(x===3&&!cfg[12])cfg[12]=freePort();
+  if(x===1){cfg[9]=0;if(!cfg[12])cfg[12]=freePort();cfg[17]=1;cfg[22]=1}
+  else {if(!cfg[9])cfg[9]=freePort();if(!cfg[11])cfg[11]=freePort()}
+ }
+ if(i===30&&x&&cfg[4]===cfg[31])cfg[31]=cfg[4]===7?6:7;
+ checked={};bounds();validate()
+}
+function freePort(){return range(1,8).find(x=>!range(0,6).some(i=>header(cfg,i)===x))||0}
+document.addEventListener('input',e=>{
+ const el=e.target;if(!el.hasAttribute('data-i'))return;
+ const i=+el.dataset.i,v=el.value===''?NaN:(+el.value-(+el.dataset.add||0))/(+el.dataset.scale||1);
+ change(i,v);if(el.tagName==='SELECT')controls()
+});
+$('reset').onclick=()=>{cfg=DEFAULTS.slice();checked={};controls()};
+$('discard').onclick=()=>{cfg=saved.slice();checked={};controls()};
+function adopt(c){saved=c.slice();cfg=c.slice();checked={};controls()}
+function profileList(){try{return JSON.parse(localStorage.getItem('miniR1.v6')||'[]').filter(x=>typeof x.name==='string'&&!problem(x.cfg))}catch{return []}}
+function profiles(){let a=profileList();$('profiles').innerHTML=a.length?a.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+'</option>').join(''):'<option>No profiles</option>';$('remove').disabled=$('load').disabled=!a.length}
+function writeProfiles(a){try{localStorage.setItem('miniR1.v6',JSON.stringify(a));profiles();return true}catch{text('pinfo','Browser storage unavailable. Use Export profile.');return false}}
+function objectFile(name,data){let url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function profile(){return {format:'MiniR1-6',name:$('pname').value.trim()||'My aircraft',cfg:cfg.slice()}}
+$('keep').onclick=()=>{if(!validate())return;let p=profile(),a=profileList();if(a.some(x=>x.name===p.name)&&!confirm('Replace this local profile?'))return;if(writeProfiles([p,...a.filter(x=>x.name!==p.name)]))text('pinfo','Saved '+p.name+' locally. Use Save to board to apply it.')};
+$('remove').onclick=()=>{let a=profileList();if(confirm('Delete this local profile?')){a.splice(+$('profiles').value,1);writeProfiles(a)}};
+function loadProfile(p){if(!p||p.format!=='MiniR1-6'||problem(p.cfg))throw Error('Invalid Fix 6 profile');cfg=p.cfg.slice();checked={};$('pname').value=String(p.name||'Aircraft').slice(0,40);controls();text('pinfo','Draft loaded. Check mounting, limits and directions before saving.')}
+$('load').onclick=()=>loadProfile(profileList()[+$('profiles').value]);
+$('export').onclick=()=>{if(validate())objectFile('MiniR1-profile.json',profile())};
+function inputFile(id,limit,fn){$(id).onchange=async()=>{let f=$(id).files[0];$(id).value='';if(!f)return;try{if(f.size>limit)throw Error('File too large');fn(JSON.parse(await f.text()))}catch(e){message(e.message,'bad')}}}
+$('import').onclick=()=>$('profileFile').click();inputFile('profileFile',10000,loadProfile);
+function canvas(id){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,ratio=Math.min(2,devicePixelRatio||1);
+ c.width=w*ratio;c.height=h*ratio;
+ const g=c.getContext('2d');g.scale(ratio,ratio);return [g,w,h];
+}
+function horizon(roll,pitch,valid){
+ const [g,w,h]=canvas('horizon');g.translate(w/2,h/2+3);
+ const rad=Math.min(w/2-31,h/2-24),deg=Math.PI/180;
+ function line(x,y,u,v,c,l=1){g.strokeStyle=c;g.lineWidth=l;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+ function circle(r,c,fill=false){g.beginPath();g.arc(0,0,r,0,2*Math.PI);if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.lineWidth=1;g.stroke()}}
+ circle(rad+9,'#293747');circle(rad+1,'#526577');g.save();circle(rad,'#111922',true);g.clip();g.rotate(-roll*deg);
+ const px=rad/43;
+ g.translate(0,Math.max(-90,Math.min(90,pitch))*px);
+ const sky=g.createLinearGradient(0,-rad,0,0);sky.addColorStop(0,valid?'#185691':'#263a50');sky.addColorStop(1,valid?'#4796cb':'#36526a');
+ g.fillStyle=sky;g.fillRect(-rad,-5*rad,2*rad,5*rad);g.fillStyle=valid?'#805744':'#403939';g.fillRect(-rad,0,2*rad,5*rad);
+ line(-rad,0,rad,0,'#f6feff',2);
+ g.fillStyle='#f5f9ff';g.font='11px Consolas, monospace';g.textAlign='center';g.textBaseline='middle';
+ for(let n=-90;n<=90;n+=5){if(!n)continue;let y=-n*px,a=n%10?10:26;line(-a,y,a,y,'#e3edf5');if(!(n%10)){g.fillText(Math.abs(n),-a-15,y);g.fillText(Math.abs(n),a+15,y)}}
+ g.restore();
+ for(let n=-90;n<=90;n+=10){g.save();g.rotate(n*deg);line(0,-rad-4,0,-rad-(n%30?10:16),'#91abc0',n%30?1:2);g.restore()}
+ g.save();g.rotate(-roll*deg);g.beginPath();g.moveTo(0,-rad-3);g.lineTo(6,-rad+9);g.lineTo(-6,-rad+9);g.closePath();g.fillStyle='#fff';g.fill();g.restore();
+ for(let k of [-1,1]){line(65*k,0,23*k,0,'#101821',6);line(23*k,-2,23*k,12,'#101821',6);line(65*k,0,23*k,0,'#ffd476',3);line(23*k,-1,23*k,11,'#ffd476',3)}
+ circle(4,'#101821',true);circle(2.5,'#ffd476',true);
+ if(!valid){g.fillStyle='#08101ada';g.fillRect(-70,24,140,26);g.fillStyle='#dce6ef';g.font='12px Segoe UI';g.textAlign='center';g.fillText('No valid attitude',0,41)}
+}
+function chart(id,points,scale=1){
+ const [g,w,h]=canvas(id);if(!w)return;
+ let hi=Math.max(scale,...points.flat().filter(Number.isFinite).map(Math.abs));
+ g.font='10px Consolas,monospace';g.strokeStyle='#283848';g.fillStyle='#92a7bc';g.lineWidth=1;
+ for(let j=0;j<=4;j++){let y=8+j*(h-16)/4;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();if(j%2===0)g.fillText(Number((hi*(1-j/2)).toFixed(1)),1,y+3)}
+ for(let i=0;i<3;i++){
+  g.beginPath();let seen=false;g.strokeStyle=colors[i];g.lineWidth=1.8;
+  points.forEach((p,j)=>{let v=p?.[i];if(!Number.isFinite(v)){seen=false;return}let x=40+(w-42)*j/Math.max(1,points.length-1),y=h/2-v/hi*(h/2-9);
+   if(seen)g.lineTo(x,y);else g.moveTo(x,y);seen=true});g.stroke()
+ }
+}
+let orbit=-.53,tilt=.55,drag=null;
+for(const id of ['plane','preview','replay']){
+ let el=$(id);
+ el.onpointerdown=e=>{drag=[e.clientX,e.clientY,orbit,tilt];el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(!drag)return;orbit=drag[2]+(e.clientX-drag[0])*.01;tilt=clamp(drag[3]+(e.clientY-drag[1])*.01,-1.5,1.57);redraw()};
+ el.onpointerup=el.onpointercancel=()=>drag=null
+}
+function redraw(){if(active==='black')playback();else render(last)}
+for(let [key,az,el] of [['rear',0,.12],['top',0,1.57],['orbit',-.53,.55]])$(key).onclick=()=>{orbit=az;tilt=el;redraw()};
+function aircraftView(id,c,roll,pitch,outputs){
+ const [g,w,h]=canvas(id);if(!w)return;
+ const faces=[],s=Math.min(w/5.7,h/3.95),bank=-roll*rad,nose=pitch*rad;
+ function rotate(a,b,r){return [a*Math.cos(r)-b*Math.sin(r),a*Math.sin(r)+b*Math.cos(r)]}
+ function project([x,y,z],fixed=false){
+  if(!fixed){[x,z]=rotate(x,z,bank);[y,z]=rotate(y,z,nose)}
+  ;[x,y]=rotate(x,y,orbit);[y,z]=rotate(y,z,tilt);
+  let k=8/(8+y);return [w/2+x*s*k,h/2-z*s*k,y]
+ }
+ function face(color,...vertices){let pts=vertices.map(p=>project(p));faces.push([pts.reduce((a,v)=>a+v[2],0)/pts.length,color,pts])}
+ g.strokeStyle='#41648655';g.lineWidth=1;
+ for(let j=1;j<=3;j++){g.beginPath();for(let i=0;i<=80;i++){let a=i*Math.PI/40;let [x,y]=project([Math.cos(a)*.83*j,Math.sin(a)*.83*j,-.58],true);g.lineTo(x,y)}g.stroke()}
+ const wing=c[29]===1,v=c[29]===2;
+ const def=i=>header(c,i)?clamp(((outputs?.[i]??(1400+c[46+i]))-(1400+c[46+i]))/420,-1,1)*.55:0;
+ function flap(i,a,b,len,angle=0,sign=1){
+  let r=def(i)*sign,dy=-Math.cos(r)*len,dz=Math.sin(r)*len;
+  let edge=([x,y,z])=>[x-Math.sin(angle)*dz,y+dy,z+Math.cos(angle)*dz];
+  face(!header(c,i)?'#637c93':Math.abs(r)>.03?'#ffc277':'#4fd6b3',a,b,edge(b),edge(a))
+ }
+ for(let side of [-1,1]){
+  if(c[29]===3){
+   const x=.86*side,j=side<0?2:4;
+   face('#43658b',[x-.14,.87,.02],[x+.14,.87,.02],[x+.115,-.19,.02],[x-.115,-.19,.02]);
+   const power=clamp(((outputs?.[j]||1000)-1000)/1000,0,1);
+   for(let k=0;k<12;k++){
+    let a=k*Math.PI/6,b=a+Math.PI/6;
+    face(power>.01?'#60e1be99':'#6997ae77',[x,.9,.05],[x+.33*Math.cos(a),.9,.05+.33*Math.sin(a)],[x+.33*Math.cos(b),.9,.05+.33*Math.sin(b)])
+   }
+  }
+  let t=side,root=[.09*t,-.18,0],tip=[2.18*t,wing?-.87:-.42,0],front=[2.22*t,wing?-.29:.04,.03];
+  let leading=[.085*t,wing?1.33:.64,.03],mid=[.95*t,wing?-.46:-.28,0];
+  face(t>0?'#ccddea':'#b6cada',leading,front,tip,root);
+  face('#7e98af',root,tip,[tip[0],tip[1],-.05],[.1*t,-.18,-.08]);
+  face('#5aa5d0',[1.83*t,wing?-.02:.15,.038],front,tip,[1.84*t,wing?-.76:-.375,.01]);
+  face('#112938',[1.72*t,wing?.055:.19,.04],[1.82*t,wing?-.015:.16,.04],[1.83*t,wing?-.76:-.38,.015],[1.73*t,wing?-.723:-.36,.015]);
+  flap(t<0?0:(c[12]&&c[29]!==3?4:0),mid,tip,.21,0,t>0&&(!c[12]||c[29]===3)?-1:1);
+  flap(5,root,mid,.22);
+  if(!wing){
+   let ht=v?.59:.07,rt=[t*.04,-1.31,.07],end=[t*.85,-1.58,ht];
+   face('#9db6ce',rt,[.04*t,-.9,.1],[.85*t,-1.26,ht],end);
+   flap(v&&t>0?3:1,rt,end,.155,t*(v?.6:0))
+  }
+  if(!v){
+   let x=wing?t*1.99:0,y=wing?-.64:-1.46,z=wing?.37:.71;
+   face('#819eb9',[x,y+.7,.01],[x,y+.26,z],[x,y,z],[x,y,.01]);
+   let q=def(3);face(c[11]?'#61e3bd':'#708498',[x,y,.01],[x,y,z],[x+.15*Math.sin(q),y-.15,z-.055],[x+.15*Math.sin(q),y-.15,.01])
+  }
+ }
+ let rings=wing?[[1.5,.018],[.95,.19],[.15,.21],[-.54,.06]]:[[1.65,.018],[1.26,.16],[.28,.195],[-.42,.14],[-1.56,.042]];
+ function pt([y,r],i){return [Math.sin(i*Math.PI/4)*r,y,Math.cos(i*Math.PI/4)*r+.05]}
+ for(let j=1;j<rings.length;j++)for(let i=0;i<8;i++){
+  let a=rings[j-1],b=rings[j];face(j===1?'#5be1ba':['#f1f7fc','#a8c1d7','#829fb8','#58728f','#5a758d','#738faa','#bad1e1','#e3edf5'][i],pt(a,i),pt(a,i+1),pt(b,i+1),pt(b,i))
+ }
+ for(let t of [-1,1])face('#173449',[0,1.1,.22],[.125*t,.52,.21],[0,.08,.246],[0,.57,.34]);
+ faces.sort((a,b)=>b[0]-a[0]);
+ for(let [,color,pts] of faces){g.beginPath();for(let [x,y] of pts)g.lineTo(x,y);g.closePath();g.fillStyle=color;g.fill();g.strokeStyle='#0d203747';g.lineWidth=.8;g.stroke()}
+}
+function tiltAngles(s){
+ if(s&&['OK','HOLD'].includes(s.imu)&&s.sampleAge<600&&s.att?.slice(0,2).every(Number.isFinite))return s.att;
+ if(s?.imu==='CAL'&&s.raw&&s.sampleAge<600){let [x,y,z]=s.raw;return [Math.atan2(y,Math.abs(z))/rad,Math.atan2(x,Math.hypot(y,z))/rad]}
+ return []
+}
+function showMix(id,c,s,full=true){
+ const fmt=x=>Number.isFinite(x)?(x>0?'+':'')+x:dash;
+ $(id).innerHTML=table(full?['Surface','Pilot','FC','Mixed','Travel','Pin cmd']:['Surface','Pilot','FC','Mixed'],names(c).map((name,i)=>{
+  const j=header(c,i);if(!j)return null;
+  const v=s?.out?.[i],pin=s?.gate==='TEST'?(stMotor(c,i)?null:v):s?.gate==='PWM'||s?.gate==='SERVO'?((i===2||i===4&&c[29]===3)&&s.gate==='SERVO'?1000:v):null;
+  let row=['<small>J'+j+'</small>'+name,fmt(s?.pilot?.[i]),'<span class="good">'+fmt(s?.fc?.[i])+'</span>',num(v,0)];
+  if(full)row.push(track(v?clamp((v-1000)/10,0,100):0),num(pin,0));return row
+ }).filter(Boolean))
+}
+function track(width,color='var(--blue)'){return '<div class="track"><i style="width:'+width+'%;background:'+color+'"></i></div>'}
+function sticks(s){$('sticks').innerHTML=range(0,12).map(i=>{let x=s?.ch[i]||0;return '<div class="stick"><span>CH'+(i+1)+'</span>'+track(clamp((x-988)/10.24,0,100),i===4?'var(--gold)':i===cfg[4]-1?'var(--sea)':'var(--blue)')+'<b>'+num(x||null,0)+'</b></div>'}).join('')}
+function points(s){let r=s?.raw&&s.sampleAge<600&&!['FAIL','STALE'].includes(s.imu)?s.raw:null;return {acc:r?.slice(0,3).map(x=>x/4096),gyr:r?.slice(3).map(x=>x/32.768),mag:s?.mag,bar:s?.bar?[s.bar[2]]:null}}
+const sensorDefs=[['acc','Acceleration','g',1.3,3],['gyr','Angular velocity','°/s',15,2],['bar','Barometer','BMP388',1,2],['mag','Magnetic field','µT',50,2]];
+function plots(s){
+ let h=points(s);
+ for(let [id,title,unit,scale,n] of sensorDefs){
+  let vals=id==='bar'?s?.bar:h[id],labels=id==='bar'?['hPa','°C','m rel']:['X','Y','Z'];
+  $(id).innerHTML=labels.map((x,i)=>'<span style="color:'+colors[i]+'">'+x+' '+num(vals?.[i],n)+'</span>').join('');
+  chart(id+'Chart',historyData.map(d=>points(d)[id]||[]),scale);
+  text(id+'Note',id==='bar'?(vals?'Relative altitude · m':s?.bus?.[0]?'BMP388 · no fresh sample':'Awaiting pressure'):id==='mag'?(vals?'LIS2MDL · uncalibrated':s?.bus?.[0]?'LIS2MDL · no fresh sample':'Awaiting field'):s?.raw?'Counts   '+s.raw.slice(id==='acc'?0:3,id==='acc'?3:6).join('   /   '):'Sensor frame')
+ }
+}
+function render(s){
+ labRender(s);stDraw(s);
+ const c=s?.cfg||cfg,a=tiltAngles(s);
+ const k=s?.bus,miss=k?.[3]||0;
+ text('foot',s?'Fix '+(s.build||s.r1)+' · '+(s.ms/1000).toFixed(1)+' s · '+s.samples+' samples':'ESP32-S3 · 250 Hz');
+ if(active==='live'){
+  const stats=[['Radio',s?.state,s?.link?s.lq+'% LQ · '+s.rssi+' dBm':s?'ELRS '+s.elrs+'.x':'No connection',s?.link?'good':''],
+  ['Mode',s?.link?s.mode:null,'CH'+c[4]+' · '+(s?.request||'switch'),'blue'],['Arming',s?.arm,'CH5 interlock',s?.arm==='ARM'?'warn':''],
+  ['Output',s?.gate,s?.gate==='LOCK'?'Pins inhibited':'Buffer state',s?.gate==='LOCK'?'good':'warn'],
+  ['IMU',s?.imu,(s?.cal??0)+' / 500 samples',s?.imu==='OK'?'good':''],['Link age',s?.packets?s.age+' ms':null,(s?.packets??0)+' packets','']];
+  $('stats').innerHTML=stats.map(([k,x,t,cl])=>'<div class="box"><span class="kicker">'+k+'</span><b class="'+cl+'">'+esc(x)+'</b><small>'+esc(t)+'</small></div>').join('');
+  text('airTitle',airnames[c[29]]);text('orientation',!s?'Awaiting IMU':s.imu==='CAL'?'Raw tilt':s.axis[0]?'Aircraft axes':'IMU axes');
+  text('surfaceTag',s?.gate==='LOCK'?'Locked · commands only':'Calculated surfaces');text('attFlag',s?.imu==='CAL'?'Uncalibrated':'ICM-42688-P');
+  aircraftView('plane',c,a[0]||0,a[1]||0,s?.out);horizon(a[0]||0,a[1]||0,!!a.length);
+  text('roll',num(a[0],1,'°'));text('pitch',num(a[1],1,'°'));text('yaw',num(a[4],1,'°/s'));
+  showMix('outputs',c,s);plots(s)
+ }
+ if(active==='rx'){
+  sticks(s);details('radio',[['Receiver',s?.state],['RF / ELRS',s?s.rf+' / '+s.elrs+'.x':dash],['Link quality',s?.link?num(s.lq,0,' %'):dash],['RSSI / SNR',s?.link?s.rssi+' dBm / '+s.snr+' dB':dash],['Last packet',s?.packets?s.age+' ms':dash],['FC frames queued',s?.tx],['Gyro yaw · relative',num(s?.yaw,1,'°')],['Downlink',c[36]?'Mode, attitude, valid baro':'Disabled']])
+ }
+ if(active==='system'){
+  const hex=x=>x==null||x<0?'No reply':'0x'+x.toString(16),f=s?.faults;
+  details('health',[['Firmware',s?'Fix '+(s.build||s.r1)+' · ELRS '+s.elrs+'.x':dash],['IMU ID',s?.id],['Calibration gate',s?.check],['Best streak',s?.best],['IMU interval',num(s?.dt,0,' µs')],['Sample age',num(s?.sampleAge,0,' ms')],['Rejected / resets',f?f.slice(0,2).join(' / '):dash],['Not ready / invalid / range',f?f.slice(2).join(' / '):dash],['I²C bus',['Idle','Open drain','100 kHz peripheral','Held low'][k?.[0]||0]],['BMP388 / LIS2MDL',k?.[0]?hex(k[1])+' / '+hex(k[2]):dash],['SDA / SCL low readback',k?.[0]&&k[0]!==3&&k.length>3?((miss&1?'Miss':'OK')+' / '+(miss&2?'Miss':'OK')):dash],['Forward / up',s?.axis?.[0]?s.axis.join(' / '):'Unlearned'],['Legacy A / E / R',s?.rev?.join(' / ')],['Standalone profile',s?.saved?'Saved':'None']]);
+  text('busHint',miss?'A commanded low was read high. Inspect '+[miss&1?'SDA · GPIO33 · R11':'',miss&2?'SCL · GPIO34 · R10':''].filter(Boolean).join(' and ')+'. Verify sensor power and measure at the pull-ups.':'SDA GPIO33 · R11 / SCL GPIO34 · R10. Expected ID values are 0x50 and 0x40.')
+ }
+ if(active==='modes')text('modeNow','Requested '+(s?.request||dash)+'  /  Active '+(s?.mode||dash)+'  /  CH'+cfg[4]+' '+num(s?.ch[cfg[4]-1]||null,0,' µs'));
+ if(active==='tune'){let i=+$('axis').selectedIndex;chart('rates',historyData.map(d=>[d.mode==='ACRO'?stick(d.ch[d.cfg[i===2?3:i]-1])*d.cfg[25+i]:null,tiltAngles(d)[2+i],d.fc?.[i===2?3:i]]),20)}
+ if(active==='safe'){
+  details('locks',[['Receiver',s?.state],['Requested → active',s?s.request+' → '+s.mode:dash],['Reason',s?.reason],['Gate',s?.gate],['Watchdog',s?s.trip?'Tripped':'Clear':dash],['Arm',s?.arm],['Throttle command',num(s?.out[2],0,' µs')],['Active timeout',num(s?.cfg[35],0,' ms')]]);
+  text('loss',returnSeen?'Link returned. Check arming and controls.':lossSeen?'Link loss observed · '+(s?.gate||dash):rcSeen?'Link seen. Waiting for loss.':'Waiting for a live link')
+ }
+ if(active==='wizard')wizardPreview(s)
+}
+let stage=0,checked={},learn=0,baseline=null,candidate=-1,hits=0,found=[];
+const steps=['Airframe','Sticks','Headers','Pilot','Correction','Modes','Failsafe','Review'];
+function stick(v){if(!v)return 0;let a=clamp((v-1500)/512,-1,1);return Math.abs(a)<.035?0:(a-Math.sign(a)*.035)/.965}
+function wizard(){
+ $('steps').innerHTML=steps.map((name,i)=>'<button data-step="'+i+'" class="'+(stage===i?'selected':'')+'">'+(i+1)+'  '+name+'</button>').join('');
+ all('[data-step]').forEach(b=>b.onclick=()=>{stage=+b.dataset.step;wizard()});
+ let test=stage===3||stage===4;
+ let check=(i,t)=>'<label><input type="checkbox" data-check="'+i+'" '+(checked[i]?'checked':'')+'>'+t+'</label>';
+ let body=[
+ '<p>Choose the airframe, then set the IMU axis that points forward. Keep the board flat while calibrating.</p><div class="form">'+aircraft()+'</div>',
+ '<p>Use live USB with the transmitter on, CH5 low, throttle idle and the outputs locked. Capture a baseline, then move only the requested stick and return it. Or choose inputs directly.</p><div class="form">'+inputs()+'</div><div class="tools gap"><button id="capture">Capture baseline</button><span id="prompt"></span></div>',
+ '<p>Map each servo to its physical header. Reserved connectors cannot be shared.</p><div class="scroll">'+routeTable()+'</div>',
+ '<p>Move each stick separately. Check the pilot column. Reverse the pilot direction for any incorrect response. Confirm actual surface direction separately.</p>',
+ '<p>Hold sticks centered. Roll or pitch the board. The draft uses Gyro damping during motion. Check the correction column independently and verify that physical stabilization opposes rotation.</p>',
+ '<p>Select the switch and three flight modes. Start in Manual.</p><div class="form">'+switches()+'</div>',
+ '<p>Review the failsafe policy and observe a transmitter-off test with the propeller, battery and actuators disconnected.</p><button id="inspect">Open failsafe tests</button>'+check('safe','I verified the response to a lost link and reconnected safely.'),
+ '<p>Check the draft before saving. A save keeps outputs locked until restart. The wizard cannot sense mechanical movement.</p><div id="summary"></div>'
+ ][stage];
+ if(test){
+  body+='<div class="form">'+names(cfg).map((n,i)=>!header(cfg,i)||i===2&&stage===4||i===5&&stage===4?'':reverse(i===5?32:(stage===3?13:18)+i,n)).join('')+'</div>';
+  body+=check('s'+stage,stage===3?'I checked pilot directions separately.':'I checked stabilization directions separately.')
+ }
+ $('wizBody').innerHTML=body;
+ if(stage===1)$('capture').onclick=()=>{
+  if(source!=='usb'||!fresh()||!last.link||last.gate!=='LOCK'||last.arm==='ARM'||last.ch[4]>1200)return message('Detection requires live, locked USB with CH5 low.','warn');
+  baseline=last.ch.slice(0,4);learn=hits=0;candidate=-1;found=[];text('prompt','Move '+primary[0]+' only')
+ };
+ if(stage!==1)baseline=null;
+ if(stage===6)$('inspect').onclick=()=>tab('safe');
+ all('[data-check]').forEach(b=>b.onchange=()=>checked[b.dataset.check]=b.checked);
+ if(stage===7)details('summary',[['Airframe',airnames[cfg[29]]],['Channels',cfg.slice(0,4).map(ch).join(' / ')],['Modes',cfg.slice(5,8).map(i=>modes[i]).join(' · ')],['Pilot / correction / failsafe',['s3','s4','safe'].map(k=>checked[k]?'Checked':'Pending').join(' / ')],['Validation',problem(cfg)||'Valid mapping']]);
+ $('back').disabled=!stage;text('next',stage===7?'View servos':'Next');wizardPreview(last)
+}
+function wizardPreview(s){
+ if(baseline&&stage===1){
+  if(!s?.link||s.gate!=='LOCK'||s.ch[4]>1200||source!=='usb'){baseline=null;text('prompt','Link or lock changed. Capture again.')}
+  else{
+   let d=baseline.map((x,i)=>Math.abs(s.ch[i]-x)),big=range(0,4).filter(i=>d[i]>240);
+   if(candidate>=0&&hits>=3){
+    if(d.every(x=>x<85)){
+     found.push(candidate+1);candidate=-1;hits=0;learn++;
+     if(learn===4){baseline=null;cfg.splice(0,4,...found);checked={};controls();text('prompt','Detected '+found.map(ch).join(' / '));return}
+     text('prompt','Move '+primary[learn]+' only')
+    }
+   }else if(big.length===1&&!found.includes(big[0]+1)&&d.every((x,i)=>i===big[0]||x<100)){
+    hits=candidate===big[0]?hits+1:1;candidate=big[0];if(hits>=3)text('prompt',ch(candidate+1)+' detected · return stick to baseline')
+   }else {candidate=-1;hits=0}
+  }
+ }
+ if(problem(cfg)){text('how','Resolve the draft errors first.');$('testMix').replaceChildren();aircraftView('preview',DEFAULTS,0,0);return}
+ let a=tiltAngles(s),p=range(0,4).map(i=>stick(s?.ch[cfg[i]-1])),v=[-.0048*(a[2]||0),-.006*(a[3]||0),0,-.004*(a[4]||0)].map(x=>x*cfg[28]/100);
+ if(stage!==4)v.fill(0);else p.fill(0);
+ let mix={pilot:[],fc:[],out:[]};
+ for(let i=0;i<6;i++){
+  if(i===2||i===4&&cfg[29]===3){let thr=s?.ch[cfg[2]-1];mix.out[i]=thr&&stage!==4?clamp(cfg[15]?3000-thr:thr,1000,2000):1000;mix.pilot[i]=mix.out[i]-1000;mix.fc[i]=0;continue}
+  let pair=cfg[29]===1&&[0,4].includes(i)||cfg[29]===2&&[1,3].includes(i);
+  let x=i===5?(stage===4?0:stick(s?.ch[cfg[31]-1])):p[i===4?0:i],y=i===5?0:v[i===4?0:i];
+  if(pair){let k=cfg[29]===1?0:1,j=k===0?1:3,t=(i===4||i===3)?-1:1;x=.5*(p[k]+p[j]*t*(cfg[70]?-1:1));y=.5*(v[k]+v[j]*t*(cfg[71]?-1:1))}
+  x*=cfg[i===5?32:13+i]?-1:1;y*=cfg[i+18]?-1:1;
+  let factor=cfg[i+64]*.05*cfg[(x+y<0?52:58)+i];if(cfg[29]!==1&&(i===0||i===4)&&x+y<0)factor*=1-cfg[33]/100;
+  mix.pilot[i]=Math.round(factor*x);mix.fc[i]=Math.round(factor*y);mix.out[i]=1400+cfg[46+i]+Math.round(factor*clamp(x+y,-1,1))
+ }
+ if(cfg[29]===3){
+  let t=mix.out[2],d=Math.round(p[3]*extras[12]*.01*Math.min(t-1000,2000-t));
+  mix.out[2]=t+d;mix.out[4]=t-d;mix.pilot[2]=mix.out[2]-1000;mix.pilot[4]=mix.out[4]-1000
+ }
+ showMix('testMix',cfg,mix,false);aircraftView('preview',cfg,a[0]||0,a[1]||0,mix.out);text('how',stage===4?'Gyro correction · sticks zeroed':'Stick preview · correction off')
+}
+$('next').onclick=()=>{if(stage===7)return tab('servos');stage++;wizard()};
+$('back').onclick=()=>{stage=Math.max(0,stage-1);wizard()};
+$('detect').onclick=()=>{stage=1;tab('wizard')};
+$('fault').onchange=()=>text('policy',[
+ 'Lock outputs and clear arming. Require fresh RC, Manual, throttle idle and CH5 low for 1 s before a new arm.',
+ 'Fall back to Manual with a valid link. Inhibit a new arm until the IMU is healthy. Re-select Manual before returning to assist.',
+ 'Beyond 80° bank or 65° pitch, fall back to Manual. Select Manual to acknowledge before using assistance again.',
+ 'Inhibit the servo buffer and clear arming. A fresh mode channel and a new arming sequence are required.',
+ 'Inhibit the buffer. Clear the fault and investigate timing before restarting.',
+ 'Return the flap to its configured neutral while the primary link remains valid.'
+][$('fault').selectedIndex]);
+let log=[],recording=false,playing=false,playTimer,ram=null,ramTimeout;
+const reasons=['OK','NO_LINK','STALE_RC','IMU','MOUNT','ANGLE','MAN_LATCH','FLAP_STALE','ARM_SWITCH'];
+function validRow(d){return d&&Array.isArray(d.att)&&Array.isArray(d.out)&&Array.isArray(d.ch)&&Array.isArray(d.axis)&&Number.isFinite(d.ms)&&!problem(d.cfg)&&[d.att,d.out,d.ch,d.axis,d.fc||[],d.pilot||[]].every(a=>Array.isArray(a)&&a.length<=12&&a.every(Number.isFinite))}
+function pause(){clearTimeout(playTimer);playing=false;text('play','Play')}
+function updateLog(frames){
+ pause();log=frames;$('seek').max=Math.max(0,log.length-1);$('seek').value=0;playback()
+}
+function playback(){
+ let i=+$('seek').value,d=log[i],a=d?tiltAngles(d):[];
+ text('count',log.length+' frames');$('seek').max=Math.max(0,log.length-1);
+ $('play').disabled=$('download').disabled=!log.length||recording;
+ text('clock',d?(((d.ms-log[0].ms)>>>0)/1000).toFixed(1)+' s':'0.0 s');
+ aircraftView('replay',d?.cfg||DEFAULTS,a[0]||0,a[1]||0,d?.out);
+ details('details',[['Frame',d?i+1:dash],['Mode / reason',d?d.mode+' / '+(d.reason||dash):dash],['Gate',d?.gate],['Roll / pitch',num(a[0],1,'°')+' / '+num(a[1],1,'°')],['CH1–4',d?.ch.slice(0,4).join(' / ')]]);
+ showMix('replayMix',d?.cfg||DEFAULTS,d,false);
+ let stride=Math.max(1,Math.ceil(log.length/500));chart('trace',log.filter((_,j)=>j%stride===0).map(d=>[...tiltAngles(d).slice(0,2),(d.out[2]-1000)/10]),30)
+}
+function play(){
+ if(!playing)return;
+ let i=+$('seek').value;playback();if(i>=log.length-1)return pause();
+ playTimer=setTimeout(()=>{$('seek').value=i+1;play()},clamp((log[i+1].ms-log[i].ms)>>>0,10,3000)/+$('speed').value)
+}
+$('play').onclick=()=>{if(playing)return pause();if(+$('seek').value>=log.length-1)$('seek').value=0;playing=true;text('play','Pause');play()};
+$('seek').oninput=()=>{pause();playback()};$('rewind').onclick=()=>{pause();$('seek').value=0;playback()};
+function stopRecord(){recording=false;text('record','Start recording');$('openLog').disabled=false;playback()}
+$('record').onclick=()=>{if(recording)return stopRecord();if(!fresh()||ram)return message('Wait for live data before recording.','warn');if(log.length&&!confirm('Replace the recording in this window?'))return;updateLog([]);recording=true;text('record','Stop recording');$('openLog').disabled=true};
+$('download').onclick=()=>objectFile('MiniR1-blackbox.json',{format:'R1-log6',frames:log});
+$('openLog').onclick=()=>$('logFile').click();
+inputFile('logFile',32000000,x=>{if(x.format!=='R1-log6'||!Array.isArray(x.frames)||!x.frames.length||x.frames.length>18000||!x.frames.every(validRow))throw Error('Invalid Mini R1 log');updateLog(x.frames)});
+function ramLine(t){
+ if(!ram)return;
+ if(t==='END'){
+  if(ram.next!==0)message('RAM transfer incomplete. Retry.','warn');
+  else{updateLog(ram.frames);message('Board recording loaded.','good')}
+  ram=null;clearTimeout(ramTimeout);return
+ }
+ const x=t.split(',').map(Number);
+ if(![23,26].includes(x.length)||!x.every(Number.isFinite)||ram.next!=null&&x[0]!==ram.next){ram=null;message('Missing frame. Read RAM again.','bad');return}
+ ram.next=x[0]-1;const flags=x[21],ch=x.slice(7,12);ch[ram.cfg[4]-1]=x[12];
+ ram.frames.push({ms:x[1],demand:x.length===26?x.slice(23,26).map(x=>x/10):null,att:x.slice(2,7).map(x=>x/10),ch:Array.from(ch,x=>x||0),out:x.slice(13,19),mode:flags&1?modeCode[x[19]]:'NONE',reason:reasons[x[20]],gate:flags&4?'LOCK':flags&32?'TEST':flags&16?'SERVO':'PWM',imu:flags&8?'OK':'STALE',sampleAge:0,arm:flags&2?'ARM':'SAFE',lq:x[22],axis:[0,0],cfg:ram.cfg});
+ text('count','Reading · '+ram.frames.length+' samples')
+}
+$('readLog').onclick=async()=>{if(!fresh()||recording||ram||log.length&&!confirm('Replace the log in this window with board RAM?'))return;ram={frames:[],next:null,cfg:last.cfg};ramTimeout=setTimeout(()=>{if(ram)message('Recorder transfer timed out.','bad');ram=null},9000);await send('blackbox')};
+$('clearLog').onclick=()=>{if(!ram&&confirm('Erase the board RAM recording and start a new one?'))send('logclear')};
+function fields(line){return Object.fromEntries([...line.matchAll(/(\w+)=([^\s]+)/g)].map(m=>[m[1],m[2]]))}
+function parseLegacy(line){
+ const f=fields(line),arr=k=>f[k]?.split(',').map(Number);
+ if(line.startsWith('# RAW ')&&f.Araw&&f.Graw){
+ legacyRaw={t:+f.ms,raw:arr('Araw').concat(arr('Graw')),check:f.gate,dt:+f.dt,faults:[+f.rejects,+f.resets]};return null;
+ }
+ const m=line.match(/^R1 v([34]) RF=(\w+) (\w+) .* (MAN|LEVEL) (SAFE|ARM|READY) OUT=[\d,]+ (LOCK|PWM|SERVO|PWM_ERR) /);
+ if(!m||f.fix!=='4'||!f.IMU||!f.CH||!f.axis)return null;
+ const link=m[3]==='RC' && +f.N>0 && +f.age<150;
+ const cfg=DEFAULTS.slice();cfg[7]=3;
+ const raw=legacyRaw.t!=null && +f.ms-legacyRaw.t<1700?legacyRaw:{};
+ return {r1:4,elrs:+m[1],rf:m[2],state:m[3],mode:m[4],arm:m[5],gate:m[6],link,ms:+f.ms,packets:+f.N,age:+f.age,imu:f.IMU.split('/')[1],id:f.IMU.split('/')[0],cal:+f.cal,samples:+f.samples,att:[+f.R,+f.P],axis:arr('axis'),ch:link?arr('CH'):[],out:arr('OUT'),rev:arr('rev'),trip:+f.trip,saved:+f.saved,auto:+f.auto,cfg,...raw,sampleAge:raw.t!=null?Math.max(0,+f.ms-raw.t):0};
+}
+function send(cmd){
+ const device=port;
+ const job=writeQueue.then(async()=>{
+ if(!device?.writable||device!==port)throw Error('USB disconnected');
+ const w=device.writable.getWriter();try{await w.write(new TextEncoder().encode(cmd+'\n'))}finally{w.releaseLock()}
+ });writeQueue=job.catch(()=>{});return job
+}
+async function request(path,opt={}){
+ const ctl=new AbortController(),id=setTimeout(()=>ctl.abort(),3500);
+ try{const res=await fetch(path,{cache:'no-store',signal:ctl.signal,...opt});const txt=await res.text();if(!res.ok)throw Error(txt);return txt}
+ finally{clearTimeout(id)}
+}
+let writeQueue=Promise.resolve();
+function setupWatch(ver){
+ if(firmware===ver)return;
+ firmware=ver;
+ if(ver<5)return;
+ send('dash').catch(()=>{});heartbeat=setInterval(()=>send('dash').catch(()=>{}),2000);
+ if(ver===6)send('config').catch(()=>{})
+}
+function lineIn(line){
+ if(line.startsWith('# ST_ERROR ')){if(stSession)stEnd(line.slice(11));else note(line);return}
+ if(labLine(line))return;
+ if(line.startsWith('{"r1":')){try{receive(JSON.parse(line))}catch(e){note('Frame skipped. '+e.message)}return}
+ if(line.startsWith('# WIFI ')){let x=line.slice(7).split(' ');text('key',x.join('\n'));$('key').hidden=false;return}
+ if(line.startsWith('# BB ')){ramLine(line.slice(5));return}
+ if(line.startsWith('# CONFIG ')||line.startsWith('# STORED ')){
+  let a=line.split(' ')[2].split(',').map(Number);
+  if(problem(a))return;
+  if(line.startsWith('# STORED ')){if(waitAck)waitAck(a);return}
+  if(!ready&&!dirty)adopt(a);else saved=a;ready=true;validate();return
+ }
+ if(line.startsWith('# SAVE_ERROR')){if(waitAck)waitAck(null);message(line.slice(2),'bad');return}
+ const id=line.match(/^R1 v[34] .* fix=(10|[4569]) /);
+ if(id)setupWatch(+id[1]>=9?6:+id[1]);
+ if(firmware===4){let s=parseLegacy(line);if(s)receive(s)}
+ if(line.startsWith('# ')&&!line.startsWith('# RAW ')){note(line);if(line.includes('STOP-'))message(line,'bad')}
+}
+function receive(s){
+ if(!s||![4,5,6].includes(s.r1)||!Array.isArray(s.cfg))return;
+ if(s.r1<6&&s.cfg.length===29)s.cfg=s.cfg.concat(DEFAULTS.slice(29));
+ if(!validRow(s))return;
+ if(source==='usb'&&!firmware)setupWatch(s.r1);
+ if(last&&s.ms===last.ms)return;
+ if(!last&&!ready&&!dirty&&source!=='wifi')adopt(s.cfg);
+ if(source==='usb'&&s.r1===6&&!ready&&last&&(Math.floor(last.ms/2500)!==Math.floor(s.ms/2500)))send('config').catch(()=>{});
+ if(!last||[s.state,s.gate,s.imu==='CAL',s.reason,s.pending,s.trip,s.st?.[1]].join()!==[last.state,last.gate,last.imu==='CAL',last.reason,last.pending,last.trip,last.st?.[1]].join()){
+  if(source==='demo')message('Simulated instruments · all device writes disabled.','warn');
+  else if(s.trip)message('Watchdog trip. Keep propulsion disconnected and investigate the loop timing.','bad');
+  else if(s.gate==='TEST')message('Servo test active. Motor signals disabled. Stop with Esc.','warn');
+  else if(s.st?.[1]===3)message('Test stopped. Outputs locked. Restart for other functions.','warn');
+  else if(s.gate!=='LOCK')message('Output gate '+s.gate+' · '+s.reason+'. Keep propulsion disconnected.','bad');
+  else if(s.r1!==6)message('Fix '+(s.build||s.r1)+' compatibility view. Install Fix 10 to save new settings.','warn');
+  else if(s.hil)message('Hardware simulation lock. Restart the board to return to receiver use.','warn');
+  else if(s.pending)message('Settings staged. Restart the board to apply them.','warn');
+  else if(s.state==='WIFI')message('Setup mode · radio stopped and outputs locked. Restart after saving.','good');
+  else if(s.imu==='CAL')message('Calibrating the IMU. Leave the board level and still.','warn');
+  else if(!['OK','NO_LINK'].includes(s.reason))message('Controller reports '+s.reason+' · '+s.mode,'warn');
+  else message(s.link?'Control packets received. Outputs locked.':'Outputs locked. Waiting for ELRS control packets.')
+ }
+ if(source!=='demo'&&s.link){if(lossSeen)returnSeen=true;rcSeen=true}
+ if(source!=='demo'&&rcSeen&&!s.link)lossSeen=true;
+ last=s;stamp=performance.now();stFrame(s);
+ badge(source==='wifi'?'Wi-Fi · Live':source==='demo'?'Demo':'USB · Live',source==='demo'?'warn':'good');
+ historyData.push(s);if(historyData.length>120)historyData.shift();
+ if(recording){log.push(s);if(log.length>=18000)stopRecord();else if(active==='black'){text('count',log.length+' frames');if(log.length%4===1){$('seek').max=log.length-1;$('seek').value=log.length-1;playback()}}}
+ render(s);validate()
+}
+async function save(){
+ if(!validate()||!canSave()||saving||!dirty)return;
+ const proposed=cfg.slice(),device=port;
+ if(!confirm('Confirm bench setup with the transmitter off and propulsion disconnected. Save this map and clear standalone output permission? Restart is required.'))return;
+ saving=true;validate();
+ try{
+  if(source==='usb'){
+   let old=last;
+   for(let i=0;i<20&&old===last;i++)await new Promise(ok=>setTimeout(ok,100));
+   if(old===last||port!==device||!canSave())throw Error('Waiting for a fresh locked USB frame. Retry.');
+  }
+  const map=proposed.join(',');let back;
+  if(source==='wifi'){
+   await request('/api/config',{method:'POST',headers:{'X-MiniR1':'6'},body:new URLSearchParams({map})});
+   back=(await request('/api/config')).trim()
+  }else{
+   back=await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(Error('No USB confirmation')),5000);
+    waitAck=a=>{clearTimeout(timeout);if(a)resolve(a.join(','));else reject(Error('Board rejected save'))};
+    send('set6 '+map).catch(reject)
+   })
+  }
+  if(back!==map)throw Error('Readback mismatch');
+  saved=proposed;message('Saved and verified. Restart the board to apply.','good')
+ }catch(e){message('Save unconfirmed. '+e.message,'bad')}
+ finally{waitAck=null;saving=false;validate()}
+}
+$('save').onclick=save;
+async function wifiLoop(){
+ try{
+  if(!ready){const c=(await request('/api/config')).trim().split(',').map(Number);if(problem(c))throw Error('Settings mismatch');if(!dirty)adopt(c);else saved=c;ready=true}
+  receive(JSON.parse(await request('/api/live')))
+ }catch{badge('Wi-Fi · Waiting','warn');if(!last)message('Connect to the Mini R1 network. Waiting for the board.','warn')}
+ setTimeout(wifiLoop,250)
+}
+function clearData(){
+ stClear();labClear();
+ if(recording)stopRecord();if(waitAck)waitAck(null);
+ baseline=ram=null;clearTimeout(ramTimeout);rcSeen=lossSeen=returnSeen=false;
+ last=null;legacyRaw={};firmware=stamp=0;ready=false;historyData=[];serialLog=[];text('log','No messages yet.');
+ $('key').hidden=true;text('key','');render(null);validate()
+}
+async function disconnect(){
+ if(stSession||stRemote(last))stEnd("USB disconnected.");
+ clearInterval(heartbeat);clearInterval(demoTimer);
+ if(reader){try{await reader.cancel()}catch{}return}
+ source='offline';clearData();badge('Offline');text('demo','Try demo');text('connect','Connect USB');$('demo').disabled=false;
+ message('Disconnected. Closing the console does not change output permission.')
+}
+async function openUsb(known){
+ if(source==='usb'){await disconnect();return}
+ if(source==='demo')await disconnect();
+ if(!navigator.serial){message('Open this page in desktop Edge or Chrome with Web Serial.','warn');return}
+ $('connect').disabled=true;$('demo').disabled=true;
+ try{
+  port=known?.getInfo?known:await navigator.serial.requestPort({filters:[{usbVendorId:0x303a,usbProductId:0x1001}]});
+  await port.open({baudRate:115200});source='usb';clearData();badge('USB · Waiting');text('connect','Disconnect');$('connect').disabled=false;
+  message('Waiting for Mini R1 status. Close any other serial monitor.');reader=port.readable.getReader();
+  const decoder=new TextDecoder();let line='';
+  while(true){const {value,done}=await reader.read();if(done)break;line+=decoder.decode(value,{stream:true});let parts=line.split('\n');line=parts.pop();if(line.length>4096)line='';for(const x of parts)lineIn(x.trim())}
+ }catch(e){note(e.message);if(source!=='usb')message('USB unavailable or cancelled. Close any other serial monitor and retry.','warn')}
+ finally{if(reader){reader.releaseLock();reader=null}clearInterval(heartbeat);if(port){try{await port.close()}catch{}port=null}if(source==='usb')await disconnect();$('connect').disabled=$('demo').disabled=false}
+}
+function demo(){
+ if(source==='demo'){disconnect();return}
+ source='demo';clearData();text('demo','Exit demo');
+ function tick(){
+ let ms=Math.floor(performance.now()),t=ms*.001,r=22*Math.sin(t*.71),p=8*Math.cos(t*.61),q=16*Math.cos(t*.71);
+ let a=Math.round(150*Math.sin(t)),b=Math.round(50*Math.cos(t)),d=Math.round(-1.68*q);
+ receive({r1:6,build:10,elrs:3,ms,state:'RC',rf:'A9B7',link:1,packets:1600+Math.floor(150*t),age:4,lq:99,rssi:-57,snr:8,imu:'OK',id:'47',cal:500,best:500,samples:1254+Math.floor(250*t),faults:[0,0,2,0,0],sampleAge:2,dt:4000,check:'DONE',raw:[Math.round(4096*Math.sin(p*rad)),Math.round(4096*Math.sin(r*rad)),Math.round(4096*Math.cos(r*rad)*Math.cos(p*rad)),Math.round(q*32.768),Math.round(150*Math.sin(.6*t)),Math.round(222*Math.cos(t))],axis:[1,1],att:[r,p,q,-4.8*Math.sin(.6*t),6.8*Math.cos(t)],bar:[1011.2-.18*Math.sin(t/5),24.18,1.5*Math.sin(t/5),118],mag:[22+3*Math.sin(t),-8+2*Math.cos(t),43+1.8*Math.cos(t)],bus:[1,80,64,0],ch:[1500+a,1500+b,1170,1520,2012,1500,988,988,1500,2012,988,1500],mode:'GYRO',request:'GYRO',reason:'OK',arm:'ARM',gate:'LOCK',saved:0,auto:0,trip:0,out:[1500+a+d,1500+b+7,1170,1508,1500-a-d,1500],pilot:[a,b,170,12,-a,0],fc:[d,7,0,-4,-d,0],rev:[1,1,1],cfg:DEFAULTS.slice(),tx:Math.floor(t*4)})
+ }
+ tick();demoTimer=setInterval(tick,100)
+}
+// SPDX-License-Identifier: GPL-3.0-only
+const factory=[0,0,0,1000,1000,1000,0,0,100,100,100,180,0,0,0,0,0,0,0,0];
+let extras=factory.slice(),runningExtras=null,poses={},samplesFFT=[],fftRate=250,fftLabel='',cmp=[null,null],selectedPort=1,reqTune=0,labDirty=false;
+function labClear(){
+ runningExtras=null;reqTune=0;poses={};extras=factory.slice();labDirty=false;samplesFFT=[];navClear();
+ if($('extra')){showTune();text('labResult','Connect a Fix 10 board to read tuning.');text('fftNote','');text('resultAcc','');$('fftPlot').width=0}
+ if(sim?.hil)stopRun('USB closed');
+}
+function labLine(line){
+ if(line.startsWith('# HIL ')){hilReply(line.slice(6).split(',').map(Number));return true}
+ if(line.startsWith('# LAB_ERROR ')){text('labResult',line.slice(2));if(sim?.hil)stopRun(line);return true}
+ if(line.startsWith('# TUNING ')||line.startsWith('# TUNED ')){
+  let a=line.split(' ')[2].split(',').map(Number);
+  if(a.length!==20||!a.every(Number.isInteger))return true;
+  if(line.startsWith('# TUNED ')){text('labResult',a.join()===extras.join()?'Verified in storage. Restart to apply.':'Readback mismatch. Reconnect.');return true}
+  runningExtras=a;if(!labDirty){extras=a.slice();showTune();text('labResult','Active values read over USB.')}return true
+ }
+ if(line.startsWith('# FFT_BUSY')){text('fftNote',line.slice(2));return true}
+ if(line.startsWith('# FFT ')){
+  let [off,elapsed,worst,...data]=line.slice(6).split(',').map(Number);
+  if(!off)samplesFFT=[];
+  if(off!==samplesFFT.length||data.length!==48||!data.every(Number.isFinite)){text('fftNote','USB gap. Repeat capture.');return true}
+  while(data.length)samplesFFT.push(data.splice(0,6));
+  text('fftNote',samplesFFT.length+' / 256 samples');
+  if(samplesFFT.length===256){
+   fftRate=255e6/elapsed;fftLabel='USB • '+fftRate.toFixed(2)+' Hz • max gap '+worst+' µs';
+   if(worst>6000 || Math.abs(fftRate-250)>5){samplesFFT=[];text('fftNote','Irregular sample timing. Repeat capture.');return true}
+   drawFFT()
+  }return true
+ }
+ return false
+}
+function labReady(){return source==='usb'&&fresh()&&[9,10].includes(last.build)&&!last.st?.[1]&&last.gate==='LOCK'&&!last.trip&&last.arm==='SAFE'&&!last.link&&!last.auto}
+function drawBoard(s){
+ let draft=$('mapMode').selectedIndex||!s,c=draft?cfg:s.cfg;
+ let i=range(0,6).find(j=>header(c,j)===selectedPort),n=names(c);
+ for(let j=1;j<=8;j++){
+  let k=n.findIndex((v,l)=>header(c,l)===j),fill=k<0?'#26384a':k===2||k===4&&c[29]===3?'#ad6632':'#197762';
+  $('pad'+j).setAttribute('fill',fill);$('pad'+j).setAttribute('stroke',j===selectedPort?'#f7fafc':'none');
+  $('port'+j).classList.toggle('sel',j===selectedPort);$('port'+j).style.background=fill
+ }
+ details('connector',[['J'+selectedPort+' · '+(draft?'draft':'active'),n[i]||'Unassigned'],['ESP32 GPIO',[21,5,6,7,8,9,10,11][selectedPort-1]],['Calculated / gate',(!draft&&i!=null?s.out[i]+' µs':'—')+' / '+(s?.gate||'offline')]])
+ let lq=s?.link?s.lq:0;
+ const checks=[['IMU',s?.cal===500&&['OK','HOLD'].includes(s.imu)],['Nose learned',!!s?.axis[0]],['Control frames',!!s?.link],['Link quality ≥ 80%',lq>=80],['Valid map / applied',!!s&&!problem(c)&&!s.pending&&!dirty],['Disarmed / gate locked',s?.arm==='SAFE'&&s.gate==='LOCK'&&!s.trip],['Barometer',!!s?.bar],['Onboard magnetometer',!!s?.mag],['M80Q position',!!s?.gps?.[0]],['Calibrated external compass',s?.qmc?.[3]>=0]];
+ $('checkList').innerHTML=checks.map(([k,v])=>'<div class="detail">'+k+'<b class="'+(v?'good':'warn')+'">'+(!s?'—':v?'OK':'CHECK')+'</b></div>').join('');
+ let m=s?.perf;
+ details('timing',m?[['Rate • last 250 ticks',m[8]?(250e6/m[8]).toFixed(2)+' Hz':'Starting'],['Work • mean / peak',m[1]+' / '+m[2]+' µs'],['Longest interval',m[3]+' µs'],['Gaps > 6 ms / work ≥ 4 ms',m[4]+' / '+m[5]],['Minimum stack / free heap',m[6]+' / '+m[7]+' B'],['Ticks since boot',m[0]]]:[['Timing','Waiting for Fix 10']]);
+ chart('lqPlot',trend.map(x=>x.link?[x.lq,x.rssi]:[null,null]),100);
+ let drop=trend.slice(-20).some(x=>x.link&&x.lq>lq+15);
+ text('linkHint',!s?.link?'No live receiver':(drop||lq<80?'Degrading • ':'')+'LQ '+lq+'% / RSSI '+s.rssi+' dBm / SNR '+s.snr+' dB')
+}
+let trend=[],priorTab='',lastFrame=null;
+const faceNames=['+X','−X','+Y','−Y','+Z','−Z'];
+function showTune(){
+ $('extra').innerHTML=['Roll gain %','Pitch gain %','Yaw gain %','Blend ms','Twin yaw mix %'].map((name,i)=>'<label>'+name+'<input id="ext'+i+'" type="number" min="'+(i<3?20:0)+'" max="'+(i<3?180:i===3?600:30)+'" value="'+extras[8+i]+'"></label>').join('');
+ for(let j=0;j<5;j++)$('ext'+j).oninput=e=>{extras[8+j]=e.target.valueAsNumber;labDirty=true};
+ text('trimResult','Roll '+(extras[6]/100).toFixed(2)+'° · pitch '+(extras[7]/100).toFixed(2)+'°');
+ $('magAngle').value=extras[19];text('accValues','Bias '+extras.slice(0,3).join(' / ')+' mg · spans '+extras.slice(3,6).join(' / ')+' mg');
+ faceNames.forEach((n,j)=>text('face'+j,n+(poses[j]?' ✓':'')))
+}
+function steady(){
+ let a=trend.slice(-12);
+ if(!labReady()||a.length!==12||a.at(-1).ms-a[0].ms>1700||a.some((s,i)=>!s.raw||s.sampleAge>30||s.cal!==500||s.gate!=='LOCK'||s.link||Math.hypot(...s.raw.slice(3))>98||i&&s.ms<=a[i-1].ms))throw Error('Need 12 fresh, still, locked USB frames.');
+ let avg=range(0,3).map(i=>a.reduce((sum,s)=>sum+s.raw[i],0)/12/4096);
+ if(a.some(s=>avg.some((x,i)=>Math.abs(s.raw[i]/4096-x)>.025)))throw Error('Motion detected. Hold still.');
+ return avg
+}
+function calibrateFace(j){
+ try{
+  let a=steady(),k=j>>1;
+  if(a[k]*(j%2?-1:1)<.8||a.some((x,i)=>i!==k&&Math.abs(x)>.16))throw Error('Wrong face or too much tilt.');
+  poses[j]=a[k];showTune();text('resultAcc',faceNames[j]+' captured · '+a[k].toFixed(4)+' g')
+ }catch(e){text('resultAcc',e.message)}
+}
+function solveFaces(){
+ if(Object.keys(poses).length!==6)return text('resultAcc','Capture all six signed axes.');
+ let b=range(0,3).map(i=>Math.round(500*(poses[2*i]+poses[2*i+1]))),g=range(0,3).map(i=>Math.round(500*(poses[2*i]-poses[2*i+1])));
+ if(b.some(x=>Math.abs(x)>150)||g.some(x=>x<800||x>1200))return text('resultAcc','Scale or bias exceeds limits.');
+ extras.splice(0,8,...b,...g,0,0);labDirty=true;showTune();text('resultAcc','Draft calculated. Save and restart before level trim.')
+}
+function fftValues(a){
+ const n=a.length,mean=a.reduce((s,x)=>s+x,0)/n,r=a.map((x,i)=>(x-mean)*(.5-.5*Math.cos(2*Math.PI*i/(n-1)))),im=a.map(()=>0);
+ for(let i=1,j=0;i<n;i++){let k=n>>1;while(j&k){j^=k;k>>=1}j^=k;if(i<j)[r[i],r[j]]=[r[j],r[i]]}
+ for(let q=2;q<=n;q*=2)for(let b=0;b<n;b+=q)for(let j=0;j<q/2;j++){
+  let i=b+j,k=i+q/2,t=-2*Math.PI*j/q,c=Math.cos(t),s=Math.sin(t),x=r[k]*c-im[k]*s,y=r[k]*s+im[k]*c;
+  r[k]=r[i]-x;im[k]=im[i]-y;r[i]+=x;im[i]+=y
+ }
+ return r.slice(0,n/2+1).map((x,i)=>(!i||i===n/2?2:4)*Math.hypot(x,im[i])/(n-1))
+}
+function drawFFT(){
+ if(samplesFFT.length!==256)return;
+ let j=$('fftAxis').selectedIndex,v=fftValues(samplesFFT.map(a=>a[j]/(j<3?4096:32.768))),m=Math.max(...v.slice(1)),i=v.indexOf(m,1);
+ let [g,w,h]=canvas('fftPlot');g.fillStyle='#adc3db';g.font='11px Consolas';
+ for(let k=0;k<=4;k++){let x=12+(w-45)*k/4;g.fillText((fftRate*k/8).toFixed(0),x,h-7);g.fillStyle='#294155';g.fillRect(x,8,1,h-32);g.fillStyle='#adc3db'}
+ v.forEach((x,k)=>{g.fillStyle=k===i?'#ffbd77':'#5cd6b8';let y=(h-36)*x/(m||1);g.fillRect(12+k*(w-45)/128,h-25-y,Math.max(1,(w-45)/128-.5),y)});
+ text('fftNote',fftLabel+' · peak '+(i*fftRate/256).toFixed(2)+' Hz · '+m.toFixed(4)+(j<3?' g':' °/s'))
+}
+function analysisView(){
+ let i=$('pidAxis').selectedIndex,rows=[trend,simTrace,log][$('pidSource').selectedIndex];
+ let p=rows.slice(-400).map(x=>x.mode==='ACRO'&&x.demand&&x.arm==='ARM'?[x.demand[i],x.att[2+i]]:[null,null]),valid=p.filter(a=>a.every(Number.isFinite));
+ chart('pidPlot',p,10);text('pidNote',valid.length?'RMS error '+Math.sqrt(valid.reduce((s,[a,b])=>s+(a-b)**2,0)/valid.length).toFixed(2)+' °/s · '+valid.length+' samples':'Waiting for armed Acro samples');
+}
+function overlayLogs(){
+ if(!cmp.every(Boolean))return;
+ let idx=$('metric').selectedIndex,max=Math.max(...cmp.map(a=>a.at(-1).ms-a[0].ms)),at=[0,0];
+ let rows=range(0,480).map(k=>cmp.map((a,i)=>{
+  let t=a[0].ms+max*k/479;
+  if(t>a.at(-1).ms)return null;
+  while(at[i]+1<a.length&&a[at[i]+1].ms<=t)at[i]++;
+  return a[at[i]].att[idx]
+ }));chart('comparePlot',rows,1);
+ text('compareResult','0 – '+(max/1000).toFixed(2)+' s · '+cmp.map((a,i)=>'AB'[i]+' peak '+a.reduce((m,s)=>Math.max(m,Math.abs(s.att[idx])),0).toFixed(2)).join(' / '))
+}
+function compareCfg(){
+ let options=[cfg,saved,...profileList().map(x=>x.cfg)],a=options[$('profA').selectedIndex],b=options[$('profB').selectedIndex];
+ if(problem(a)||problem(b))return;
+ let namesList=['Roll input','Pitch input','Throttle input','Yaw input','Switch channel','Low mode','Mid mode','High mode',...['Port','Pilot reverse','Feedback reverse'].flatMap(x=>names(a).slice(0,5).map(n=>x+' · '+n)),'Max bank','Max pitch','Roll rate','Pitch rate','Yaw rate','Gain','Airframe','Flap port','Flap channel','Flap reverse','Differential','Nose','Timeout','Telemetry',...axes.flatMap(x=>['P','I','D'].map(k=>x+' '+k)),...['Trim','Negative travel','Positive travel','Scale'].flatMap(x=>names(a).map(n=>x+' · '+n)),'Secondary pilot','Secondary correction'];
+ const val=(c,i)=>i>=5&&i<=7?modes[c[i]]:i===29?airnames[c[i]]:i>=46&&i<52?c[i]-100+' µs':i>=52&&i<64?c[i]*5+' µs':c[i];
+ let rows=a.map((x,i)=>x===b[i]?null:[namesList[i],val(a,i),val(b,i)]).filter(Boolean);
+ $('profileDiff').innerHTML=rows.length?table(['Setting','A','B'],rows):'<p>Identical aircraft maps</p>'
+}
+
+// The host integrates a reduced-order fixed-wing model at 250 Hz.
+// A complete virtual packet always covers five 4 ms controller steps.
+let sim=null,simTrace=[],wasm=null,simTimer=0,simWait=0;
+const controlsSim=['Roll','Pitch','Yaw','Throttle'];
+function simInit(){
+ $('simMode').innerHTML=[...modes,'Return & orbit','Waypoints','Approach & land'].map(x=>'<option>'+x+'</option>').join('');
+ $('dynamics').innerHTML=[['Mass kg',1.6,.2,30],['Span m',1.5,.3,6],['Chord m',.22,.08,1.2],['Wind east m/s',0,-25,25],['Wind north m/s',0,-25,25],['Turbulence m/s',0,0,10],['Servo lag ms',85,10,600],['Sensor noise °/s',0,0,30],['Vibration °/s',0,0,80],['Vibration Hz',40,1,120]].map(([l,v,lo,hi],i)=>'<label>'+l+'<input id="dyn'+i+'" type="number" value="'+v+'" min="'+lo+'" max="'+hi+'" step="any"></label>').join('');
+ $('sticksSim').innerHTML=controlsSim.map((n,i)=>'<label>'+n+' <span id="sv'+i+'"></span><input id="stick'+i+'" type="range" min="'+(i===3?0:-1000)+'" max="1000" value="'+(i===3?480:0)+'"><select id="sa'+i+'">'+range(0,8).flatMap(j=>[1,-1].map(k=>'<option value="'+(j+1)*k+'">Axis '+(j+1)+(k===1?' +':' −')+'</option>')).join('')+'</select></label>').join('');
+ [1,2,4,3].forEach((n,i)=>$('sa'+i).value=n);
+ $('centerSim').onclick=()=>{for(let j=0;j<3;j++)$('stick'+j).value=0};
+ $('startSim').onclick=startRun;$('stopSim').onclick=()=>stopRun('Stopped. Hardware runs keep the physical gate locked until reset.');
+ $('simLog').onclick=()=>{if(simTrace.length)objectFile('MiniR1-simulation.json',{format:'R1-log6',frames:simTrace})};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&sim)stopRun('Paused by browser. Restart to rearm the virtual aircraft.')})
+}
+function stopRun(msg){
+ clearTimeout(simTimer);clearTimeout(simWait);sim=null;text('simMsg',msg);text('simState','Stopped');$('startSim').disabled=false
+}
+function startRun(){
+ if(sim)return;
+ let hil=$('engine').selectedIndex===1;
+ if(hil&&(!labReady()||!runningExtras))return text('simMsg','HIL requires a fresh Fix 10 USB board, locked outputs, radio off and no standalone permission.');
+ if(hil&&!confirm('Enter hardware simulation? Keep propulsion disconnected. Hardware outputs remain locked until restart.'))return;
+ let c=(hil?last.cfg:cfg).slice();if(problem(c))return text('simMsg',problem(c));
+ if(!hil){
+  try{
+   if(!wasm){wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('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IAcgBpQgBCADlJIiBSAFkkMAAIA/IAYgBpQgCZIiCSAJkpMQhICAgABD4S5lQpQgAC4BTLJDCtcjvJSSIgk4AgAgAEMAAIA/QwAAgL8gByAElCADIAaUkyIDIAOSIgMgA0MAAIC/XRsgA0MAAIA/XhsQhYCAgABD4S5lQpQgAC4BTrJDCtcjvJSSIgM4AgRBACEBAkAgCbxB/////wdxQf////sHSg0AIAO8Qf////8HcUH////7B0oNACAIvEH/////B3FBgICA/AdIIQELIAAgAToAGAsLsxcIBn8CfQR/AX0EfwF9AX8BfSOAgICAAEEwayIIJICAgIAAQQAhCSAAQQApAtyAgIgANwIQIABBACkC1ICAiAA3AgggAEEAKQLMgICIADcCACAAQRhqQQBBxAD8CwAgACABLQAdQQNGIgo6AEsgACELA0BB6AchDAJAAkACQCAJQX5qDgMCAQABCyAKDQELIAEgCWpBLmotAABB+ApqIQwLIAsgDDYCACALQQRqIQsgCUEBaiIJQQZHDQALAkACQAJAAkACQAJAAkACQAJAAkAgBEUNACADIAIgAS0ABEF/aiIJEJCAgIAARQ0AIAAgAiADKAIAayABLQAjSSILOgBYIAtFDQEgACABQQBBAkEBIANBJGoiDSAJQQF0ai8BACIJQawKSxsgCUGUBUkbai0ABSILOgBJIAAgCzoASAJAIAZFDQAgBS0AGEEBcUUNACAFKgIEIg68Qf////8HcUH////7B0oNACAFKgIAIg+8Qf////8HcUH////7B0oNACAFKAIIQf////8HcUH////7B0oNACAFKAIMQf////8HcUGAgID8B0gNAwsgC0H/AXFFIQwMAwsgAEEAOgBYCyABQgA3AsQBIAFBADoAeiABQgA3AMkBIAFCADcC1AEgAUIANwDZASABQgA3AuQBIAFCADcA6QEgAUEAOgDAASABQQA2ArABIAFBADoAtAEgAEECQQEgBBs6AEoMBwsgBSoCELxB/////wdxIQkgC0H/AXEiCkUhDAJAIAoNACAJQYCAgPwHTg0AIAFBADoAtAEMAwsgCUGAgID8B0gNAQsgAEEDOgBKQQAhCQwDCwJAIAcNACALQf8BcUUNACAAQQQ6AEpBACEMDAILIAtBfWpB/wFxQQFLDQACQCAOi0MAAIJCXg0AIA+LQwAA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'),x=>x.charCodeAt(0)))).exports;wasm._initialize()}
+   c.forEach((v,i)=>wasm.put(100+i,v));extras.forEach((v,i)=>wasm.put(200+i,v))
+  }catch(e){return text('simMsg','Local WebAssembly failed. '+e.message)}
+ }
+ sim={c,hil,seq:0,x:0,y:-380,h:38,speed:16,course:0,roll:0,pitch:3,gamma:0,p:0,q:0,r:0,servo:[0,0,0],seed:23,wp:0,path:[],plan:mission.map(p=>p.slice()),stage:'Pilot',begin:performance.now()};
+ simTrace=[];$('startSim').disabled=true;text('simTitle',airnames[c[29]]);text('backend',hil?'ESP32 • HIL locked':'WASM • SITL');simStep()
+}
+function noiseSim(s){s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.seed/2147483648-1}
+function simStep(){
+ let s=sim;if(!s)return;
+ if(s.hil&&!labReady())return stopRun('HIL stopped. Check USB and gate.');
+ const params=range(0,10).map(i=>$('dyn'+i));
+ if(params.some(e=>!Number.isFinite(e.valueAsNumber)||!e.checkValidity()))return stopRun('Check aircraft and environment limits.');
+ s.env=params.map(e=>e.valueAsNumber);
+ let cmd=range(0,4).map(i=>+$('stick'+i).value),pad;
+ if($('gamepad').checked){
+  pad=Array.from(navigator.getGamepads?.()||[]).find(Boolean);
+  if(!pad)return stopRun('Select USB Joystick on the TX16S and move a stick, then restart.');
+  cmd=cmd.map((x,i)=>{let a=+$('sa'+i).value,v=pad.axes[Math.abs(a)-1]*Math.sign(a);return Math.round(i===3?500*(1+v):1000*v)});
+  if(!cmd.every(Number.isFinite))return stopRun('Choose available TX16S axes.')
+ }
+ text('padInfo',pad?.id||'Sliders active. Use axis selectors for joystick input.');
+ let mode=$('simMode').selectedIndex;
+ if(mode>4){
+  let guide=simGuide(s,mode);
+  if(!guide)return stopRun('Add local waypoints in Navigation, then restart.');
+  cmd=guide.map(Math.round);mode=3
+ }else s.stage=modes[mode];
+ cmd.forEach((v,i)=>text('sv'+i,Math.round(v/10)+'%'));
+ let faults=+$('rcFail').checked+2*$('imuFail').checked+4*$('backward').checked;
+ let roll=s.roll*rad,pitch=s.pitch*rad;
+ const jitter=()=>noiseSim(s)*s.env[7]+s.env[8]*Math.sin(2*Math.PI*s.env[9]*s.seq*.02);
+ let v=[s.seq,mode,...cmd,faults,...[Math.sin(pitch),-Math.sin(roll)*Math.cos(pitch),-Math.cos(roll)*Math.cos(pitch)].map(x=>Math.round(1000*x+noiseSim(s)*s.env[7])),
+ ...[s.p,s.q,s.r].map(x=>Math.round(10*(x+jitter())))];
+ s.current=cmd;s.mode=mode;s.faults=faults;s.sent=performance.now();
+ if(s.hil){
+  simWait=setTimeout(()=>stopRun('HIL reply timeout. Check the board and restart.'),1500);
+  send('hil '+v.join(',')).catch(()=>stopRun('HIL transport error.'))
+ }else{
+  v.forEach((x,i)=>wasm.put(i,x));
+  if(!wasm.step())return stopRun('Controller rejected settings or inputs. Check calibration.');
+  simAdvance(range(0,13).map(i=>wasm.get(i)))
+ }
+}
+function hilReply(row){
+ if(!sim?.hil||row[0]!==sim.seq||row.length!==14||!row.every(Number.isFinite))return;
+ clearTimeout(simWait);simAdvance(row.slice(1))
+}
+function simAdvance(o){
+ const s=sim,c=s.c,dt=.004;
+ const [mass,span,chord,we,wn,gust,lag]=s.env,area=span*chord,aspect=span/chord;
+ let surface=i=>header(c,i)?(o[i]-1400-c[46+i])/350:0;
+ let roll=c[29]===1?surface(0)-surface(4):c[12]&&c[29]!==3?(surface(0)-surface(4))*.5:surface(0);
+ let pitch=c[29]===1?surface(0)+surface(4):c[29]===2?surface(1)+surface(3):surface(1);
+ let yaw=c[29]===2?surface(1)-surface(3):surface(3);
+ if(c[29]===3)yaw+=(o[2]-o[4])*.002;
+ let power=((c[29]===3?(o[2]+o[4])*.5:o[2])-1000)/1000;
+ for(let k=0;k<5&&s.seq>=51;k++){
+  [roll,pitch,yaw].forEach((x,i)=>s.servo[i]+=(x-s.servo[i])*dt/(dt+lag*.001));
+  let [a,b,d]=s.servo,V=s.speed,A=(s.pitch-s.gamma)*rad;
+  const stall=Math.abs(A)>.26,cl=clamp(.1+4.5*A,-1.18,1.23)*(stall?Math.max(.2,1-2.6*(Math.abs(A)-.26)):1);
+  const dyn=.6125*V*V*area,lift=dyn*cl,drag=dyn*(.042+cl*cl/(Math.PI*aspect*.8)+.22*Math.sin(A)**2);
+  let gain=clamp(dyn/(mass*30),.06,3),t=noiseSim(s)*gust;
+  s.p+=dt*((145*a*1.5/span-s.p)*6*gain+13*t);
+  s.q+=dt*((84*b-1.6*(s.pitch-s.gamma-3)-s.q)*5*gain+6*t);
+  s.r+=dt*((45*d-s.r)*4*gain+2*t);
+  s.roll=(s.roll+dt*s.p+540)%360-180;s.pitch=clamp(s.pitch+dt*s.q,-80,80);
+  s.gamma=clamp(s.gamma+dt*(lift*Math.cos(s.roll*rad)/mass-9.81*Math.cos(rad*s.gamma))/(rad*V),-75,75);
+  s.speed=clamp(V+dt*(.31*9.81*power-drag/mass-9.81*Math.sin(s.gamma*rad)),3,95);
+  s.course+=dt*(lift*Math.sin(s.roll*rad)/mass/V+s.r*rad*.3);
+  s.x+=dt*(V*Math.sin(s.course)*Math.cos(s.gamma*rad)+we+t);
+  s.y+=dt*(V*Math.cos(s.course)*Math.cos(s.gamma*rad)+wn+t);
+  s.h+=dt*V*Math.sin(s.gamma*rad);s.stall=stall;
+  if(s.h<=0){s.h=0;break}
+ }
+ const frame={ms:s.seq*20,att:[o[11]/10,o[12]/10,s.p,s.q,s.r],out:o.slice(0,6),cfg:c,axis:[1,1],ch:s.current.map((x,i)=>i===3?1000+x:1500+x/2),mode:o[7]?'MAN':modeCode[s.mode],arm:o[6]?'ARM':'SAFE',gate:'LOCK',reason:reasons[o[7]],link:!(s.faults&1),imu:s.faults&2?'FAIL':'OK',demand:o.slice(8,11).map(x=>x/10),x:s.x,y:s.y,alt:s.h,airspeed:s.speed};
+ simTrace.push(frame);if(simTrace.length>18000)simTrace.shift();
+ s.seq++;
+ if(s.seq%5===1||!s.h){
+  s.path.push([s.x,s.y]);if(s.path.length>2400)s.path.shift();
+  if(active==='simulator'){
+   aircraftView('simPlane',c,s.roll,s.pitch,frame.out);text('simState',frame.reason!=='OK'?frame.reason:s.seq<52?'Virtual arm dwell':s.stall?'STALL':s.stage);
+   details('simStats',[['Virtual time / wall rate',(s.seq*.02).toFixed(2)+' s · '+(s.seq*20/Math.max(1,performance.now()-s.begin)).toFixed(2)+'×'],['Altitude / airspeed',s.h.toFixed(1)+' m · '+s.speed.toFixed(1)+' m/s'],['East / north',Math.round(s.x)+' / '+Math.round(s.y)+' m'],['Angles',s.roll.toFixed(1)+'° / '+s.pitch.toFixed(1)+'°'],['Virtual pulses',frame.out.join(' ')]]);
+   chart('simPlot',simTrace.slice(-250).map(v=>v.att.slice(2)),30)
+  }
+  if(active==='analysis')analysisView();if(active==='navLab')drawNav();
+  text('simMsg','Virtual aircraft only • '+s.stage+' • '+(s.hil?'USB lockstep · 5 controller ticks per reply':'C++ controller · 250 Hz simulated time'))
+ }
+ if(s.h<=0)return stopRun('Ground contact • '+(-s.speed*Math.sin(s.gamma*rad)).toFixed(2)+' m/s descent • '+Math.hypot(s.x,s.y).toFixed(1)+' m from origin. No real outputs.');
+ simTimer=setTimeout(simStep,Math.max(0,20-(performance.now()-s.sent)))
+}
+
+let mission=[],gpsTrack=[],home=null,compassCal=null,latestFix=null,plotScale=1,gpsCounter=-1;
+function navClear(){gpsTrack=[];home=null;latestFix=null;compassCal=null;gpsCounter=-1}
+function offset(p,q){
+ const x=((q[1]-p[1]+540)%360)-180;
+ return [111195*x*Math.cos((q[0]+p[0])*rad/2),111195*(q[0]-p[0])]
+}
+function navTrack(s){
+ if(compassCal&&s.qmc&&compassCal.chip!==s.qmc[4]){compassCal=null;text('magMsg','Sensor changed. Start calibration again.')}
+ if(compassCal&&s.qmc&&labReady()){
+  for(let j=0;j<3;j++){compassCal.lo[j]=Math.min(compassCal.lo[j],s.qmc[j]);compassCal.hi[j]=Math.max(compassCal.hi[j],s.qmc[j])}
+  text('magMsg',++compassCal.n+' samples • span '+compassCal.hi.map((x,i)=>x-compassCal.lo[i]).join(' / '))
+ }
+ let g=s.gps;
+ latestFix=g?.[0]?[g[1]/1e7,g[2]/1e7,g[3],s.ms,g[4],g[5]]:null;
+ if(latestFix&&g[12]!==gpsCounter){gpsTrack.push(latestFix);gpsCounter=g[12];if(gpsTrack.length>10000)gpsTrack.shift()}
+}
+function radius(){return clamp(+$('fence').value||600,50,5000)}
+function drawNav(){
+ let s=last,g=s?.gps,p=latestFix,virt=$('plotMode').selectedIndex===1,q=s?.qmc;
+ let base=home||gpsTrack[0],points=virt?(sim?.path||[]):base?gpsTrack.map(v=>offset(base,v)):[];
+ let where=virt?(sim?[sim.x,sim.y]:null):p&&home?offset(home,p):null;
+ text('navStatus',!g?'No telemetry':!g[15]?'UART unavailable':!g[14]?'No bytes':!p?'No fresh fix':'Position valid');
+ details('gpsData',[['Protocol',g?['Waiting','NMEA • GGA/RMC','UBX • NAV-PVT'][g[10]]:'—'],['Latitude / longitude',p?p[0].toFixed(7)+' / '+p[1].toFixed(7):'—'],['MSL altitude',p?g[3].toFixed(1)+' m':'—'],['Speed / track',p?g[4]+' m/s · '+(g[5]>=0?g[5]+'°':'—'):'—'],['Satellites / HDOP',p?g[6]+' / '+(g[7]>0?g[7]:'—'):'—'],['Horizontal accuracy',p&&g[8]>=0?g[8]+' m':'—'],['UTC',p&&g[9]!==999999?String(g[9]).padStart(6,'0').match(/../g).join(':'):'—'],['Serial bytes / messages / errors',g?[g[14],g[12],g[13]].join(' / '):'—'],['Last position age',g?.[12]?g[11]+' ms':'—']]);
+ details('compassData',[['Detected sensor',q?(q[4]===14?'IST8310 (0x0E)':'QMC5883L (0x0D)'):'Waiting'],['External field',q?q.slice(0,3).join(' / ')+(q[4]===14?' scaled counts':' counts'):'No fresh sample'],['Magnetic heading',q?.[3]>=0?q[3].toFixed(1)+'°':'Unavailable'],['Calibration',runningExtras?.[16]?'Saved':'Not confirmed']]);
+ let d=where?Math.hypot(...where):null;
+ details('homeData',[['Distance / bearing to home',where?d.toFixed(1)+' m / '+(d>1?(Math.atan2(-where[0],-where[1])/rad+360).toFixed(1)%360+'°':'—'):'—'],['Height relative to home',where?(virt?sim.h:p[2]-home[2]).toFixed(1)+' m':'—'],['Fence',where?d>radius()?'OUTSIDE':'Inside':'No reference']]);
+ text('navHint',virt?'Local metres • origin is simulation home':home?'Local metres • USB session home':p?'Track relative to first fix. Mark home to set reference.':'Awaiting valid position. Simulation is available offline.');
+ $('markHome').disabled=virt||!p||!fresh()||s.arm!=='SAFE'||s.gate!=='LOCK';
+ const [ctx,w,h]=canvas('navPlot');if(!w)return;
+ const extent=Math.max(radius(),...points.map(a=>Math.hypot(...a)),...mission.map(a=>Math.hypot(a[0],a[1])));
+ plotScale=Math.min(w,h)*.44/Math.max(10,extent);
+ const X=x=>w/2+x*plotScale,Y=y=>h/2-y*plotScale;
+ ctx.lineWidth=1;ctx.strokeStyle='#254054';ctx.beginPath();
+ for(let i=-10;i<=10;i++){ctx.moveTo(w/2+30*i,0);ctx.lineTo(w/2+30*i,h);ctx.moveTo(0,h/2+30*i);ctx.lineTo(w,h/2+30*i)}ctx.stroke();
+ ctx.strokeStyle='#537795';ctx.beginPath();ctx.arc(w/2,h/2,radius()*plotScale,0,2*Math.PI);ctx.stroke();
+ ctx.fillStyle='#91afc9';ctx.fillText('N ↑',12,20);ctx.fillText('Grid '+Math.round(30/plotScale)+' m',12,h-12);
+ function path(list,color){ctx.lineWidth=2;ctx.strokeStyle=color;ctx.beginPath();for(let [x,y] of list)ctx.lineTo(X(x),Y(y));ctx.stroke()}
+ function dot(x,y,name,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(X(x),Y(y),4,0,2*Math.PI);ctx.fill();ctx.fillText(name,X(x)+7,Y(y)-5)}
+ path([[0,0],...mission],'#638dbe');path(points,'#69e3bc');dot(0,0,virt||home?'H':'Origin','#ffd28d');
+ mission.forEach(([x,y],j)=>dot(x,y,String(j+1),'#8bc4ff'));
+ if(points.length){let a=points.at(-1);dot(...a,where?'Now':'Last','#61e3bd')}
+ $('waypointList').innerHTML=table(['WP','East','North','Alt','Leg'],mission.map(([x,y,z],i)=>{let [ex,ny]=mission[i-1]||[0,0];return [i+1,x,y,z,Math.round(Math.hypot(x-ex,y-ny))+' m']}));
+ let leg=mission.reduce((v,[x,y],i)=>v+Math.hypot(x-(mission[i-1]?.[0]||0),y-(mission[i-1]?.[1]||0)),0);
+ text('routeNote',mission.length+' points · '+Math.round(leg)+' m outbound'+(mission.some(([x,y])=>Math.hypot(x,y)>radius())?' • Outside fence. Adjust route.':''))
+}
+function navInit(){
+ $('magAngle').oninput=e=>{extras[19]=e.target.valueAsNumber;labDirty=true};
+ $('magStart').onclick=()=>{if(!labReady()||!last.qmc)return text('magMsg','Need fresh compass samples and locked USB.');compassCal={chip:last.qmc[4],n:0,lo:Array(3).fill(Infinity),hi:Array(3).fill(-Infinity)}};
+ $('magFinish').onclick=()=>{
+  let a=compassCal;if(!a||a.n<80)return text('magMsg','Rotate through at least 80 fresh frames.');
+  let spans=a.hi.map((v,i)=>Math.round((v-a.lo[i])/2));
+  if(Math.min(...spans)<200||Math.max(...spans)>8000||Math.max(...spans)>2.5*Math.min(...spans))return text('magMsg','Insufficient coverage or magnetic interference.');
+  extras.splice(13,6,...a.hi.map((v,i)=>Math.round((v+a.lo[i])/2)),...spans);compassCal=null;labDirty=true;text('magMsg','Calibration draft ready. Use Save & verify under Calibration.')
+ };
+ $('markHome').onclick=()=>{if(latestFix&&fresh()&&last.gate==='LOCK'&&last.arm==='SAFE'){home=latestFix.slice();drawNav()}};
+ $('trackOut').onclick=()=>objectFile('MiniR1-track.json',{home,fields:['latitude','longitude','MSL_m','time_ms','mps','track_deg'],track:gpsTrack});
+ $('clearTrack').onclick=()=>{navClear();drawNav()};
+ $('plotMode').onchange=$('fence').onchange=drawNav;
+ function validPt(a){return Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)&&Math.hypot(a[0],a[1])<=5000&&a[2]>=10&&a[2]<=300}
+ function add(x,y){let pt=[Math.round(x),Math.round(y),+$('wpAlt').value];if(!validPt(pt)||mission.length>=24)return message('Up to 24 points within 5 km and 10–300 m altitude.','warn');mission.push(pt);drawNav()}
+ $('addWp').onclick=()=>add($('east').valueAsNumber,$('north').valueAsNumber);
+ $('undoWp').onclick=()=>{mission.pop();drawNav()};
+ $('navPlot').onclick=e=>{let r=e.target.getBoundingClientRect();add((e.clientX-r.left-r.width/2)/plotScale,(r.height/2-e.clientY+r.top)/plotScale)};
+ $('planOut').onclick=()=>objectFile('MiniR1-route.json',{format:'R1-local-1',mission,fence:radius()});
+ inputFile('planIn',20000,o=>{if(o.format!=='R1-local-1'||!Array.isArray(o.mission)||o.mission.length>24||!o.mission.every(validPt)||!Number.isFinite(o.fence)||o.fence<50||o.fence>5000)throw Error('Invalid route file');mission=o.mission;$('fence').value=o.fence;drawNav()})
+}
+// Virtual pilot only. Never called by the live receiver or by a servo task.
+function simGuide(s,m){
+ let dx=-s.x,dy=-s.y,goal=40,turn,landing=m===7;
+ if(Math.hypot(dx,dy)>radius()){m=5;landing=false;s.stage='Fence return'}
+ else s.stage='Home';
+ if(m===6){
+  if(!s.plan.length)return null;
+  if(s.wp<s.plan.length){
+   let [x,y,z]=s.plan[s.wp];dx+=x;dy+=y;goal=z;s.stage='Waypoint '+(s.wp+1);
+   if(Math.hypot(dx,dy)<28)s.wp++
+  }else m=5
+ }
+ turn=Math.atan2(dx,dy);
+ if(m===5){
+  let d=Math.hypot(dx,dy);
+  if(d<145){turn+=Math.PI/2-Math.atan((d-85)/45);s.stage='Orbit'}
+ }
+ if(landing){
+  if(s.y>35&&s.h>1||Math.abs(s.x)>40&&s.y>-90)s.abort=true;
+  if(s.abort){s.stage='Go around';goal=55;turn=0}
+  else{turn=Math.atan2(-s.x,Math.max(45,-s.y));goal=Math.max(-2,(-s.y-24)*.095);s.flare=s.flare||s.h<1.65;s.stage=s.flare?'Flare':'Final approach'}
+ }
+ let error=Math.atan2(Math.sin(turn-s.course),Math.cos(turn-s.course))/rad;
+ let bank=clamp(error*1.3,-s.c[23],s.c[23]),pitch=clamp(3+(goal-s.h)*.95-s.gamma*.55,-9,12);
+ let power=clamp(440+(16-s.speed)*75+(goal-s.h)*13,0,940);
+ if(landing&&!s.abort){pitch=clamp(-2+(goal-s.h)*1.35-.3*s.gamma,-8,8);power=clamp(230+(14-s.speed)*75,0,680);if(s.flare){pitch=clamp(2.15-.28*s.gamma+(14-s.speed)*.33,1,6);power=0;bank=0}}
+ return [bank*1000/s.c[23],clamp(pitch/s.c[24],-1,1)*1000,0,power]
+}
+
+function updaterInit(){
+ const status=t=>text('updateStatus',t);
+ if(location.hostname!=='127.0.0.1'||!location.hash.startsWith('#update=')){
+  status('Viewer mode. Open the full kit with Open-MiniR1.cmd for updates.');return
+ }
+ const key=location.hash.slice(8),headers={'X-R1-Session':key};
+ const get=async(path,opt={})=>{let r=await fetch(path,{...opt,headers,cache:'no-store'});let x=await r.json();if(!r.ok)throw Error(x.error);return x};
+ get('/builds').then(data=>{
+  $('buildList').innerHTML=Object.entries(data).map(([k,v])=>'<option value="'+esc(k)+'">Fix 10 • '+esc(v.version)+' • '+esc(k.split('-')[1])+'</option>').join('');
+  $('install').disabled=false;status('Connect using Web Serial. Only matching verified applications can be installed.')
+ }).catch(e=>status(e.message));
+ $('install').onclick=async()=>{
+  if(!$('usbSafe').checked||!canSave()||source!=='usb'||!port||dirty||labDirty||last.pending)return status('Check USB-only safety, connect, lock, and apply or discard pending changes.');
+  const id=$('buildList').value,old=port;
+  if(+id[0]!==last.elrs)return status('Select the installed ELRS major version.');
+  if(!confirm('Install the checked '+id+' application only? Keep USB connected throughout.'))return;
+  if(!canSave()||old!==port)return status('Connection changed. Try again.');
+  $('install').disabled=true;$('usbSafe').checked=false;
+  try{
+   status('Closing monitor…');await disconnect();
+   for(let i=0;i<50&&port;i++)await new Promise(r=>setTimeout(r,100));
+   if(port)throw Error('Close the serial monitor first.');
+   status('Checking board, loader, partition table and previous application. Writing and comparing all application bytes…');
+   let result=await get('/install',{method:'POST',body:id});status(result.message+' Reconnecting…');
+   for(let i=0;i<25;i++){
+    let connected=(await navigator.serial.getPorts()).filter(p=>p.getInfo().usbVendorId===0x303a&&p.getInfo().usbProductId===0x1001);
+    if(connected.length===1){openUsb(connected[0]);break}
+    await new Promise(r=>setTimeout(r,300))
+   }
+   for(let i=0;i<50&&!fresh();i++)await new Promise(r=>setTimeout(r,200));
+   status(result.message+(fresh()&&last.build===10&&last.gate==='LOCK'?' Fix 10 reconnected and locked.':' Click Connect USB to verify the new status.'))
+  }catch(e){status('Update stopped. '+e.message+' Keep actuator power disconnected.')}
+  finally{$('install').disabled=false}
+ }
+}
+
+// SPDX-License-Identifier: GPL-3.0-only
+// One heartbeat per new telemetry frame. The board enforces its own expiry,
+// pulse bounds, ARM inhibit and motor isolation independently of the page.
+let stSession=null,stSweep=null,stMapKey='',stValues=Array(6).fill(0),stMessage='',stPending=false;
+const stCauses=['','Stopped','USB heartbeat expired','Receiver state changed or data expired','Interlock or conflicting command','Stale or invalid command','Check CH5, idle throttle and Manual','Two-minute limit reached','Motor pin check failed'];
+function stMotor(c,i){return i===2||(i===4&&c[29]===3)}
+function stMotorList(c){return range(0,6).filter(i=>stMotor(c,i)).map(i=>'J'+header(c,i)).join(' + ')}
+function stSurfaceList(c){return range(0,6).filter(i=>header(c,i)&&!stMotor(c,i))}
+function stUs(c,i,value){
+ const travel=Math.round(5*c[(value<0?52:58)+i]*c[64+i]/100);
+ return 1400+c[46+i]+Math.sign(value)*Math.round(Math.abs(value)*travel/1000)
+}
+function stRemote(s){return s?.st?.[1]===1||s?.st?.[1]===2}
+function stBlock(s,session=false){
+ if(source!=='usb'||!port||!s||!ready)return 'Connect the board over USB to test physical servos.';
+ if(s.build!==10||!Array.isArray(s.st)||!s.st[0])return 'Install Fix 10 on the board first.';
+ if(performance.now()-stamp>330)return 'Waiting for fresh USB data.';
+ if(document.hidden||active!=='servoTest')return 'Keep Servo Test visible.';
+ if(saving||dirty||labDirty||s.pending||problem(s.cfg)||saved.join()!==s.cfg.join())return 'Apply or discard edits and restart if required.';
+ if(s.hil||sim||ram||s.auto||s.saved||s.trip)return 'End simulation, clear stored PWM permission and check faults before testing.';
+ if(s.state==='WIFI'||s.state==='AP_START')return 'Setup mode locks the outputs. With servo power off, tap SW2 and start before the 60 s Wi-Fi timeout.';
+ if(s.cal!==500||!['OK','HOLD'].includes(s.imu)||s.att.slice(0,2).some(a=>Math.abs(a)>=10))return 'Wait for calibration and keep the board level within 10°.';
+ if(s.arm==='ARM'||(!session&&(s.gate!=='LOCK'||stRemote(s))))return 'Disarm and confirm that the gate is locked.';
+ const tx=$('stInput').value==='1';
+ if(tx){
+  if(!s.link||s.state!=='RC'||s.mode!=='MAN'||s.ch[4]<900||s.ch[4]>=1193)return 'Connect ELRS, select Manual and keep CH5 low.';
+  let throttle=s.ch[s.cfg[2]-1];if(!throttle||(s.cfg[15]?3000-throttle:throttle)>1040)return 'Keep throttle at the configured idle endpoint.';
+  if(s.cfg[30]&&!s.ch[s.cfg[31]-1])return 'Wait for the mapped flap channel.';
+ }else if(s.link||!['WAIT','BIND'].includes(s.state))return 'Switch off the transmitter for sliders, or choose Live ELRS.';
+ if(!$('stConfirm').checked)return 'Check the safety box after preparing the bench.';
+ return ''
+}
+function stResetMotion(){stValues.fill(0);stSweep=null}
+function stEnd(reason,notify=true){
+ const owned=!!stSession;
+ stSession=null;stResetMotion();$('stConfirm').checked=false;stMessage=reason||'';
+ if(notify&&source==='usb'&&port&&(owned||stRemote(last)))send('ststop').catch(()=>{});
+ if(active==='servoTest')stDraw(last)
+}
+function stClear(){$('stLimit').value='250';$('stInput').value='0';stSession=null;stMapKey='';stMessage='';stResetMotion();$('stConfirm').checked=false}
+function stBegin(){
+ if(stSession||stBlock(last))return;
+ stMessage='';stResetMotion();
+ let a=stSession={id:last.st[0],mode:+$('stInput').value,limit:+$('stLimit').value,t:performance.now(),stamp:last.ms,seen:false};
+ stDraw(last);
+ send('stbegin '+[a.id,a.stamp,a.mode].join(',')).catch(()=>{if(stSession===a)stEnd('USB start failed.')})
+}
+function stSet(i,v){
+ if(!stSession||stSession.mode||last?.st?.[1]!==2)return;
+ if(stSweep)stValues[stSweep.i]=0;
+ stSweep=null;
+ stValues[i]=clamp(Math.round(v),-stSession.limit,stSession.limit);stDraw(last)
+}
+function stCycle(i){
+ if(!stSession||stSession.mode||last?.st?.[1]!==2)return;
+ let cancel=stSweep?.i===i;stResetMotion();
+ if(!cancel)stSweep={i,t:performance.now(),ms:+$('stRate').value*1000};
+ stDraw(last)
+}
+function stFrame(s){
+ const a=stSession;
+ if(!a)return;
+ const why=stBlock(s,true);
+ if(why||s.st[0]!==a.id||Number($('stInput').value)!==a.mode)return stEnd(why||stCauses[s.st?.[2]]||'Session changed.',stRemote(s));
+ if(!stRemote(s)){
+  if(a.seen||performance.now()-a.t>550)stEnd('No active session confirmed.');
+  return
+ }
+ if(s.st[3]!==a.mode||!['TEST','LOCK'].includes(s.gate))return stEnd('Unexpected output state.');
+ a.seen=true;
+ if(s.ms===a.stamp||stPending)return;
+ a.stamp=s.ms;
+ if(stSweep){
+  let q=((performance.now()-stSweep.t)%stSweep.ms)/stSweep.ms;
+  stValues[stSweep.i]=Math.round(a.limit*(q<.25?4*q:q<.75?2-4*q:4*q-4));
+ }
+ const values=a.mode||s.st[1]!==2?Array(6).fill(0):stValues;
+ stPending=true;
+ send('stset '+[a.id,a.stamp,...values].join(',')).catch(()=>{if(stSession===a)stEnd('USB write failed.')}).finally(()=>{stPending=false})
+}
+function stDraw(s){
+ if(active!=='servoTest')return;
+ const isUsb=source==='usb'&&s?.build===10&&s?.st;
+ const c=s?.cfg||cfg,a=stSession,tx=$('stInput').value==='1',live=!!isUsb&&stRemote(s),running=!!a&&live&&s.st[1]===2&&s.gate==='TEST'&&s.st[0]===a.id;
+ const locked=!!a||live,canMove=running&&!tx,limit=tx?1000:+$('stLimit').value;
+ const labels=names(c),indices=stSurfaceList(c),key=c.join()+','+limit;
+ if(key!==stMapKey){
+  stMapKey=key;
+  $('stCards').innerHTML=indices.map(i=>'<article><div class="title"><div class="stActions"><span class="stChip">J'+header(c,i)+'</span><b>'+esc(labels[i])+'</b></div><span class="stRead" id="stRead'+i+'">—</span></div>'+
+   '<div class="stRail"><input type="range" aria-label="'+esc(labels[i])+' target" min="-'+limit+'" max="'+limit+'" step="1" value="0" id="stSlide'+i+'" disabled><div class="stRange"><span>'+stUs(c,i,-limit)+'</span><span>'+stUs(c,i,0)+' µs</span><span>'+stUs(c,i,limit)+'</span></div></div><div class="stTrack"><b id="stMark'+i+'"></b></div><small id="stNow'+i+'"></small>'+
+   '<div class="stKeys"><button disabled id="stMin'+i+'">Min</button><button disabled id="stMid'+i+'">Center</button><button disabled id="stMax'+i+'">Max</button><button disabled id="stSweep'+i+'">Sweep</button></div></article>').join('');
+  for(let i of indices){
+   $('stSlide'+i).oninput=e=>stSet(i,+e.target.value);
+   $('stMin'+i).onclick=()=>stSet(i,-limit);$('stMid'+i).onclick=()=>stSet(i,0);$('stMax'+i).onclick=()=>stSet(i,limit);
+   $('stSweep'+i).onclick=()=>stCycle(i)
+  }
+ }
+ text('stGate',!isUsb?'Preview only':live?(running?'Servo outputs on':s.gate==='TEST'?'Test active':'Checking interlocks'):a?'Starting…':s.gate==='LOCK'?'Outputs locked':'Gate '+s.gate);
+ text('stSafety',stMotorList(c)+(isUsb&&s.st[1]?' · No PWM':isUsb?' · Reserved':' · Preview'));
+ text('stMap',isUsb?'Running map · '+indices.length+' surfaces':'Preview · No motion');
+ text('stSetupText',tx?'Use Manual with CH5 low and throttle idle. The sticks drive the saved mixer at full configured travel. Keep the board level.':'Transmitter off. Start at 25% and check for binding before using 100% for endpoints. Sliders command each physical servo independently.');
+ for(let k of ['stInput','stLimit','stConfirm'])$(k).disabled=locked;
+ $('stRate').disabled=!!stSweep;$('stLimitLabel').hidden=$('stRateLabel').hidden=tx;
+ $('stAll').disabled=!canMove;$('stHalt').disabled=!locked;
+ $('stStart').disabled=!!locked||!!stBlock(s);
+ text('stTime',a?Math.max(0,120-Math.floor((performance.now()-a.t)/1000))+' s remaining':isUsb&&!s.st[1]&&!s.packets&&['WAIT','BIND'].includes(s.state)&&s.ms<60000?Math.ceil((60000-s.ms)/1000)+' s before Wi-Fi':'2 min maximum');
+ text('stReason',a?(running?'Testing · Esc or Stop cuts all signal outputs.':'Keep the board still while the interlocks are checked.'):
+  live?'Test active. Press Stop before restarting.':[stMessage||stCauses[s?.st?.[2]]||'',stBlock(s)].filter(Boolean).join(' · ')||'Ready. Enabling will center all assigned surfaces.');
+ for(const i of indices){
+  const mid=stUs(c,i,0),us=running?s.out[i]:mid;
+  const sign=us>mid?1:-1,span=Math.abs(stUs(c,i,sign*limit)-mid);
+  const fraction=clamp((us-mid)/Math.max(1,span),-1,1);
+  const slider=$('stSlide'+i);
+  slider.disabled=!canMove;let v=tx?Math.round(fraction*limit):stValues[i];if(+slider.value!==v)slider.value=v;
+  for(let k of ['stMin','stMid','stMax','stSweep'])$(k+i).disabled=!canMove;
+  text('stRead'+i,running?us+' µs':'—');
+  $('stMark'+i).style.left=(50+50*fraction)+'%';
+  text('stNow'+i,running?(tx?'Live mixer':('Target '+stUs(c,i,v)+' µs'))+' · '+(us-mid>=0?'+':'')+(us-mid)+' µs from center':'No test pulse');
+  text('stSweep'+i,stSweep?.i===i?'End sweep':'Sweep');$('stSweep'+i).classList.toggle('selected',stSweep?.i===i)
+ }
+}
+function stInit(){
+ $('stStart').onclick=stBegin;
+ $('stAll').onclick=()=>{stResetMotion();stDraw(last)};
+ $('stHalt').onclick=()=>stEnd('Stop requested.');
+ for(let k of ['stInput','stLimit','stConfirm'])$(k).onchange=()=>{stMessage='';stResetMotion();stDraw(last)};
+ const abort=()=>{if(stSession)stEnd('Test stopped. Recheck the bench to restart.')};
+ window.addEventListener('blur',abort);window.addEventListener('pagehide',abort);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)abort()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active==='servoTest'&&(stSession||stRemote(last))){e.preventDefault();stEnd('Stop requested.')}});
+ setInterval(()=>{if(stSession&&(!last||performance.now()-stamp>330||performance.now()-stSession.t>120000))abort()},65)
+}
+
+function labInit(){
+ $('pcb').innerHTML="<svg viewBox=\"45 155 990 570\" font-family=\"Segoe UI,sans-serif\"><rect x=\"54\" y=\"162\" width=\"972\" height=\"540\" rx=\"13\" fill=\"#102f3c\" />\n<rect x=\"66\" y=\"174\" width=\"948\" height=\"516\" rx=\"8\" fill=\"none\" stroke=\"#426371\" stroke-width=\"1.4\"/>\n<rect x=\"384.3\" y=\"312.3\" width=\"131.4\" height=\"131.4\" rx=\"4\" fill=\"#061a22\" stroke=\"#51717d\"/>\n<text x=\"450\" y=\"374\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">U1</text>\n<text x=\"450\" y=\"394\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">ESP32-S3</text>\n<rect x=\"481.5\" y=\"475.20000000000005\" width=\"99.0\" height=\"57.6\" rx=\"4\" fill=\"#061a22\" stroke=\"#51717d\"/>\n<text x=\"531.0\" y=\"500\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">U3</text>\n<text x=\"531.0\" y=\"520\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">ICM-42688</text>\n<rect x=\"635.4\" y=\"544.5\" width=\"108\" height=\"73.8\" rx=\"4\" fill=\"#061a22\" stroke=\"#51717d\"/>\n<text x=\"689.4\" y=\"577.4\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">U6</text>\n<text x=\"689.4\" y=\"597.4\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">AHCT541</text>\n<rect x=\"619.1999999999999\" y=\"344.7\" width=\"93.60000000000001\" height=\"66.60000000000001\" rx=\"4\" fill=\"#061a22\" stroke=\"#51717d\"/>\n<text x=\"666\" y=\"374\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">U7</text>\n<text x=\"666\" y=\"394\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">3V3</text>\n<rect x=\"168.3\" y=\"180.89999999999998\" width=\"77.39999999999999\" height=\"59.4\" rx=\"4\" fill=\"#061a22\" stroke=\"#51717d\"/>\n<text x=\"207.0\" y=\"206.59999999999997\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">U4</text>\n<text x=\"207.0\" y=\"226.59999999999997\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">LIS2MDL</text>\n<rect x=\"166.5\" y=\"541.8\" width=\"81.0\" height=\"54.0\" rx=\"4\" fill=\"#061a22\" stroke=\"#51717d\"/>\n<text x=\"207.0\" y=\"564.8\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">U5</text>\n<text x=\"207.0\" y=\"584.8\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">BMP388</text>\n<rect x=\"228.6\" y=\"317\" width=\"65\" height=\"50\" rx=\"6\" fill=\"#cedce2\" />\n<circle cx=\"261.0\" cy=\"342\" r=\"19\" fill=\"#ffcd69\"/>\n<text x=\"261.0\" y=\"348\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#102f3c\">1</text>\n<text x=\"214.20000000000002\" y=\"348\" font-size=\"18\" font-weight=\"700\" text-anchor=\"end\" fill=\"#ffcd69\">SW1   BOOT</text>\n<rect x=\"228.6\" y=\"407\" width=\"65\" height=\"50\" rx=\"6\" fill=\"#cedce2\" />\n<circle cx=\"261.0\" cy=\"432\" r=\"19\" fill=\"#68edd3\"/>\n<text x=\"261.0\" y=\"438\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#102f3c\">2</text>\n<text x=\"214.20000000000002\" y=\"438\" font-size=\"18\" font-weight=\"700\" text-anchor=\"end\" fill=\"#68edd3\">SW2   RESET</text>\n<circle cx=\"270\" cy=\"248.40000000000003\" r=\"8\" fill=\"#ff917c\"/>\n<text x=\"270\" y=\"228.59999999999997\" font-size=\"12\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">PWR</text>\n<circle cx=\"306\" cy=\"248.40000000000003\" r=\"8\" fill=\"#71b1ff\"/>\n<text x=\"306\" y=\"228.59999999999997\" font-size=\"12\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">RX</text>\n<circle cx=\"342\" cy=\"248.40000000000003\" r=\"8\" fill=\"#68edd3\"/>\n<text x=\"342\" y=\"228.59999999999997\" font-size=\"12\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#fff\">FC</text>\n<rect x=\"262.79999999999995\" y=\"591.3\" width=\"158.4\" height=\"124\" rx=\"9\" fill=\"#d1dfe4\" />\n<rect x=\"277.20000000000005\" y=\"692.1\" width=\"129.6\" height=\"21\" rx=\"7\" fill=\"#49636f\" />\n<text x=\"342\" y=\"643.5\" font-size=\"21\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#102f3c\">USB-C</text>\n<text x=\"342\" y=\"665.1\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#102f3c\">J15</text>\n<text x=\"450\" y=\"203.40000000000003\" font-size=\"18\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">U2  /  E28</text>\n<text x=\"450\" y=\"227.7\" font-size=\"14\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#bbd2df\">on underside</text>\n<rect x=\"948.6\" y=\"187.19999999999993\" width=\"63.9\" height=\"22\" rx=\"3\" fill=\"#cbdbe0\" />\n<text x=\"979.1999999999999\" y=\"231.3\" font-size=\"15\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#bbd2df\">AE1</text>\n<text x=\"979.1999999999999\" y=\"252.0\" font-size=\"13\" font-weight=\"500\" text-anchor=\"middle\" fill=\"#bbd2df\">Wi-Fi</text>\n<rect x=\"883.4\" y=\"325.40000000000003\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"338.40000000000003\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"338.40000000000003\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"338.40000000000003\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"338.40000000000003\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"338.40000000000003\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"883.4\" y=\"371.12\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"384.12\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"384.12\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"384.12\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"384.12\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"384.12\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"883.4\" y=\"416.84000000000003\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"429.84000000000003\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"429.84000000000003\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"429.84000000000003\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"429.84000000000003\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"429.84000000000003\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"883.4\" y=\"462.56\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"475.56\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"475.56\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"475.56\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"475.56\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"475.56\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"883.4\" y=\"508.28\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"521.28\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"521.28\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"521.28\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"521.28\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"521.28\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"883.4\" y=\"554.0\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"567.0\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"567.0\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"567.0\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"567.0\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"567.0\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"883.4\" y=\"599.72\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"612.72\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"612.72\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"612.72\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"612.72\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"612.72\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"883.4\" y=\"645.44\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"896.4\" cy=\"658.44\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"942.1200000000001\" cy=\"658.44\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"942.1200000000001\" cy=\"658.44\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"987.84\" cy=\"658.44\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"987.84\" cy=\"658.44\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"447.8\" y=\"656.6\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#bbd2df\" />\n<circle cx=\"460.8\" cy=\"669.6\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"506.52\" cy=\"669.6\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"506.52\" cy=\"669.6\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"552.24\" cy=\"669.6\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"552.24\" cy=\"669.6\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"597.96\" cy=\"669.6\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"597.96\" cy=\"669.6\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"635.0\" y=\"656.6\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#bbd2df\" />\n<circle cx=\"648.0\" cy=\"669.6\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"693.72\" cy=\"669.6\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"693.72\" cy=\"669.6\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"739.4399999999999\" cy=\"669.6\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"739.4399999999999\" cy=\"669.6\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"537.8\" y=\"224.59999999999997\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#68edd3\" />\n<circle cx=\"550.8\" cy=\"237.59999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"596.52\" cy=\"237.59999999999997\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"596.52\" cy=\"237.59999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"642.24\" cy=\"237.59999999999997\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"642.24\" cy=\"237.59999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"687.96\" cy=\"237.59999999999997\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"687.96\" cy=\"237.59999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"537.8\" y=\"270.32\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#bbd2df\" />\n<circle cx=\"550.8\" cy=\"283.32\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"596.52\" cy=\"283.32\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"596.52\" cy=\"283.32\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"642.24\" cy=\"283.32\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"642.24\" cy=\"283.32\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"687.96\" cy=\"283.32\" r=\"13\" fill=\"#68edd3\"/>\n<circle cx=\"687.96\" cy=\"283.32\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"73.4\" y=\"626.0\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#ffcd69\" />\n<circle cx=\"86.4\" cy=\"639.0\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"132.12\" cy=\"639.0\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"132.12\" cy=\"639.0\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"177.84\" cy=\"639.0\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"177.84\" cy=\"639.0\" r=\"7\" fill=\"#102f3c\"/>\n<rect x=\"780.8000000000001\" y=\"311.0\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#ff917c\" />\n<circle cx=\"793.8000000000001\" cy=\"324.0\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"839.52\" cy=\"324.0\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"839.52\" cy=\"324.0\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"793.8000000000001\" cy=\"369.71999999999997\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"793.8000000000001\" cy=\"369.71999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"839.52\" cy=\"369.71999999999997\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"839.52\" cy=\"369.71999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"793.8000000000001\" cy=\"415.44\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"793.8000000000001\" cy=\"415.44\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"839.52\" cy=\"415.44\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"839.52\" cy=\"415.44\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"793.8000000000001\" cy=\"461.15999999999997\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"793.8000000000001\" cy=\"461.15999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"839.52\" cy=\"461.15999999999997\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"839.52\" cy=\"461.15999999999997\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"793.8000000000001\" cy=\"506.88\" r=\"13\" fill=\"#ff917c\"/>\n<circle cx=\"793.8000000000001\" cy=\"506.88\" r=\"7\" fill=\"#102f3c\"/>\n<circle cx=\"839.52\" cy=\"506.88\" r=\"13\" fill=\"#bbd2df\"/>\n<circle cx=\"839.52\" cy=\"506.88\" r=\"7\" fill=\"#102f3c\"/>\n<text x=\"129.24\" y=\"611.64\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">J13   SENSE</text>\n<text x=\"529.38\" y=\"641.7\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">J9   GPS</text>\n<text x=\"693.72\" y=\"641.7\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">J10   UART</text>\n<text x=\"619.38\" y=\"207.0\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">J11   SENSOR SPI</text>\n<text x=\"619.38\" y=\"317.7\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">J12   MAG I\u00b2C</text>\n<text x=\"816.66\" y=\"271.8\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">J14</text>\n<text x=\"816.66\" y=\"544.5\" font-size=\"14\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">5 V INPUT</text>\n<text x=\"793.8000000000001\" y=\"298.8\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#ff917c\">+</text>\n<text x=\"839.52\" y=\"298.8\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">\u2212</text>\n<text x=\"896.4\" y=\"298.8\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#68edd3\">S</text>\n<text x=\"942.1200000000001\" y=\"298.8\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#ff917c\">+</text>\n<text x=\"987.84\" y=\"298.8\" font-size=\"22\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#bbd2df\">\u2212</text>\n<g style=\"cursor:pointer\"><rect id=\"pad1\" x=\"875\" y=\"319.4\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"345.4\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J1</text></g><g style=\"cursor:pointer\"><rect id=\"pad2\" x=\"875\" y=\"365.12\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"391.12\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J2</text></g><g style=\"cursor:pointer\"><rect id=\"pad3\" x=\"875\" y=\"410.84\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"436.84\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J3</text></g><g style=\"cursor:pointer\"><rect id=\"pad4\" x=\"875\" y=\"456.55999999999995\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"482.55999999999995\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J4</text></g><g style=\"cursor:pointer\"><rect id=\"pad5\" x=\"875\" y=\"502.28\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"528.28\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J5</text></g><g style=\"cursor:pointer\"><rect id=\"pad6\" x=\"875\" y=\"548.0\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"574.0\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J6</text></g><g style=\"cursor:pointer\"><rect id=\"pad7\" x=\"875\" y=\"593.72\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"619.72\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J7</text></g><g style=\"cursor:pointer\"><rect id=\"pad8\" x=\"875\" y=\"639.4399999999999\" rx=\"8\" width=\"133\" height=\"38\" stroke-width=\"3\"/><text x=\"941\" y=\"665.4399999999999\" pointer-events=\"none\" fill=\"white\" font-size=\"22\" text-anchor=\"middle\">J8</text></g></svg>";
+ $('ports').innerHTML=range(1,8).map(j=>'<button id="port'+j+'">J'+j+'</button>').join('');
+ for(let j=1;j<=8;j++)$('pad'+j).onclick=$('port'+j).onclick=()=>{selectedPort=j;drawBoard(last)};
+ $('mapMode').onchange=()=>drawBoard(last);
+ $('faces').innerHTML=faceNames.map((n,j)=>'<button id="face'+j+'">'+n+'</button>').join('');
+ faceNames.forEach((n,j)=>$('face'+j).onclick=()=>calibrateFace(j));
+ $('wipeFaces').onclick=()=>{poses={};showTune();text('resultAcc','')};$('solve').onclick=solveFaces;
+ $('trimIt').onclick=()=>{
+  try{
+   steady();if(!last.axis[0]||!runningExtras||extras.slice(0,6).join()!==runningExtras.slice(0,6).join())throw Error('Check nose and apply calibration first.');
+   let trims=[0,1].map(i=>runningExtras[6+i]+Math.round(100*trend.slice(-12).reduce((s,x)=>s+x.att[i],0)/12));
+   if(trims.some(x=>Math.abs(x)>800))throw Error('Trim beyond 8°. Check orientation.');
+   extras.splice(6,2,...trims);labDirty=true;showTune();text('resultAcc','Level measured. Save and restart.')
+  }catch(e){text('resultAcc',e.message)}
+ };
+ $('trimZero').onclick=()=>{extras[6]=extras[7]=0;labDirty=true;showTune()};
+ $('defaultsLab').onclick=()=>{extras=factory.slice();labDirty=true;showTune()};
+ $('reread').onclick=()=>{if(labReady()){labDirty=false;send('tuning')}};
+ $('saveLab').onclick=async()=>{
+  if(!labReady()||!runningExtras)return text('labResult','Connect a locked Fix 10 board over USB with radio off.');
+  if(!extras.every(Number.isInteger)||all('#extra input').some(x=>!x.checkValidity()))return text('labResult','Check numeric input limits.');
+  if(!confirm('Store calibration and tuning? Outputs will stay locked until reset.'))return;
+  text('labResult','Waiting for readback…');await send('tune9 '+extras.join(','))
+ };
+ $('fftAxis').innerHTML=['Accel X','Accel Y','Accel Z','Gyro X','Gyro Y','Gyro Z'].map(x=>'<option>'+x+'</option>').join('');
+ $('fftAxis').onchange=drawFFT;
+ $('testFFT').onclick=()=>{samplesFFT=range(0,256).map(i=>Array(6).fill(100*Math.sin(Math.PI*i/4)));fftRate=250;fftLabel='Synthetic reference';drawFFT()};
+ $('getFFT').onclick=()=>{if(!labReady())return text('fftNote','Use USB with outputs locked, radio off and IMU ready.');text('fftNote','Capturing…');send('spectrum')};
+ ['runA','runB'].forEach((id,i)=>inputFile(id,32000000,x=>{
+  if(x.format!=='R1-log6'||!Array.isArray(x.frames)||!x.frames.length||x.frames.length>18000||!x.frames.every((f,k)=>validRow(f)&&f.att.length>=5&&(!k||f.ms>=x.frames[k-1].ms)))throw Error('Check blackbox format and timestamps');
+  cmp[i]=x.frames;overlayLogs()
+ }));
+ $('metric').onchange=overlayLogs;$('pidAxis').onchange=$('pidSource').onchange=analysisView;
+ $('compareProfiles').onclick=compareCfg;
+ simInit();navInit();updaterInit();showTune()
+}
+function labRender(s){
+ let changed=priorTab!==active;priorTab=active;
+ if(!s){trend=[];lastFrame=null;latestFix=null}
+ if(s&&lastFrame!==s){
+  if(lastFrame&&s.ms<lastFrame.ms)trend=[];
+  trend.push(s);if(trend.length>400)trend.shift();lastFrame=s;
+  if([9,10].includes(s.build)&&source==='usb'&&!runningExtras&&(!reqTune||performance.now()-reqTune>3000)){reqTune=performance.now();send('tuning').catch(()=>{})}
+  navTrack(s)
+ }
+ if(active==='board')drawBoard(s);
+ if(active==='calib'){
+  text('gravity',s?.raw?s.raw.slice(0,3).map((v,i)=>'XYZ'[i]+' '+(v/4096).toFixed(3)+' g').join('   '):'Waiting for raw IMU');
+  text('filterInfo',s?.hz?'Adaptive gyro cutoff '+s.hz+' Hz':'Filter requires Fix 10');
+  $('saveLab').disabled=!labReady()||!runningExtras
+ }
+ if(active==='analysis'){
+  if(changed){
+   $('profA').innerHTML=$('profB').innerHTML=['Draft','Saved on board',...profileList().map(x=>x.name)].map(x=>'<option>'+esc(x)+'</option>').join('');
+   $('profB').selectedIndex=1;compareCfg();drawFFT();overlayLogs()
+  }analysisView()
+ }
+ if(active==='navLab')drawNav();
+ if(active==='simulator'&&!sim)aircraftView('simPlane',cfg,0,0);
+}
+
+function init(){
+ $('nav').innerHTML=Object.entries(tabs).map(([key,name],i)=>(i===2?'<span class="kicker">Configure</span>':i===8?'<span class="kicker">Tools</span>':'')+'<button data-tab="'+key+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="'+(icons[i]||['M3 13a9 9 0 0 1 18 0M12 13l5-5M4 16h16v4H4z','M3 5h18v14H3z M7 8h6v8H7zM17 9h2m-2 3h2m-2 3h2','M12 2v5m0 10v5M2 12h5m10 0h5M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0','M2 13h5l3-9 4 16 3-7h5','M2 12l20-9-8 19-3-8Z','M3 21l7-18 11 13-9-1z','M12 3v14m-5-5 5 5 5-5M3 19v2h18v-2'][i-10])+'"/></svg>'+name+'</button>').join('');
+ $('charts').innerHTML=sensorDefs.map(([id,name,unit])=>'<article class="plot"><div class="title"><h2>'+name+'</h2><small>'+unit+'</small></div><div class="legend" id="'+id+'"></div><canvas id="'+id+'Chart"></canvas><small id="'+id+'Note"></small></article>').join('');
+ $('modeCards').innerHTML=modes.map((x,i)=>'<article><h2>'+x+'</h2><p>'+['Direct pilot input through the selected mixer. Required for initial arm and recovery.','Rate damping opposes rotation on roll, pitch and yaw. No self-leveling.','Commands body rates with PID feedback. Centered sticks request zero rate.','Commands bank and pitch angles with damping. Rudder remains manual.','Capture bank and pitch independently on stick release, within the configured limits.'][i]+'</p></article>').join('');
+ all('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+ stInit();labInit();$('axis').onchange=()=>render(last);$('fault').onchange();controls();tab('live');clearData();
+ $('demo').onclick=demo;$('connect').onclick=openUsb;$('clear').onclick=()=>{serialLog=[];text('log','')};
+ for(const b of all('[data-cmd]'))b.onclick=async()=>{
+  const cmd=b.dataset.cmd;
+  if(source!=='usb'||!fresh()||saving)return;
+  if(['cal','nose','bind'].includes(cmd)&&!confirm('Confirm propulsion disconnected, outputs locked and board positioned for this action.'))return;
+  if(cmd==='wifi'&&!$('key').hidden){$('key').hidden=true;text('key','');return}
+  try{await send(cmd)}catch{message('USB write failed. Reconnect the board.','bad')}
+ };
+ setInterval(()=>{if(last&&!fresh()){last=null;baseline=null;historyData=[];render(null);validate();badge('Stale','warn');message('Telemetry stopped. Check the connection and output state.','warn')}},350);
+ window.addEventListener('resize',redraw);
+ if(onBoard){source='wifi';$('demo').hidden=$('connect').hidden=true;badge('Wi-Fi · Waiting');wifiLoop()}
+}
+init();
+</script>
+<script id="usb-only">
+// Native USB Serial/JTAG reset sequences follow vendor/esptool/reset.py.
+// These controls are omitted from the Wi-Fi build.
+async function usbReset(serialPort,boot,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
+ const signals=(dataTerminalReady,requestToSend)=>serialPort.setSignals({dataTerminalReady,requestToSend});
+ try{
+  await signals(false,false);await wait(100);
+  if(boot){
+   await signals(true,false);await wait(100);
+   await signals(true,true);
+  }
+  await signals(false,true);await wait(boot?100:200);
+ }finally{await signals(false,false)}
+}
+function resetAllowed(s,age){
+ return !!s && age>=0 && age<1500 && s.arm==='SAFE' && s.gate==='LOCK' &&
+  !s.link && !s.auto && !s.trip && ['WAIT','BIND','WIFI','RF_FAIL'].includes(s.state);
+}
+if(!onBoard){
+ const panel=$('commands');
+ let resetting=false;
+ const buttons=[];
+ function enable(){
+  for(const b of buttons)b.disabled=resetting||saving||source!=='usb'||!port||!resetAllowed(last,performance.now()-stamp);
+ }
+ for(const boot of [true,false]){
+  const b=document.createElement('button');
+  b.textContent=boot?'Enter bootloader':'Restart board';
+  b.disabled=true;buttons.push(b);panel.appendChild(b);
+  b.onclick=async()=>{
+   enable();if(b.disabled)return;
+   if(!confirm((boot?'Enter USB download mode?':'Restart receiver?')+' Confirm the antenna is attached, propeller removed, transmitter off and only USB power connected. Disconnect the battery, ESC, motor and servos.'))return;
+   // A dialog may have been open for a long time. Wait for fresh status.
+   resetting=true;enable();
+   const device=port,previous=last;
+   for(let i=0;i<25&&last===previous;i++)await new Promise(resolve=>setTimeout(resolve,100));
+   if(!device||port!==device||last===previous||!resetAllowed(last,performance.now()-stamp)){
+    message('Reset cancelled. Wait for fresh, disarmed, locked status with the transmitter off.','warn');resetting=false;enable();return;
+   }
+   clearInterval(heartbeat);$('connect').disabled=true;
+   let sent=false;
+   try{await usbReset(device,boot);sent=true}catch{}
+   try{await disconnect()}catch{}
+   for(let i=0;i<30&&port===device;i++)await new Promise(resolve=>setTimeout(resolve,50));
+   resetting=false;enable();
+   if(!sent)message('USB reset was interrupted. Use the offline installer to verify the board and enter boot mode.','warn');
+   else message(boot?'USB boot requested. Run the installer with update --manual-boot to verify download mode and update, or probe to restart.':'Restart requested. Reconnect USB after the board starts.');
+  };
+ }
+ const help=document.createElement('p');
+ help.textContent='USB reset requires SAFE, LOCK and no radio link. The offline installer also enters boot mode automatically with the update command.';
+ panel.parentNode.appendChild(help);setInterval(enable,250);
+}
+</script>
+</body>
+</html>
