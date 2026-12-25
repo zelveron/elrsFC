@@ -1,0 +1,128 @@
+﻿Reference,BOM comment,LCSC,Side,Process,CPL X mm,CPL Y mm,CPL CCW deg,First pad,Pad X mm,Pad Y mm,First pad net,Index,Top view with USB down unless stated,Unique pad IDs,Max pattern error mm,Gerber geometry,Factory confirmation
+AE1,2450AT18A100E,C89334,Top,SMT,51.50000,28.00000,0,1,49.80000,28.00000,ANT_FEED,Triangle to pad 1,"Marked face up. Feed mark at left, connected to pad 1. Right terminal NC.",2,0.000000,Pass,Pending JLCPCB drawing
+C1,1uF,C52923,Top,SMT,13.90000,22.90000,90,1,13.90000,22.42000,EN,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C2,100nF,C1525,Top,SMT,16.40000,18.40000,180,1,16.88000,18.40000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C3,100nF,C1525,Top,SMT,28.20000,16.60000,0,1,27.72000,16.60000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C4,100nF,C1525,Top,SMT,19.40000,12.90000,270,1,19.40000,13.38000,VDD_SPI,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C5,1uF,C52923,Top,SMT,21.10000,12.90000,270,1,21.10000,13.38000,VDD_SPI,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C6,1uF,C52923,Top,SMT,27.70000,15.60000,0,1,27.22000,15.60000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C7,100nF,C1525,Top,SMT,26.86000,20.90000,0,1,26.38000,20.90000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C8,1uF,C52923,Top,SMT,23.80000,23.10000,90,1,23.80000,22.62000,3V3_RF,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C9,10uF,C15850,Top,SMT,20.50000,27.20000,0,1,19.55000,27.20000,3V3_RF,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C10,16pF,C85936,Top,SMT,28.65000,21.30000,0,1,28.17000,21.30000,XTAL_P,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C11,16pF,C85936,Top,SMT,31.60000,17.30000,270,1,31.60000,17.78000,XTAL_N,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C12,1.5pF,C161414,Top,SMT,24.88000,22.55000,0,1,24.56000,22.55000,RF_CHIP,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C13,1.5pF,C161414,Top,SMT,24.88000,24.60000,0,1,24.56000,24.60000,RF_50,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C14,1pF,C76898,Top,SMT,44.80000,28.00000,0,1,44.32000,28.00000,RF_50,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C15,100nF,C1525,Top,SMT,23.00000,11.00000,0,1,22.52000,11.00000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C16,10uF,C15850,Top,SMT,22.60000,9.00000,0,1,21.65000,9.00000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C17,100nF,C1525,Top,SMT,29.10000,10.30000,0,1,28.62000,10.30000,3V3_SENS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C18,2.2uF,C12530,Top,SMT,29.20000,8.90000,0,1,28.72000,8.90000,3V3_SENS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C19,10nF,C15195,Top,SMT,26.00000,9.00000,0,1,25.52000,9.00000,3V3_SENS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C20,220nF,C16772,Top,SMT,8.50000,25.50000,0,1,8.02000,25.50000,MAG_C1,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C21,100nF,C1525,Top,SMT,10.70000,27.55000,0,1,10.22000,27.55000,3V3_SENS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C22,10uF,C15850,Top,SMT,14.00000,28.50000,0,1,13.05000,28.50000,3V3_SENS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C23,100nF,C1525,Top,SMT,8.75000,9.20000,90,1,8.75000,8.72000,3V3_SENS,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C24,100nF,C1525,Top,SMT,10.50000,5.95000,90,1,10.50000,5.47000,3V3_SENS,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C25,100nF,C1525,Top,SMT,34.00000,12.50000,0,1,33.52000,12.50000,5V_FILTERED,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C26,1uF,C52923,Top,SMT,36.00000,12.30000,0,1,35.52000,12.30000,5V_FILTERED,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C27,100nF,C1525,Top,SMT,14.25000,17.50000,180,1,14.73000,17.50000,BAT_ADC,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C28,100uF 10V polymer,C600583,Top,SMT,41.70000,6.70000,0,1,40.16000,6.70000,5V_SERVO,Plus at positive end,Positive stripe left to pad 1.,2,0.000000,Pass,Pending JLCPCB drawing
+C29,22uF,C45783,Top,SMT,39.00000,27.10000,0,1,38.05000,27.10000,5V_FILTERED,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C30,10uF,C15850,Top,SMT,34.50000,20.60000,0,1,33.55000,20.60000,VIN_LOGIC,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C31,22uF,C45783,Top,SMT,37.00000,14.50000,90,1,37.00000,13.55000,3V3,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C32,1uF,C52923,Top,SMT,19.50000,7.60000,180,1,19.98000,7.60000,USB_VBUS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C33,100uF 10V polymer,C600583,Top,SMT,41.90000,2.70000,0,1,40.36000,2.70000,5V_SERVO,Plus at positive end,Positive stripe left to pad 1.,2,0.000000,Pass,Pending JLCPCB drawing
+C35,10nF,C15195,Top,SMT,11.50000,11.80000,90,1,11.50000,11.32000,USB_CT,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+C36,1uF,C52923,Top,SMT,7.50000,14.60000,90,1,7.50000,14.12000,USB_VBUS,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+D1,"BAT54S,215",C47546,Top,SMT,16.20000,22.00000,0,1,15.26250,22.95000,GND,Triangle to pad 1,"Upper left on two-lead side. Series pair. A1 to GND, K2 to 3V3, junction to BAT_ADC.",3,0.000000,Pass,Pending JLCPCB drawing
+D2,SMAJ5.0A,C83329,Top,SMT,41.00000,24.20000,0,1,39.00000,24.20000,5V_SERVO,Cathode bar or bracket,Cathode stripe left on pad 1. Adjacent + and - pair is for J14.,2,0.000000,Pass,Pending JLCPCB drawing
+D3,B5819W SL,C8598,Top,SMT,30.00000,14.50000,90,1,30.00000,12.85000,VIN_LOGIC,Cathode bar or bracket,Cathode stripe down toward USB edge.,2,0.000000,Pass,Pending JLCPCB drawing
+D4,B5819W SL,C8598,Top,SMT,22.50000,5.50000,90,1,22.50000,3.85000,VIN_LOGIC,Cathode bar or bracket,Cathode stripe down toward USB edge.,2,0.000000,Pass,Pending JLCPCB drawing
+D5,RED,C2286,Top,SMT,12.00000,25.20000,90,1,12.00000,24.41250,GND,Cathode bar or bracket,Red LED. Cathode to lower land 1 (GND). Anode to upper land 2.,2,0.000000,Pass,Pending JLCPCB drawing
+D6,BLUE,C2288,Top,SMT,14.00000,25.20000,90,1,14.00000,24.41250,GND,Cathode bar or bracket,Blue LED. Cathode to lower land 1 (GND). Anode to upper land 2.,2,0.000000,Pass,Pending JLCPCB drawing
+D7,GREEN,C12624,Top,SMT,16.00000,25.20000,90,1,16.00000,24.41250,GND,Cathode bar or bracket,Green LED. Cathode to lower land 1 (GND). Anode to upper land 2.,2,0.000000,Pass,Pending JLCPCB drawing
+J1,SERVO1,C49257,Top,Through hole,49.34000,20.20000,90,1,46.80000,20.20000,SERVO1,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO1, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J2,SERVO1,C49257,Top,Through hole,49.34000,17.66000,90,1,46.80000,17.66000,SERVO2,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO2, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J3,SERVO1,C49257,Top,Through hole,49.34000,15.12000,90,1,46.80000,15.12000,SERVO3,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO3, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J4,SERVO1,C49257,Top,Through hole,49.34000,12.58000,90,1,46.80000,12.58000,SERVO4,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO4, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J5,SERVO1,C49257,Top,Through hole,49.34000,10.04000,90,1,46.80000,10.04000,SERVO5,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO5, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J6,SERVO1,C49257,Top,Through hole,49.34000,7.50000,90,1,46.80000,7.50000,SERVO6,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO6, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J7,SERVO1,C49257,Top,Through hole,49.34000,4.96000,90,1,46.80000,4.96000,SERVO7,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO7, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J8,SERVO1,C49257,Top,Through hole,49.34000,2.42000,90,1,46.80000,2.42000,SERVO8,Square pad 1,"Fit vertical header from top. Square land is leftmost. SERVO8, 5V_SERVO, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J9,GPS GND 5V TX RX,C32713270,Top,Through hole,26.41000,1.80000,90,1,22.60000,1.80000,GND,Square pad 1,"Fit vertical header from top. Square land is leftmost. GND, 5V_FILTERED, GPS_TX, GPS_RX.",4,0.000000,Pass,Pending JLCPCB drawing
+J10,SERVO1,C49257,Top,Through hole,35.54000,1.80000,90,1,33.00000,1.80000,GND,Square pad 1,"Fit vertical header from top. Square land is leftmost. GND, FC_TX, FC_RX.",3,0.000000,Pass,Pending JLCPCB drawing
+J11,GPS GND 5V TX RX,C32713270,Top,Through hole,31.41000,25.80000,90,1,27.60000,25.80000,3V3,Square pad 1,"Fit vertical header from top. Square land is leftmost. 3V3, SENSOR_SCK, SENSOR_MOSI, SENSOR_MISO.",4,0.000000,Pass,Pending JLCPCB drawing
+J12,GPS GND 5V TX RX,C32713270,Top,Through hole,31.41000,23.26000,90,1,27.60000,23.26000,GND,Square pad 1,"Fit vertical header from top. Square land is leftmost. GND, LCD_CS, LCD_DC, LCD_RESET.",4,0.000000,Pass,Pending JLCPCB drawing
+J13,SERVO1,C49257,Top,Through hole,4.34000,3.50000,90,1,1.80000,3.50000,BAT_SENSE_40V,Square pad 1,"Fit vertical header from top. Square land is leftmost. BAT_SENSE_40V, GND, GND.",3,0.000000,Pass,Pending JLCPCB drawing
+J14,5V INPUT: 5 pairs in parallel,C225520,Top,Through hole,42.37000,15.92000,0,1,41.10000,21.00000,5V_SERVO,Square pad 1,"Fit vertical header from top. Square land is upper left, odd pins +5 V, even pins GND.",10,0.000000,Pass,Pending JLCPCB drawing
+J15,TYPE-C-31-M-12,C165948,Top,SMT,16.00000,2.25000,0,A1,12.75000,6.29500,GND,USB opening,Mouth faces out across Y=0. Check both locating pegs and four shield slots. CPL is the footprint anchor.,17,0.000000,Pass,Pending JLCPCB drawing
+L1,BLM21PG221SN1D,C85840,Top,SMT,17.80000,27.00000,90,1,17.80000,25.93750,3V3,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+L2,24nH,C74301,Top,SMT,26.90000,19.85000,0,1,26.41500,19.85000,XTAL_P_CHIP,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+L3,2.7nH,C98043,Top,SMT,24.60000,23.55000,90,1,24.60000,23.23000,RF_CHIP,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+L4,2.7nH,C91239,Top,SMT,46.20000,27.30000,270,1,46.20000,27.78500,ANT_MID,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+L5,3.9nH,C77109,Top,SMT,47.70000,28.00000,0,1,47.21500,28.00000,ANT_MID,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+L6,BLM21PG221SN1D,C85840,Top,SMT,8.50000,23.50000,0,1,7.43750,23.50000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+L7,BLM21PG221SN1D,C85840,Top,SMT,38.00000,21.00000,0,1,36.93750,21.00000,5V_SERVO,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+L8,2.2uH SWPA3015,C43389,Top,SMT,37.55000,18.00000,0,1,36.40000,18.00000,BUCK_SW,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+Q1,MMBT3904,C20526,Top,SMT,27.50000,6.70000,0,1,26.56250,7.65000,SERVO_BASE,Triangle to pad 1,"Upper left on two-lead side. B at 1, E at 2, C at 3.",3,0.000000,Pass,Pending JLCPCB drawing
+R1,10k,C25744,Top,SMT,18.60000,23.30000,90,1,18.60000,22.79000,3V3,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R2,10k,C25744,Top,SMT,17.00000,19.80000,180,1,17.51000,19.80000,3V3,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R3,10k,C25744,Top,SMT,31.60000,20.80000,90,1,31.60000,20.29000,STRAP45,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R4,10k,C25744,Top,SMT,32.00000,14.00000,0,1,31.49000,14.00000,STRAP46,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R5,22,C25092,Top,SMT,22.00000,13.00000,90,1,22.00000,12.49000,RF_SCK_MCU,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R6,10k,C25744,Top,SMT,13.00000,11.20000,0,1,12.49000,11.20000,RF_NSS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R7,10k,C25744,Top,SMT,18.20000,11.00000,90,1,18.20000,10.49000,RF_RESET,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R8,10k,C25744,Top,SMT,28.00000,14.00000,0,1,27.49000,14.00000,IMU_CS,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R9,22,C25092,Top,SMT,28.00000,12.90000,0,1,27.49000,12.90000,SENSOR_SCK_MCU,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R10,5.1k,C25905,Top,SMT,9.50000,4.80000,90,1,9.50000,4.29000,I2C_SCL,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R11,5.1k,C25905,Top,SMT,7.70000,9.20000,90,1,7.70000,8.69000,I2C_SDA,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R12,1k,C11702,Top,SMT,46.10000,22.20000,180,1,46.61000,22.20000,SERVO1_BUF,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R13,1k,C11702,Top,SMT,45.30000,23.26000,180,1,45.81000,23.26000,SERVO2_BUF,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R14,1k,C11702,Top,SMT,44.30000,8.92000,180,1,44.81000,8.92000,SERVO3_BUF,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R15,1k,C11702,Top,SMT,42.30000,8.78000,180,1,42.81000,8.78000,SERVO4_BUF,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R16,1k,C11702,Top,SMT,40.30000,8.84000,180,1,40.81000,8.84000,SERVO5_BUF,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R17,1k,C11702,Top,SMT,44.70000,7.50000,90,1,44.70000,6.99000,SERVO6_BUF,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R18,1k,C11702,Top,SMT,44.70000,4.96000,90,1,44.70000,4.45000,SERVO7_BUF,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R19,1k,C11702,Top,SMT,44.70000,2.42000,90,1,44.70000,1.91000,SERVO8_BUF,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R20,100k,C25741,Top,SMT,30.60000,9.50000,90,1,30.60000,8.99000,PWM1,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R21,100k,C25741,Top,SMT,32.10000,10.70000,180,1,32.61000,10.70000,PWM2,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R22,100k,C25741,Top,SMT,29.80000,7.40000,90,1,29.80000,6.89000,PWM3,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R23,100k,C25741,Top,SMT,31.10000,7.60000,90,1,31.10000,7.09000,PWM4,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R24,100k,C25741,Top,SMT,30.40000,5.90000,180,1,30.91000,5.90000,PWM5,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R25,100k,C25741,Top,SMT,30.50000,3.70000,180,1,31.01000,3.70000,PWM6,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R26,100k,C25741,Top,SMT,29.80000,4.60000,180,1,30.31000,4.60000,PWM7,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R27,100k,C25741,Top,SMT,34.10000,10.60000,180,1,34.61000,10.60000,PWM8,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R28,10k,C25744,Top,SMT,31.60000,12.50000,90,1,31.60000,11.99000,SERVO_OE_N,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R29,10k,C25744,Top,SMT,27.00000,4.40000,0,1,26.49000,4.40000,SERVO_ENABLE,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R30,10k,C25744,Top,SMT,25.10000,4.40000,0,1,24.59000,4.40000,SERVO_ENABLE,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R31,100,C25076,Top,SMT,23.80000,11.90000,180,1,24.31000,11.90000,GPS_TX_MCU,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R32,100,C25076,Top,SMT,14.90000,19.10000,90,1,14.90000,18.59000,FC_TX_MCU,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R33,10k,C25744,Top,SMT,37.05000,25.35000,90,1,37.05000,24.84000,LCD_CS,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R34,100k,C25741,Top,SMT,2.00000,7.00000,0,1,1.49000,7.00000,BAT_SENSE_40V,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R35,100k,C25741,Top,SMT,4.00000,7.00000,0,1,3.49000,7.00000,BAT_HALF,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R36,10k,C25744,Top,SMT,6.00000,7.00000,0,1,5.49000,7.00000,BAT_DIV,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R37,1k,C11702,Top,SMT,18.00000,13.10000,90,1,18.00000,12.59000,BAT_DIV,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R38,1k,C11702,Top,SMT,21.60000,11.10000,90,1,21.60000,10.59000,3V3,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R39,10k,C25744,Top,SMT,32.00000,16.00000,0,1,31.49000,16.00000,POWER_GOOD,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R40,0,C17168,Top,SMT,17.60000,24.80000,0,1,17.09000,24.80000,POWER_GOOD,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R41,5.1k,C25905,Top,SMT,10.50000,3.80000,90,1,10.50000,3.29000,USB_CC1,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R42,5.1k,C25905,Top,SMT,10.50000,1.80000,90,1,10.50000,1.29000,USB_CC2,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R43,22,C25092,Top,SMT,16.90000,15.90000,0,1,16.39000,15.90000,USB_DP,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R44,22,C25092,Top,SMT,16.20000,17.30000,0,1,15.69000,17.30000,USB_DM,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R45,1k,C11702,Top,SMT,10.80000,25.30000,90,1,10.80000,24.79000,3V3,Nonpolar,Vertical pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R46,100,C25076,Top,SMT,13.80000,27.10000,180,1,14.31000,27.10000,LED_STATUS1,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+R47,100,C25076,Top,SMT,15.80000,27.10000,180,1,16.31000,27.10000,LED_STATUS2,Nonpolar,Horizontal pad axis. Ends electrically interchangeable.,2,0.000000,Pass,Pending JLCPCB drawing
+SW1,TS-1088-AR02016,C720477,Top,SMT,11.50000,20.00000,0,1,9.27500,20.00000,BOOT,Nonpolar,"BOOT. Two-terminal switch, horizontal contact axis.",2,0.000000,Pass,Pending JLCPCB drawing
+SW2,TS-1088-AR02016,C720477,Top,SMT,11.50000,15.00000,0,1,9.27500,15.00000,EN,Nonpolar,"RST. Two-terminal switch, horizontal contact axis.",2,0.000000,Pass,Pending JLCPCB drawing
+U1,ESP32-S3FN8,C2913196,Top,SMT,22.00000,18.00000,270,1,24.60000,21.45000,RF_CHIP,Triangle to pad 1,"Upper right, first pad on top edge. LNA_IN. Exposed pad 57 to GND.",57,0.000000,Pass,Pending JLCPCB drawing
+U2,E28-2G4M12S,,Bottom,Hand fit only,,,,1,21.31000,9.00000,3V3,Triangle to pad 1,"Manual only. Viewed from below with USB down, pad 1 is leftmost on the lower row. Do not populate at JLCPCB.",14,Manual,Pass,Exclude from order
+U3,ICM-42688-P,C1850418,Top,SMT,26.50000,11.00000,0,1,25.33750,11.75000,SENSOR_MISO,Triangle to pad 1,Upper left. SDO on pad 1. VDDIO at 5 and VDD at 8.,14,0.000000,Pass,Pending JLCPCB drawing
+U4,LIS2MDLTR,C919695,Top,SMT,8.50000,27.30000,0,1,7.73750,28.05000,I2C_SCL,Triangle to pad 1,"Upper left index dot. SCL at 1, GND at 6 and 8, VDD at 9 and VDDIO at 10.",12,0.000000,Pass,Pending JLCPCB drawing
+U5,BMP388,C779278,Top,SMT,8.50000,7.00000,0,1,8.75000,7.76250,3V3_SENS,Triangle to pad 1,Upper right corner. Pad 1 is the right pad on the top edge. The round hole is the pressure port.,10,0.000000,Pass,Pending JLCPCB drawing
+U6,SN74AHCT541PWR,C50989,Top,SMT,35.30000,6.70000,0,1,32.43750,9.62500,SERVO_OE_N,Triangle to pad 1,"Upper left. OE at 1, GND at 10 and supply at 20.",20,0.000000,Pass,Pending JLCPCB drawing
+U7,TPS62162DSGR,C40256,Top,SMT,34.00000,18.00000,0,1,33.05000,18.75000,GND,Triangle to pad 1,"Upper left PGND. VIN at 2, SW at 7, PG at 8. Exposed pad 9 to GND.",9,0.000000,Pass,Pending JLCPCB drawing
+U8,USBLC6-2SC6,C7519,Top,SMT,15.53615,11.10000,270,1,16.48615,12.23750,USB_DP,Triangle to pad 1,Upper right. Ground on 2 and VBUS on 5.,6,0.000001,Pass,Pending JLCPCB drawing
+U9,USBLC6-2SC6,C7519,Top,SMT,11.80000,9.00000,0,1,10.66250,9.95000,USB_CC1,Triangle to pad 1,Upper left. Ground on 2 and VBUS on 5.,6,0.000000,Pass,Pending JLCPCB drawing
+U10,TPS22918DBVR,C131941,Top,SMT,9.00000,11.80000,0,1,7.86250,12.75000,USB_VBUS,Triangle to pad 1,Upper left VIN. GND at 2. VOUT at 6.,6,0.000000,Pass,Pending JLCPCB drawing
+Y1,40MHz 10pF,C5210647,Top,SMT,29.40000,18.95000,270,1,28.55000,20.05000,XTAL_P,Triangle to pad 1,Upper left. Crystal pins 1 and 3. Case grounds 2 and 4.,4,0.000000,Pass,Pending JLCPCB drawing

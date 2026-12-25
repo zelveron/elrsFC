@@ -1,0 +1,126 @@
+Mini R1   /   PCB2 R1B   /   JLCPCB assembly review
+25 December 2026
+
+This is a silkscreen revision of the 54 x 30 mm PCB2. The original R1 files stay in place.
+Submit as a new revision. Reordering the old job may reuse the old legends.
+
+Files for the order
+1. Extract this delivery archive first. Upload only Upload/MiniR1-PCB2-R1B-Gerbers.zip
+   as the PCB design. Leave that inner ZIP intact.
+2. Use the BOM and CPL CSV files in Upload for TOP assembly. Both match the
+   original R1 tables byte for byte. Confirm 46 line items and 126 references,
+   including 112 paste-bearing components and 14 top-mounted through-hole
+   headers. Confirm through-hole service and J15 shell soldering with JLCPCB.
+3. Share MiniR1-PCB2-R1B-Assembly.pdf and the note below with the assembly
+   engineer. The Verification files are engineering records, not order inputs.
+4. Select Confirm Parts Placement when ordering. Review the final SMT file
+   under Order History > DFM Analysis. Stop for clarification if any actual
+   package mark, pin number, polarity, side or USB alignment disagrees.
+   The preview at checkout is preliminary. No order or approval is included.
+
+Fabrication
+* Preserve the R1 four-layer stack and impedance requirements. The original
+  job file defines a nominal 1.6 mm ENIG board, green mask, and 0.070 mm
+  outer / 0.030 mm inner copper. Ask CAM to confirm the stack and fine-pitch
+  capability against the original job before accepting any process change.
+* Specify epoxy-filled and copper-capped via-in-pad (POFV) for pad intersections.
+  Confirm planar pads with CAM before fabrication. Simple tenting or ink plugging
+  is inadequate where solderable lands overlap the bores. Do not move traces,
+  vias or pads. The fill is a process selection outside these Gerbers.
+* Keep labels clear and legible, especially at U3, U4, U5, U6 and U7.
+  Inspect the first unpowered board with magnification and review hidden joints
+  before applying power. Retain first-piece photos and the final placement file.
+
+Assembly note to copy
+PCB2 R1B. Please return the final SMT production drawing for confirmation.
+Use the supplied assembly PDF with USB-C facing DOWN and the servo headers
+on the RIGHT in the top view. Pin 1 triangles refer to PCB pad 1. U4 index
+dot upper left, U5 pin 1 upper right. D2 cathode left. D3-D7 cathodes down
+to PCB pad 1. D4 and D6 use brackets at the lower pad. Follow K/A functions
+even if supplier pad numbers differ. C28/C33 positive stripes left. AE1 marked
+feed end left, marked face up. Leave U2 empty on the underside. Check J15
+pegs, shell slots and overhang. Confirm epoxy-filled and copper-capped
+via-in-pad, especially U5 pad 5. Please hold for review if anything differs.
+
+Scope and limits
+* The package contains no routing changes. The internal R1 project ID and
+  filenames are preserved for registration. The board legend identifies R1B.
+* The two legend files retain every original stroke. Added triangle, bar,
+  bracket, plus and reference strokes were checked against the actual mask
+  polygons, edge, existing ink and drill paths. Body clearance uses nominal
+  envelopes. Ink clipping, production tolerances and solder quality require CAM
+  and first-article checks. Schematic or photo orientation may differ by rotation.
+* Dense reference labels are shown on page 1, including all 88 interchangeable
+  R/C/L components. The board prioritizes polarity and IC identification.
+  The original grouped BOM comments describe shared parts. J10/J13 use the
+  same header as the servos and J11/J12 use the same type as J9. Refer to the
+  pad map for signal names.
+* CAD angles passed against the original board artwork. They are not feeder
+  offsets. JLCPCB may apply different rotations based on its own library.
+  No measured factory alignment, power test or diagnosis of prior damage is
+  implied. Keep any board that emitted smoke disconnected.
+* No native .kicad_pcb layout was present in the source package. R1B is a
+  Gerber overlay. A fresh PCB editor export will omit these changes. Use the
+  reproduction script only with the exact original inputs.
+
+Verification
+* Placement-audit.csv records 126 top references and the manual U2 position.
+  The rotation check uses normalized package pad arrays, order coordinates,
+  header holes, USB alignment features and electrical pin landmarks. Y1 is
+  indexed for repeatability. Ordinary two-terminal passives have a pad axis
+  and interchangeable ends. Pad-map.csv retains all component pad flashes,
+  including shared USB terminals, shield slots and through holes on both sides.
+* Via-review.csv compares 261 nominal 0.30 mm plated via bores with each
+  original mask polygon. There are 109 unique XY locations across 111 side
+  intersections. The top has 97 center hits and 11 rim overlaps. The bottom
+  has 3 center hits. This is a geometry screen, not a defect count. For merged
+  openings the nearest numbered pad is given. The prior fill process is unknown.
+* Layer-comparison.csv lists original and revised member hashes. Legend-audit.csv
+  gives stroke counts, widths and centerline bounds for every added item.
+  SHA256SUMS.txt covers the release files except itself. Units are mm.
+* To reproduce, use Python 3.10+ with ReportLab. From the original PCB2
+  directory run python R1B/Verification/build_r1b.py . NEW_PARENT/EMPTY_FOLDER
+  using the three original JLCPCB inputs. Fonts may change PDF bytes by platform.
+
+Engineering references
+JLCPCB artwork limits
+https://jlcpcb.com/blog/character-design-specifications
+JLCPCB placement review
+https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly
+JLCPCB polarity conventions
+https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2
+JLCPCB via processes
+https://jlcpcb.com/blog/five-via-finishes
+Espressif ESP32-S3, pin layout
+https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+Ebyte E28-2G4M12S, section 3
+https://www.f1depo.com/class/INNOVAEditor/assets/E28-2G4M12S_Usermanual_EN_v1.7.pdf
+TDK ICM-42688-P, pin-out
+https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf
+ST LIS2MDL, figures 2 and 10
+https://www.st.com/resource/en/datasheet/lis2mdl.pdf
+Bosch BMP388, figures 23 and 26
+https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf
+TI pin configurations
+https://www.ti.com/lit/ds/symlink/sn74ahct541.pdf
+https://www.ti.com/lit/ds/symlink/tps62162.pdf
+https://www.ti.com/lit/ds/symlink/tps22918.pdf
+ST USBLC6-2SC6
+https://www.st.com/resource/en/datasheet/usblc6-2.pdf
+Nexperia BAT54S
+https://assets.nexperia.com/documents/data-sheet/BAT54S.pdf
+JSCJ MMBT3904
+https://www.lcsc.com/product-detail/C20526.html
+YXC X322540MMB4SI
+https://www.lcsc.com/product-detail/C5210647.html
+Johanson 2450AT18A100 family, terminal configuration
+https://www.johansontechnology.com/datasheets/2450AT18A100/2450AT18A100.pdf
+KEMET T520 series, polarity marking
+https://content.kemet.com/datasheets/KEM_T2076_T52X-530.pdf
+LCSC product records by C-code in the original BOM
+https://www.lcsc.com/product-detail/C83329.html
+https://www.lcsc.com/product-detail/C8598.html
+https://www.lcsc.com/product-detail/C2286.html
+https://www.lcsc.com/product-detail/C2288.html
+https://www.lcsc.com/product-detail/C12624.html
+https://www.lcsc.com/product-detail/C165948.html

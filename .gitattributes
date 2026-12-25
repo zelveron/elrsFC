@@ -6,3 +6,5 @@
 vendor/** linguist-vendored
 sources/** linguist-vendored
 sources/*/src/src/R1* linguist-vendored=false
+# Preserve R1B release checksums on checkouts with line-ending conversion.
+hardware/PCB2/R1B/** -text

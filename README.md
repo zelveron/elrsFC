@@ -111,6 +111,20 @@ Use [Servo Test](docs/fix10.md) to check physical travel in the GUI. It isolates
 
 ## PCB2 manufacturing files
 
+### R1B silkscreen revision
+
+[Complete JLCPCB package](hardware/PCB2/MiniR1-PCB2-R1B-JLCPCB.zip) · [Assembly guide (PDF)](hardware/PCB2/R1B/MiniR1-PCB2-R1B-Assembly.pdf) · [Order notes](hardware/PCB2/R1B/READ-FIRST.txt)
+
+R1B adds pin 1 and polarity marks, antenna orientation and component labels. Only the front and back silkscreens changed. The copper, drills, masks, paste, board outline, BOM and placement data match R1. The cause of the reported overheating remains unresolved.
+
+1. Extract the complete package. Use the [Gerber ZIP](hardware/PCB2/R1B/Upload/MiniR1-PCB2-R1B-Gerbers.zip), [BOM](hardware/PCB2/R1B/Upload/MiniR1-PCB2-R1B-BOM.csv) and [CPL](hardware/PCB2/R1B/Upload/MiniR1-PCB2-R1B-CPL.csv) in the `Upload` folder for a new revision.
+2. Confirm epoxy-filled, copper-capped vias with JLCPCB. The [via review](hardware/PCB2/R1B/Verification/Via-review.csv) identifies 109 drill locations that intersect solder-mask openings.
+3. Select **Confirm Parts Placement**. Compare the final DFM drawing with the assembly guide before approval. All 126 ordered parts mount on top. Leave U2 unpopulated for separate installation.
+
+See the [verification files and rebuild script](hardware/PCB2/R1B/Verification/) and [SHA-256 checksums](hardware/PCB2/R1B/SHA256SUMS.txt).
+
+### Original R1 files and reference drawings
+
 The [Mini R1 hardware folder](hardware/PCB2/) contains the original JLCPCB exports for the four-layer ELRS Mini R1 board.
 
 | File | Contents |
